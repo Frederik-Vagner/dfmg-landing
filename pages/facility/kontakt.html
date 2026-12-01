@@ -12,20 +12,25 @@ scripts:
             <div class="container">
                 <div class="row row--wide row--top">
                     <div>
-                        <h1>Få et tilbud</h1>
-                        <p>Udfyld formularen og beskriv jeres behov. Vi vender tilbage med et fast tilbud {{ facts.quoteTime }}.</p>
+                        <h1>Få et fast tilbud</h1>
+                        <p>Fortæl os om jeres lokaler og behov. Tilbuddet er gratis og uforpligtende.</p>
 
-                        <ul class="checklist checklist--success checklist--muted checklist--spaced">
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Gratis og uforpligtende tilbud</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Personlig rådgivning og vejledning</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Skræddersyede løsninger til jeres behov</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fast tilbud {{ facts.quoteTime }}</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Mulighed for besigtigelse og konsultation</li>
-                        </ul>
+                        <h2 class="heading heading--md">Det sker der nu</h2>
+                        <ol class="checklist checklist--success checklist--muted checklist--spaced">
+                            <li><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon> Vi ringer tilbage {{ facts.callback }} ({{ facts.phoneHours }}) og spørger ind til det, vi mangler.</li>
+                            <li><iconify-icon icon="fluent:document-20-filled" inline></iconify-icon> I får et fast tilbud {{ facts.quoteTime }}. Det kan ofte gives ud fra {{ facts.quoteBasis }}, så et møde er ikke altid nødvendigt.</li>
+                            <li><iconify-icon icon="fluent:calendar-20-filled" inline></iconify-icon> Siger I ja, starter vi typisk om {{ facts.startTime }}.</li>
+                        </ol>
+
+                        <p>Vil I hellere ringe? Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
+                        <div class="cluster">
+                            <a href="tel:{{ site.phone }}" class="btn btn--secondary btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Ring til os</a>
+                            <a href="/pages/facility/prisberegner.html" class="btn btn--ghost btn--md">Beregn pris først</a>
+                        </div>
                     </div>
 
                     <div class="contact-form">
-                        <h2 class="intro">Kontakt formular</h2>
+                        <h2 class="intro">Send en forespørgsel</h2>
                         <form action="{{ site.formEndpoint if isProduction else '#preview' }}" method="POST">
                         <!-- Hidden fields for Formspree -->
                         <input type="hidden" name="_subject" value="Ny henvendelse fra DFMG hjemmeside">
@@ -39,11 +44,11 @@ scripts:
                                     <div class="dropdown-options" id="dropdown-options" hidden>
                                         <label><input type="checkbox" name="services[]" value="erhvervsrengoring"> Erhvervsrengøring</label>
                                         <label><input type="checkbox" name="services[]" value="ejendomsservice"> Ejendomsservice</label>
-                                        <label><input type="checkbox" name="services[]" value="handyman"> Handyman Services</label>
-                                        <label><input type="checkbox" name="services[]" value="supplies"> Supplies & Produkter</label>
-                                        <label><input type="checkbox" name="services[]" value="piccoline"> Piccoline Ordning</label>
+                                        <label><input type="checkbox" name="services[]" value="handyman"> Handyman services</label>
+                                        <label><input type="checkbox" name="services[]" value="supplies"> Supplies & produkter</label>
+                                        <label><input type="checkbox" name="services[]" value="piccoline"> Piccoline-ordning</label>
                                         <label><input type="checkbox" name="services[]" value="vinduespolering"> Vinduespolering</label>
-                                        <label><input type="checkbox" name="services[]" value="facility-management"> Komplet Facility Management</label>
+                                        <label><input type="checkbox" name="services[]" value="facility-management"> Komplet facility service</label>
                                     </div>
                                 </div>
                             </div>
@@ -61,44 +66,13 @@ scripts:
                                 <label class="form-label" for="kontakt-email">E-mail</label>
                                 <input type="email" id="kontakt-email" name="email" placeholder="Din e-mail" class="form-input" autocomplete="email" required>
                             </div>
-                            <div class="form-row phone-row">
-                                <div class="form-group phone-code">
-                                    <label class="form-label" for="kontakt-country">Landekode</label>
-                                    <select id="kontakt-country" name="country_code" class="form-input">
-                                        <option value="+45" selected>🇩🇰 +45</option>
-                                        <option value="+46">🇸🇪 +46</option>
-                                        <option value="+47">🇳🇴 +47</option>
-                                        <option value="+49">🇩🇪 +49</option>
-                                        <option value="+44">🇬🇧 +44</option>
-                                        <option value="+31">🇳🇱 +31</option>
-                                        <option value="+33">🇫🇷 +33</option>
-                                        <option value="+39">🇮🇹 +39</option>
-                                        <option value="+34">🇪🇸 +34</option>
-                                        <option value="+351">🇵🇹 +351</option>
-                                        <option value="+32">🇧🇪 +32</option>
-                                        <option value="+43">🇦🇹 +43</option>
-                                        <option value="+41">🇨🇭 +41</option>
-                                        <option value="+48">🇵🇱 +48</option>
-                                        <option value="+420">🇨🇿 +420</option>
-                                        <option value="+421">🇸🇰 +421</option>
-                                        <option value="+36">🇭🇺 +36</option>
-                                        <option value="+385">🇭🇷 +385</option>
-                                        <option value="+386">🇸🇮 +386</option>
-                                        <option value="+372">🇪🇪 +372</option>
-                                        <option value="+371">🇱🇻 +371</option>
-                                        <option value="+370">🇱🇹 +370</option>
-                                        <option value="+358">🇫🇮 +358</option>
-                                        <option value="+353">🇮🇪 +353</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="kontakt-phone">Telefonnummer</label>
-                                    <input type="tel" id="kontakt-phone" name="phone" placeholder="12 34 56 78" class="form-input" autocomplete="tel-national" pattern="[0-9 \(\)\+\-]{7,20}" title="Telefonnummer, fx 12 34 56 78" required>
-                                </div>
+                            <div class="form-group">
+                                <label class="form-label" for="kontakt-phone">Telefonnummer</label>
+                                <input type="tel" id="kontakt-phone" name="phone" placeholder="12 34 56 78" class="form-input" autocomplete="tel" pattern="[0-9 \(\)\+\-]{7,20}" title="Telefonnummer, fx 12 34 56 78" required>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="kontakt-message">Jeres behov</label>
-                                <textarea id="kontakt-message" name="message" placeholder="Beskriv jeres behov, så vi kan forberede os bedst muligt" class="form-textarea" required></textarea>
+                                <textarea id="kontakt-message" name="message" placeholder="Hvilke lokaler, hvor mange m² og hvor ofte?" class="form-textarea" required></textarea>
                             </div>
                             <button type="submit" class="btn btn--success btn--md btn--full">Send forespørgsel</button>
                         </form>
@@ -111,152 +85,119 @@ scripts:
         <section class="section">
             <div class="container">
                 <div class="intro">
-                    <h3>Ofte stillede spørgsmål</h3>
+                    <h2 class="heading heading--lg">Ofte stillede spørgsmål</h2>
                 </div>
 
                 <div class="faq-accordion grid grid--2 grid--loose">
-                    <!-- Kolonne 1 -->
                     <div>
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Hvilke områder dækker I?</h4>
+                                <h3 class="heading heading--sm">Hvilke områder dækker I?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
                                 <p>Vi dækker {{ facts.area }}.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Har I forsikring?</h4>
+                                <h3 class="heading heading--sm">Kan vi få et tilbud uden et møde?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Vi har selvfølgelig alle lovpligtige forsikringer. Dette inkluderer ansvarsforsikring samt medarbejderforsikring.</p>
+                                <p>Ja, ofte. Et fast tilbud kan gives ud fra {{ facts.quoteBasis }}. Kræver lokalerne det, foreslår vi at kigge forbi først.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Kan man starte samarbejde uden fysisk møde?</h4>
+                                <h3 class="heading heading--sm">Hvor hurtigt kan I starte?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Det er desværre ikke muligt. Forventningsafstemning er alt, hvilket er grunden til vi er nødsaget til at se jeres lokation for at komme frem til alle de vigtige detaljer, som gør vi får et langt og stærkt samarbejde.</p>
+                                <p>Typisk {{ facts.startTime }}. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Hvor hurtigt kan I starte?</h4>
+                                <h3 class="heading heading--sm">Hvilke virksomheder gør I rent for?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Typisk {{ facts.startTime }}, og akut hjælp efter aftale. Forberedelsestiden giver os mulighed for at planlægge logistikken optimalt og gennemgå jeres lokation grundigt med vores medarbejdere.</p>
+                                <p>Kontorer, kontorfællesskaber, skoler, restauranter, eventlokaler og ejendomme.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Hvilke typer virksomheder betjener I?</h4>
+                                <h3 class="heading heading--sm">Kan I klare en hovedrengøring?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Vi servicerer alle typer erhvervsvirksomheder. Vores nuværende kundeportefølje spænder bredt - fra kontorfællesskaber og eventlokationer til nyistandsatte ejendomme og skoler.</p>
+                                <p>Ja. Vi laver dybdegående rengøring, for eksempel efter en ombygning, før og efter arrangementer eller når et lejemål skal afleveres. Ventilationsrens sker via samarbejdspartner.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Hvor store lokaler kan I håndtere?</h4>
+                                <h3 class="heading heading--sm">Hvornår gør I rent?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Størrelse er intet problem, så længe vi har en realistisk forberedelsesperiode. Med et smil på læben vil vi påstå, at vi godt kunne varetage Københavns Lufthavn - hvis vi fik 3 måneders forberedelse!</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Kan I håndtere specialrengøring?</h4>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Specialrengøringer efter renovation, flytning eller events er noget vi allerede varetager for vores nuværende kunder, så det kan vi sagtens.</p>
+                                <p>Vi gør rent {{ facts.cleaningHours }}, på de tider vi aftaler med jer.</p>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Kolonne 2 -->
                     <div>
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Arbejder I i weekender og helligdage?</h4>
+                                <h3 class="heading heading--sm">Er der en bindingsperiode?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Vi gør rent {{ facts.cleaningHours }}. Vi forsøger at undgå decideret natarbejde, da det ikke er sundt på den lange bane, men ellers er vi fleksible med arbejdstider.</p>
+                                <p>Der er ingen fast bindingsperiode. {{ facts.contractTerms | capitalize }}.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Hvad er minimum kontraktperiode?</h4>
+                                <h3 class="heading heading--sm">Er medarbejderne tjekket?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Det afhænger af kontraktens størrelse. Som standard starter vi med løbende + 1 måned, indtil vi har lært hinanden at kende. Derefter foretrækker vi 3 måneder + løbende opsigelse.</p>
+                                <p>Ja. {{ facts.criminalRecordCheck | capitalize }}.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Har medarbejderne politiattest?</h4>
+                                <h3 class="heading heading--sm">Har I forsikring?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Alle vores medarbejdere har en ren straffeattest. Hvis ønsket kan dette også dokumenteres gennem vores platform for fuld transparens.</p>
+                                <p>Ja. Vi har {{ facts.insurance }}</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Hvem har adgang til vores lokaler?</h4>
+                                <h3 class="heading heading--sm">Skal vi selv stille rengøringsmidler til rådighed?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Kun de medarbejdere som har deres faste gang hos jer får fysisk adgang, samt adgang til den information de har brug for at kunne udføre opgaven på bedst mulig vis.</p>
+                                <p>Nej. Hygiejneprodukter er en del af aftalen: {{ facts.supplies }}. Vi har brug for lidt plads hos jer til at opbevare materiel.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Skal vi stille rengøringsmidler til rådighed?</h4>
+                                <h3 class="heading heading--sm">Bruger I miljøvenlige produkter?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Vi står for alt udstyr og produkter. Dog har vi brug for, at I stiller et mindre antal kvadratmeter til rådighed til opbevaring af materiel.</p>
+                                <p>Ja, {{ facts.ecoLabel }}.</p>
                             </div>
                         </div>
-
                         <div class="faq-item">
                             <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Bruger I miljøvenlige produkter?</h4>
+                                <h3 class="heading heading--sm">Hvem skal vi kontakte?</h3>
                                 <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                             </div>
                             <div class="faq-answer">
-                                <p>Vi prioriterer miljøvenlige produkter, og de fleste af vores produkter er svanemærkede. Bæredygtighed er en vigtig del af vores værdier.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h4>Hvem er vores faste kontaktperson?</h4>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Helt fra start vil I have kontakt med en fast kontaktperson, som med stor sandsynlighed vil være Frederik Vagner Pedersen, der sikrer kontinuitet i kommunikationen.</p>
+                                <p>I får én fast kontaktperson fra start. I kan altid ringe på {{ site.phoneDisplay }}, {{ facts.phoneHours }}, og vi ringer tilbage {{ facts.callback }}.</p>
                             </div>
                         </div>
                     </div>
@@ -280,7 +221,6 @@ scripts:
                         <ul class="checklist checklist--success checklist--muted checklist--spaced">
                             <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Konkurrencedygtige løn- og ansættelsesvilkår</li>
                             <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Mulighed for faglig og personlig udvikling</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Moderne arbejdsplads og teknologi</li>
                             <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Stærkt fællesskab og teamwork</li>
                             <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fleksible arbejdstider</li>
                         </ul>
