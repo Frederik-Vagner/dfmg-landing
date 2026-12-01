@@ -1,0 +1,99 @@
+---
+layout: base.html
+title: "Sådan planlægger og dokumenterer vi rengøringen | DFMG"
+description: "Faste aftaler på en fast plan, opgaverne i en fast rækkefølge og billeder før og efter fra hvert besøg. Sådan ved I, hvad der er lavet."
+---
+
+    <!-- Intro -->
+    <section class="section first">
+        <div class="container">
+            <div class="intro">
+                <h1 class="title">Sådan arbejder vi</h1>
+                <div class="body intro__text intro__text--spaced">Rengøring og facility service, der bliver gjort på samme måde hver gang. Her kan I se, hvordan vi planlægger, udfører og dokumenterer hvert besøg.</div>
+            </div>
+
+            <div class="grid grid--4">
+                <div class="card card--soft card--compact">
+                    <div class="step-number">1</div>
+                    <h2 class="heading heading--sm">Planlagt på forhånd</h2>
+                    <p>Hvert besøg ligger i en fast plan. En fast aftale har sin egen rytme, for eksempel tirsdag og torsdag morgen, og vi planlægger den i god tid.</p>
+                </div>
+
+                <div class="card card--soft card--compact">
+                    <div class="step-number">2</div>
+                    <h2 class="heading heading--sm">En fast rækkefølge på stedet</h2>
+                    <p>Medarbejderne har opgaverne i den rækkefølge, man går gennem jeres lokaler, og en plan over stedet. Så bliver det gjort ens hver gang.</p>
+                </div>
+
+                <div class="card card--soft card--compact">
+                    <div class="step-number">3</div>
+                    <h2 class="heading heading--sm">Billeder før og efter</h2>
+                    <p>Hvert besøg dokumenteres med billeder før og efter, så det er tydeligt, hvad der er gjort, og hvordan det så ud bagefter.</p>
+                </div>
+
+                <div class="card card--soft card--compact">
+                    <div class="step-number">4</div>
+                    <h2 class="heading heading--sm">Tider for hver medarbejder</h2>
+                    <p>Hver medarbejder tjekker ind og ud på besøget. Vi kan se, hvem der var der, og hvor længe, sammenlignet med den planlagte tid.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation -->
+    <section class="section section--primary">
+        <div class="container">
+            <div class="showcase-content">
+                <div>
+                    <h2 class="heading heading--lg">Når I spørger, kan vi vise det</h2>
+                    <p>Har I et spørgsmål til et besøg, kan vi se billederne og tiderne fra netop det besøg. Så taler vi ud fra, hvad der skete, og ikke ud fra hukommelsen.</p>
+                    <p>Bevis for et besøg er billederne og tiderne, ikke en afkrydset liste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact and partners -->
+    <section class="section">
+        <div class="container">
+            <div class="intro">
+                <h2 class="title">Én kontakt, der svarer</h2>
+                <div class="body intro__text intro__text--spaced">I skal ikke lede efter den rigtige person. I ringer eller skriver til os, og vi tager den derfra.</div>
+            </div>
+
+            <div class="row">
+                <div class="card card--soft card--compact card--accent-left">
+                    <h3 class="heading heading--sm">Telefon og svar</h3>
+                    <ul class="checklist checklist--success">
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Telefon {{ facts.phoneHours }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi ringer tilbage {{ facts.callback }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ facts.urgentHelp | capitalize }}</li>
+                    </ul>
+                </div>
+
+                <div class="card card--soft card--compact card--accent-left">
+                    <h3 class="heading heading--sm">Besked direkte til holdet</h3>
+                    <p>Kontoret og medarbejderne skriver sammen i én chat. Når I beder om noget, når beskeden frem til den, der skal være hos jer.</p>
+                </div>
+
+                <div class="card card--soft card--compact card--accent-left">
+                    <h3 class="heading heading--sm">Via samarbejdspartner</h3>
+                    <p>Det, vi ikke selv gør, klarer vi via samarbejdspartnere, så I stadig har én kontakt: {{ facts.viaPartner | join(", ") }}.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="intro card card--primary">
+                <h2 class="heading heading--md">Få et fast tilbud {{ facts.quoteTime }}</h2>
+                <p>Fortæl os, hvad I har brug for, eller ring {{ site.phoneDisplay }} ({{ facts.phoneHours }}).</p>
+                <div class="cluster">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Få et fast tilbud</a>
+                    <a href="/pages/facility/prisberegner.html" class="btn btn--ghost btn--md">Beregn pris</a>
+                </div>
+            </div>
+        </div>
+    </section>
