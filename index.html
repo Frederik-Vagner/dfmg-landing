@@ -1,7 +1,7 @@
 ---
 layout: base.html
-title: "DFMG - Facility service og ejendomsservice"
-description: "DFMG tilbyder erhvervsrengøring, facility management og ejendomsservice. Kontakt os for en uforpligtende samtale."
+title: "Erhvervsrengøring og facility service i København | DFMG"
+description: "Erhvervsrengøring og facility service til kontorer, skoler og restauranter i København og omegn. Fast tilbud inden for 24 timer, opstart typisk 1–2 uger."
 scripts:
   - /js/carousel.js
 ---
@@ -12,51 +12,17 @@ scripts:
         <div class="hero__overlay"></div>
         <div class="container">
             <div class="hero__content">
-                <h1 class="title hero__title">All-in-one facility service</h1>
+                <h1 class="title hero__title">Erhvervsrengøring og facility service i {{ facts.area }}</h1>
                 <div class="stack stack--loose">
-                    <div class="body hero__text">Rengøring, vedligeholdelse og produkter til jeres facility</div>
+                    <div class="body hero__text">{{ facts.team | capitalize }}, der kommer, når det er aftalt, og én kontakt, der svarer. Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</div>
                     <div class="cluster cluster--center">
-                        <a href="/pages/facility/services/facility.html" class="btn btn--success btn--md">Komplet facility service</a>
-                        <a href="/pages/facility/services/services.html" class="btn btn--secondary btn--md">Udforsk løsninger</a>
+                        <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Få et fast tilbud</a>
+                        <a href="/pages/facility/prisberegner.html" class="btn btn--secondary btn--md">Beregn pris</a>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container stack stack--wide">
-            <div class="intro">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">OM DFMG</div>
-            </div>
-
-            <div class="row">
-                <div class="intro">
-                    <h2 class="title">Menneskene bag jeres facility service</h2>
-                    <div class="body intro__text intro__text--tight">Startet for at skabe et stærkere fællesskab og ruske op i en traditionel branche domineret af store koncerner og forældede processer. Vi kombinerer professionel ekspertise med personlig service for at levere pålidelige facility management løsninger til virksomheder i København og omegn.</div>
-                    <div class="body intro__text intro__text--tight">Vores team består af dedikerede fagfolk, der forstår, at hver virksomhed har unikke behov. Det er derfor vi prioriterer personlige relationer og skræddersyede løsninger frem for ensartede standardpakker.</div>
-                    <a href="/pages/facility/indblik/om.html" class="btn btn--primary btn--md">Læs mere om os</a>
-                </div>
-                <div>
-                    <div class="photos-grid">
-                        <div class="photo">
-                            <img src="/images/people/diya.webp" alt="Diya - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
-                        </div>
-                        <div class="photo">
-                            <img src="/images/people/frederik.webp" alt="Frederik - DFMG grundlægger" width="640" height="640" loading="lazy" decoding="async">
-                        </div>
-                        <div class="photo">
-                            <img src="/images/people/raman.webp" alt="Raman - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
-                        </div>
-                        <div class="photo">
-                            <img src="/images/people/vishwas3.webp" alt="Vishwas - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
-                        </div>
-                        <div class="photo">
-                            <img src="/images/people/Anjal.webp" alt="Anjal - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
-                        </div>
-                        <div class="photo photo--bottom">
-                            <img src="/images/people/pabitra2.webp" alt="Pabitra - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
-                        </div>
+                    <div class="trust-row trust-row--on-dark">
+                        <div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> Fast tilbud {{ facts.quoteTime }}</div>
+                        <div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> Opstart typisk {{ facts.startTime }}</div>
+                        <div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> Vi gør rent {{ facts.cleaningHours }}</div>
                     </div>
                 </div>
             </div>
@@ -68,8 +34,8 @@ scripts:
         <div class="container stack stack--wide">
             <div class="intro">
                 <div class="subtitle intro__eyebrow intro__eyebrow--primary">VORES SERVICES</div>
-                <h2 class="title">Facility service hele vejen rundt</h2>
-                <div class="body intro__text">Transparent drift gennem en samlet leverandør - stabil service kvalitet og fleksible løsninger til alle facility behov.</div>
+                <h2 class="title">Det kan vi hjælpe med</h2>
+                <div class="body intro__text">Rengøring, vinduer, ejendomsservice og de små opgaver. Det, vi ikke selv gør, klarer vi via samarbejdspartner, så I har én kontakt. Vil I have det hele i én aftale, så se <a href="/pages/facility/services/facility.html">komplet facility service</a>.</div>
                 <div class="carousel-controls">
                     <button type="button" class="icon-button" data-carousel-prev aria-label="Forrige">
                         <iconify-icon icon="fluent:chevron-left-20-filled" inline></iconify-icon>
@@ -117,19 +83,88 @@ scripts:
         </div>
     </section>
 
+    <!-- What to expect -->
+    <section class="section section--light">
+        <div class="container">
+            <div class="row">
+                <div class="intro intro--start">
+                    <h2 class="title">Hvad I kan regne med</h2>
+                    <ul class="checklist checklist--success checklist--spaced">
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Et fast tilbud {{ facts.quoteTime }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Opstart typisk {{ facts.startTime }}, {{ facts.urgentHelp }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi ringer tilbage {{ facts.callback }}. Telefon {{ facts.phoneHours }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ facts.team | capitalize }} hos jer, ikke et nyt ansigt hver uge</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ facts.criminalRecordCheck | capitalize }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi har {{ facts.insurance }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> El, VVS og arbejde i højden via samarbejdspartner, så I har én kontakt</li>
+                    </ul>
+                </div>
+                <div class="card card--soft card--accent-left card--accent-success">
+                    <h2 class="heading heading--md">Sådan dokumenterer vi besøget</h2>
+                    <p>Hvert besøg dokumenteres med billeder før og efter, og med hvornår hver medarbejder kom og gik. I får {{ facts.documentation }}.</p>
+                    <a href="/pages/facility/saadan-arbejder-vi.html" class="btn btn--primary btn--md">Sådan arbejder vi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container stack stack--wide">
+            <div class="intro">
+                <div class="subtitle intro__eyebrow intro__eyebrow--primary">OM DFMG</div>
+            </div>
+
+            <div class="row">
+                <div class="intro">
+                    <h2 class="title">Menneskene bag jeres facility service</h2>
+                    <div class="body intro__text intro__text--tight">Startet for at skabe et stærkere fællesskab og ruske op i en traditionel branche domineret af store koncerner og forældede processer. Vi kombinerer professionel ekspertise med personlig service for at levere pålidelige facility management løsninger til virksomheder i København og omegn.</div>
+                    <div class="body intro__text intro__text--tight">Vores team består af dedikerede fagfolk, der forstår, at hver virksomhed har unikke behov. Det er derfor vi prioriterer personlige relationer og skræddersyede løsninger frem for ensartede standardpakker.</div>
+                    <a href="/pages/facility/indblik/om.html" class="btn btn--primary btn--md">Læs mere om os</a>
+                </div>
+                <div>
+                    <div class="photos-grid">
+                        <div class="photo">
+                            <img src="/images/people/diya.webp" alt="Diya - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/frederik.webp" alt="Frederik - DFMG grundlægger" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/raman.webp" alt="Raman - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/vishwas3.webp" alt="Vishwas - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/Anjal.webp" alt="Anjal - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo photo--bottom">
+                            <img src="/images/people/pabitra2.webp" alt="Pabitra - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact CTA Section -->
     <section class="section">
         <div class="container">
-            <div class="cta">
+            <div class="cta cta--center">
                 <div>
-                    <h2>Én samlet partner til jeres faciliteter</h2>
-                    <p>Fra rengøring til ejendomsservice – vi skræddersyr en løsning, der passer til jeres behov, så I kan fokusere på jeres kerneforretning.</p>
-                    <div class="cluster">
+                    <h2 class="cta__title">Sådan kommer I i gang</h2>
+                    <ol class="cta__steps">
+                        <li class="cta__step">Ring eller skriv til os</li>
+                        <li class="cta__step">Vi ringer tilbage {{ facts.callback }}</li>
+                        <li class="cta__step">Fast tilbud {{ facts.quoteTime }}</li>
+                        <li class="cta__step">Opstart typisk {{ facts.startTime }}</li>
+                    </ol>
+                    <div class="cluster cluster--center">
                         <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                            <iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et uforpligtende tilbud
+                            <iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et fast tilbud
                         </a>
                         <a href="/pages/facility/prisberegner.html" class="btn btn--ghost btn--md">
-                            <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon>Beregn pris på jeres løsning
+                            <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon>Beregn pris
                         </a>
                     </div>
                 </div>
