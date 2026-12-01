@@ -19,9 +19,13 @@ pageCss:
     <section class="section first">
         <div class="container">
             <div class="intro">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">VORES SPECIALER</div>
-                <h1 class="title">Erhvervsrengøring for alle brancher</h1>
-                <p class="body">Vi leverer skræddersyede rengøringsløsninger til virksomheder i {{ facts.area }} med fokus på kvalitet, pålidelighed og bæredygtighed</p>
+                <div class="subtitle intro__eyebrow intro__eyebrow--primary">ERHVERVSRENGØRING</div>
+                <h1 class="title">Erhvervsrengøring i {{ facts.area }}</h1>
+                <p class="body">{{ facts.team | capitalize }} på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent {{ facts.cleaningHours }} og giver et fast tilbud {{ facts.quoteTime }}.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Få et fast tilbud</a>
+                    <a href="/pages/facility/prisberegner.html" class="btn btn--ghost btn--md">Beregn pris</a>
+                </div>
             </div>
 
             <div class="carousel-controls">
@@ -82,8 +86,7 @@ pageCss:
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Elevatorer og tekniske rum</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Udendørs områder</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vinduespolering</li>
-                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Maintenance support</li>
-                            </ul>
+                                                            </ul>
                         </div>
                     </div>
 
@@ -99,11 +102,11 @@ pageCss:
                         </div>
                         <div class="card__body">
                             <h2 class="heading heading--md">Kontorfællesskaber</h2>
-                            <p>Specialiseret rengøring af shared workspaces, coworking områder og fleksible kontorløsninger med fokus på hygiejne og professionalisme.</p>
+                            <p>Rengøring af kontorfællesskaber og coworking-kontorer, hvor mange deler køkken, mødelokaler og toiletter.</p>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fælles arbejdsområder</li>
-                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Mødelokaler og phone booths</li>
-                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Køkken og pause områder</li>
+                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Mødelokaler og telefonbokse</li>
+                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Køkken og pauseområder</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Reception og lounge</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fleksible tidsplaner</li>
                             </ul>
@@ -123,11 +126,11 @@ pageCss:
                         </div>
                         <div class="card__body">
                             <h2 class="heading heading--md">Eventlokationer</h2>
-                            <p>Hurtig og effektiv før/efter event rengøring af konference- og festlokaler, så jeres venue altid er klar til næste arrangement.</p>
+                            <p>Rengøring før og efter arrangementer i konference- og festlokaler, så lokalerne er klar til det næste.</p>
                             <ul class="checklist checklist--success">
-                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Før/efter event service</li>
+                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Før og efter arrangementer</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Konference og mødelokaler</li>
-                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Festlokaler og ballrooms</li>
+                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fest- og selskabslokaler</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Akut rengøring efter aftale</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fleksible starttider</li>
                             </ul>
@@ -154,7 +157,7 @@ pageCss:
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Kantiner og køkkener</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Sanitære faciliteter</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Miljøvenlige produkter</li>
-                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Efter-skoletid service</li>
+                                <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Rengøring efter skoletid</li>
                             </ul>
                         </div>
                     </div>
@@ -163,95 +166,49 @@ pageCss:
         </div>
     </section>
 
-    <!-- Cleaning Types -->
+    <!-- Cleaning levels -->
     <section class="section">
         <div class="container">
-            <div class="grid grid--3-over-2">
+            <div class="intro">
+                <h2 class="title">Tre niveauer af rengøring</h2>
+                <p class="body">Vi aftaler niveauet for hvert rum, så I betaler for det, I har brug for.</p>
+            </div>
+            <div class="grid grid--3">
                 <div class="card card--accent-top">
-                    <div class="badge-inline badge-inline--dark">Løbende Service</div>
-                    <h2 class="heading heading--md">Let rengøring</h2>
-                    <p>Regelmæssig rengøring der holder jeres faciliteter i topstand hver dag. Perfekt til kontorer og virksomheder med behov for konsistent vedligeholdelse.</p>
-                    <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Støvsugning og gulvvask</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Aftørring af borde og kontaktflader</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Toiletter og køkken</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Tømning af affaldsspande</li>
-                    </ul>
-                </div>
-
-                <div class="card card--accent-top">
-                    <div class="badge-inline badge-inline--dark">Løbende Service</div>
-                    <h2 class="heading heading--md">Grundig rengøring</h2>
-                    <p>Mere omfattende vedligeholdelse, der når alle hjørner og kroge. Ideelt til virksomheder der ønsker ekstra grundighed i den løbende rengøring.</p>
-                    <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Alt fra let rengøring</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Paneler, karme og dørkarme</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Under og bag møbler</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Afkalkning af armaturer og fliser</li>
-                    </ul>
+                    <div class="badge-inline badge-inline--dark">Løbende</div>
+                    <h3 class="heading heading--md">Let rengøring</h3>
+                    <p>Den faste rengøring: støvsugning, gulvvask, borde og kontaktflader, toiletter, køkken og affald.</p>
                 </div>
                 <div class="card card--accent-top">
-                    <div class="badge-inline badge-inline--dark">Intensiv service</div>
-                    <h2 class="heading heading--md">Dybdegående rengøring</h2>
-                    <p>Omfattende hovedrengøring fra gulv til loft. Perfekt til årlig hovedrengøring, flytterengøring eller efter renoveringer.</p>
-                    <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Komplet dybderengøring</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Specialudstyr og teknikker</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Gulvbehandling og voksning</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Desinfektion af alle flader</li>
-                    </ul>
+                    <div class="badge-inline badge-inline--dark">Løbende</div>
+                    <h3 class="heading heading--md">Grundig rengøring</h3>
+                    <p>Det hele fra let rengøring, plus paneler, karme, under og bag møbler og afkalkning af armaturer og fliser.</p>
                 </div>
                 <div class="card card--accent-top">
-                    <div class="badge-inline badge-inline--dark">Special service</div>
-                    <h2 class="heading heading--md">Ventilationsrengøring</h2>
-                    <p>Effektiv rens af ventilationssystemer for bedre indeklima og forebyggelse af skimmel og bakterier. Udføres via samarbejdspartner.</p>
-                    <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Professionel rens af ventilationskanaler</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Forbedret luftkvalitet</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Forebygger skimmel og bakterier</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Udføres med specialudstyr</li>
-                    </ul>
-                </div>
-                <div class="card card--accent-top">
-                    <div class="badge-inline badge-inline--dark">Special service</div>
-                    <h2 class="heading heading--md">Flytterengøring</h2>
-                    <p>Grundig rengøring af hele boligen, så den er klar til ind- eller udflytning.</p>
-                    <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Rengøring af alle rum og overflader</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Grundig køkken- og badeværelsesrengøring</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vinduespolering inkluderet</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Afsluttende kvalitetskontrol</li>
-                    </ul>
+                    <div class="badge-inline badge-inline--dark">Efter behov</div>
+                    <h3 class="heading heading--md">Dybdegående rengøring</h3>
+                    <p>Hovedrengøring fra gulv til loft, for eksempel en gang om året, efter en ombygning eller når et lejemål skal afleveres. Ventilationsrens via samarbejdspartner.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Stability Section -->
-    <section class="section section--fullheight">
+    <section class="section">
         <div class="container">
             <div class="intro">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">VORES VÆRDIER</div>
-                <h2 class="title">Hvordan vi sikrer succesfulde relationer og resultater</h2>
-                <div class="body intro__text">Høj kvalitet er forventet, men Stabilitet, gennemsigtighed og fleksibilitet er nøglerne</div>
+                <div class="subtitle intro__eyebrow intro__eyebrow--primary">FAST PLAN</div>
+                <h2 class="title">Faste folk, der ved, hvad der skal gøres</h2>
+                <div class="body intro__text">Vi gør rent {{ facts.cleaningHours }}, på de dage og tider vi aftaler med jer.</div>
             </div>
             <div class="row row--center row--1-2">
                 <div class="intro intro--start">
-                    <div class="subtitle intro__eyebrow intro__eyebrow--primary">STABILITET</div>
-                    <h3>Samme personale, til tiden, efter aftale</h3>
-                    <p>Hos DFMG bruger vi ikke underleverandører til rengøringen, da det skaber ustabilitet i både kvalitet og udførelse. Med os får du det samme personale hver gang</p>
-                    <div class="aside-note">
-                        <span>Dog udskift af personale ved sygdom eller ferie</span>
-                    </div>
-
-                    <p>Vi kommer altid til tiden som aftalt. Når vi siger vi kommer, så kommer vi - uden undskyldninger eller forsinkelser.</p>
-
-                    <h3>Jeres skræddersyede service skema</h3>
-                    <p>Hver kunde får et detaljeret skema - ingen gætteri om hvad der bliver gjort</p>
-                    <div class="aside-note aside-note--link">
-                        <span>Se eksempel på et rengøringskema</span>
-                        <iconify-icon icon="fluent:arrow-right-20-filled" inline></iconify-icon>
-                    </div>
+                    <div class="subtitle intro__eyebrow intro__eyebrow--primary">FASTE FOLK</div>
+                    <h3>De samme ansigter som udgangspunkt</h3>
+                    <p>I får {{ facts.team }}, der lærer jeres lokaler at kende. Ved sygdom og ferie sætter vi en afløser ind, som arbejder efter den samme plan.</p>
+                    <p>{{ facts.criminalRecordCheck | capitalize }}.</p>
+                    <h3>En plan for hvert rum</h3>
+                    <p>I får en plan, der viser, hvad der gøres i hvert rum, og hvilke dage. Så er der ikke noget at gætte på.</p>
                 </div>
 
                 <div class="card">
@@ -278,7 +235,7 @@ pageCss:
             </div>
 
             <div class="note note--success">
-                <p><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> <strong>Fordelen:</strong> I ved præcis hvad der sker hvornår - og vi kan nemt tilpasse hvis jeres behov ændrer sig</p>
+                <p><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> <strong>Fordelen:</strong> I ved, hvad der sker hvornår, og vi kan ændre planen, når jeres behov ændrer sig.</p>
             </div>
         </div>
     </section>
@@ -287,34 +244,14 @@ pageCss:
     <section class="section">
         <div class="container">
             <div class="intro intro--tight">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">GENNEMSIGTIGHED</div>
-                <h2 class="title">I ved altid præcis hvad der sker</h2>
-                <p class="body">I kundeportalen kan I se jeres besøg og billederne fra dem</p>
+                <div class="subtitle intro__eyebrow intro__eyebrow--primary">DOKUMENTATION</div>
+                <h2 class="title">Sådan dokumenterer vi besøget</h2>
+                <p class="body">I får {{ facts.documentation }}. Så kan I vise jeres ledelse, kunder eller lejere, at rengøringen er udført, uden selv at være til stede. Eksemplet nedenfor er opdigtet.</p>
             </div>
 
             <div class="grid grid--2 grid--loose grid--wide">
                 <div class="card card--compact">
-                    <h3>Rengøringspersonale</h3>
-                    <div class="cluster cluster--center cluster--loose">
-                        <div class="staff-member">
-                            <img src="/images/people/raman.webp" width="750" height="1334" loading="lazy" alt="Raman Nepal" class="staff-member__avatar">
-                            <div>
-                                <div class="staff-member__name">Raman Nepal</div>
-                                <div class="staff-member__role">Rengøringsleder</div>
-                            </div>
-                        </div>
-                        <div class="staff-member">
-                            <img src="/images/people/diya.webp" width="750" height="1334" loading="lazy" alt="Diya Phuyal" class="staff-member__avatar">
-                            <div>
-                                <div class="staff-member__name">Diya Phuyal</div>
-                                <div class="staff-member__role">Rengøringsmedarbejder</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card card--compact">
-                    <h3>Foto dokumentation</h3>
+                    <h3>Billeder</h3>
                     <div class="photo-options">
                         <div class="photo-option">
                             <div class="photo-option__label">Ingen billeder</div>
@@ -326,26 +263,12 @@ pageCss:
                         </div>
                         <div class="photo-option">
                             <div class="photo-option__label">Før/efter billeder</div>
-                            <div class="photo-option__status photo-option__status--blue">Anbefalet til events og deep cleaning</div>
+                            <div class="photo-option__status photo-option__status--blue">Anbefalet til arrangementer og dybdegående rengøring</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="card card--compact grid__tall-cell">
-                    <h3>Kalender overblik</h3>
-                    <div class="schedule-mock">
-                        <div class="schedule-mock__month">Februar</div>
-                        <div class="schedule-mock__grid">
-                            <div class="schedule-mock__weekday">M</div><div class="schedule-mock__weekday">T</div><div class="schedule-mock__weekday">O</div><div class="schedule-mock__weekday">T</div><div class="schedule-mock__weekday">F</div><div class="schedule-mock__weekday">L</div><div class="schedule-mock__weekday">S</div>
-                            <div class="schedule-mock__day">1</div><div class="schedule-mock__visit schedule-mock__visit--completed"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">3</div><div class="schedule-mock__visit schedule-mock__visit--completed"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">5</div><div class="schedule-mock__day">6</div><div class="schedule-mock__visit schedule-mock__visit--completed"><div>Rengøring grundig</div><div>18:00-22:00</div></div>
-                            <div class="schedule-mock__day">8</div><div class="schedule-mock__visit schedule-mock__visit--completed"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">10</div><div class="schedule-mock__visit schedule-mock__visit--completed"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">12</div><div class="schedule-mock__day">13</div><div class="schedule-mock__visit schedule-mock__visit--completed"><div>Rengøring grundig</div><div>18:00-22:00</div></div>
-                            <div class="schedule-mock__day">15</div><div class="schedule-mock__visit schedule-mock__visit--completed"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">17</div><div class="schedule-mock__visit schedule-mock__visit--upcoming"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">19</div><div class="schedule-mock__day">20</div><div class="schedule-mock__visit schedule-mock__visit--upcoming"><div>Rengøring grundig</div><div>18:00-22:00</div></div>
-                            <div class="schedule-mock__day">22</div><div class="schedule-mock__visit schedule-mock__visit--upcoming"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">24</div><div class="schedule-mock__visit schedule-mock__visit--upcoming"><div>Rengøring let</div><div>18:00-22:00</div></div><div class="schedule-mock__day">26</div><div class="schedule-mock__day">27</div><div class="schedule-mock__visit schedule-mock__visit--upcoming"><div>Rengøring grundig</div><div>18:00-22:00</div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card card--compact grid__tall-cell">
+                <div class="card card--compact">
                     <h3>Slutrapport</h3>
                     <div class="report-mock">
                         <div class="report-mock__summary">
@@ -354,9 +277,9 @@ pageCss:
                             </div>
 
                             <div class="report-mock__details">
-                                <strong>Location:</strong> Eksempel ApS<br>
-                                <strong>Task:</strong> Let Rengøring<br>
-                                <strong>Address:</strong> Eksempelvej 1, 1000 København K
+                                <strong>Sted:</strong> Eksempel ApS<br>
+                                <strong>Opgave:</strong> Let rengøring<br>
+                                <strong>Adresse:</strong> Eksempelvej 1, 1000 København K
                             </div>
 
                             <div class="report-mock__times">
@@ -373,83 +296,31 @@ pageCss:
                 </div>
             </div>
 
-            <div class="note note--primary">
-                <p><iconify-icon icon="fluent:lightbulb-20-filled" inline></iconify-icon> <strong>Fordelen:</strong> I kan dokumentere overfor jeres ledelse, kunder eller lejere at rengøringen er udført professionelt - uden selv at være til stede</p>
-            </div>
         </div>
     </section>
 
-    <!-- Flexibility Section -->
+    <!-- Questions -->
     <section class="section">
         <div class="container">
             <div class="intro">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">FLEKSIBILITET</div>
-                <h3>Vi tilpasser os jeres rytme</h3>
-                <p>Fra daglige rutiner til akutte behov - vi følger jeres virksomheds tempo og behov.</p>
-
-                <p>Vores fleksibilitet spænder over tre områder: <strong>Timing</strong> hvor vi arbejder efter arbejdstid, weekender og fleksible starttider så I aldrig bliver forstyrret. <strong>Service tilpasning</strong> hvor vi skalerer op ved events og ned i ferieperioder efter jeres behov. Og <strong>akut respons</strong> hvor vi efter aftale løser spild, uheld og særlige situationer, når det brænder på.</p>
-
-                <p>Uanset hvad der sker i jeres virksomhed, så finder vi en løsning der passer jer.</p>
+                <h2 class="title">Det spørger kunder ofte om</h2>
             </div>
-
-            <div class="grid grid--3 grid--tight">
-                <!-- Eksempel 1: Ekstra service -->
-                <div class="chat">
-                    <div class="chat__header">Ekstra Service</div>
-                    <div class="message message--in">
-                        <span>Hej! Vi har et stort klientmøde i morgen. Har I mulighed for ekstra grundig rengøring i dag?</span>
-                        <div class="message__time">14:32</div>
-                    </div>
-                    <div class="message message--out">
-                        <span>Ja, det kan vi sagtens! Hvad tid passer jer bedst?</span>
-                        <div class="message__time">14:35</div>
-                    </div>
-                    <div class="message message--in">
-                        <span>Efter kl. 17 ville være perfekt</span>
-                        <div class="message__time">14:36</div>
-                    </div>
-                    <div class="message message--out">
-                        <span>✅ Booket! Vi kommer kl. 17:30 og gør kontoret møde-klar</span>
-                        <div class="message__time">14:37</div>
-                    </div>
+            <div class="grid grid--2">
+                <div class="card card--compact">
+                    <h3 class="heading heading--sm">Hvor hurtigt kan I starte?</h3>
+                    <p>Typisk {{ facts.startTime }} efter, at I har sagt ja. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
                 </div>
-
-                <!-- Eksempel 2: Timing ændring -->
-                <div class="chat">
-                    <div class="chat__header">Timing Ændring</div>
-                    <div class="message message--in">
-                        <span>Vi har et vigtigt morgenmøde i morgen. Kan I komme tidligere end normalt?</span>
-                        <div class="message__time">16:45</div>
-                    </div>
-                    <div class="message message--out">
-                        <span>Selvfølgelig! Hvad med kl. 06:00-07:30?</span>
-                        <div class="message__time">16:48</div>
-                    </div>
-                    <div class="message message--in">
-                        <span>Perfekt, tak!</span>
-                        <div class="message__time">16:49</div>
-                    </div>
-                    <div class="message message--out">
-                        <span>Vi er der kl. 06:00 sharp 💪</span>
-                        <div class="message__time">16:50</div>
-                    </div>
+                <div class="card card--compact">
+                    <h3 class="heading heading--sm">Hvordan får vi en pris?</h3>
+                    <p>Vi giver et fast tilbud {{ facts.quoteTime }}. Tilbuddet kan ofte gives ud fra {{ facts.quoteBasis }}, så et møde er ikke altid nødvendigt.</p>
                 </div>
-
-                <!-- Eksempel 3: Akut situation -->
-                <div class="chat">
-                    <div class="chat__header">Akut Situation</div>
-                    <div class="message message--in">
-                        <span>SOS! Kaffe spildt over hele gulvtæppet i receptionen 😱</span>
-                        <div class="message__time">11:23</div>
-                    </div>
-                    <div class="message message--out">
-                        <span>På vej! Vi tager specialudstyr med</span>
-                        <div class="message__time">11:25</div>
-                    </div>
-                    <div class="message message--out">
-                        <span>Opgaven er løst</span>
-                        <div class="message__time">12:40</div>
-                    </div>
+                <div class="card card--compact">
+                    <h3 class="heading heading--sm">Hvem gør rent hos os?</h3>
+                    <p>{{ facts.team | capitalize }}, som kender jeres plan. {{ facts.criminalRecordCheck | capitalize }}.</p>
+                </div>
+                <div class="card card--compact">
+                    <h3 class="heading heading--sm">Er I forsikret?</h3>
+                    <p>Ja. Vi har {{ facts.insurance }}</p>
                 </div>
             </div>
         </div>
@@ -460,15 +331,15 @@ pageCss:
         <div class="container">
             <div class="cta">
                 <div>
-                    <h2>Professionel rengøring til erhverv</h2>
-                    <p>Effektiv, fleksibel og grundig rengøring tilpasset jeres arbejdsplads.</p>
-                    <p>Vi sørger for daglig rengøring hos <strong>virksomheder i {{ facts.area }}</strong>.</p>
+                    <h2>Få et fast tilbud på jeres rengøring</h2>
+                    <p>Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}. Vil I først se et estimat, kan I bruge prisberegneren.</p>
+                    <p>Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
                     <div class="cluster">
                         <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                            <iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et tilbud
+                            <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Få et fast tilbud
                         </a>
-                        <a href="/pages/facility/kontakt.html" class="btn btn--secondary btn--md">
-                            <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os
+                        <a href="/pages/facility/prisberegner.html" class="btn btn--secondary btn--md">
+                            <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon>Beregn pris
                         </a>
                     </div>
                 </div>
