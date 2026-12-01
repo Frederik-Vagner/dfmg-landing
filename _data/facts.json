@@ -1,5 +1,5 @@
 {
-  "//": "Approved business facts (the facility fact pass of 2026-10-18). Pages use them as {{ facts.<key> }}; the copy around them is free, the values are not. Change a value only in a PR of its own that says so in its title. Contact details (phone, email, CVR, address) are in site.json.",
+  "//": "Approved business facts (the facility fact pass of 2026-10-18). Pages use them as {{ facts.<key> }}; the copy around them is free, the values are not. Change a value only in a PR of its own that says so in its title. Contact details (phone, email, CVR, address) are in site.json. New facts of 2026-12-01 (Frederik) name their source under \"sources\".",
   "asOf": "2026-10-18",
   "founded": {
     "year": 2024,
@@ -23,5 +23,28 @@
     "HACCP",
     "ventilationsrens",
     "facadearbejde i højden"
-  ]
+  ],
+  "updated": "2026-12-01",
+  "insurance": "ansvarsforsikring hos If på op til 10 mio. kr.",
+  "contractTerms": "vilkår aftales med hver kunde efter størrelse og samarbejde",
+  "criminalRecordCheck": "alle medarbejdere tjekkes med straffeattest, før de starter",
+  "ecoLabel": "næsten alle vores produkter er svanemærkede",
+  "siteVisitAlways": false,
+  "quoteBasis": "prisberegneren og en samtale",
+  "team": "faste folk",
+  "documentation": "billeder og tider fra hvert besøg via kundeportalen eller en rapport på e-mail, som I foretrækker",
+  "supplies": "hygiejneprodukter fyldes op ved besøgene efter behov og på bestilling",
+  "jobsNeedDrivingLicence": false,
+  "sources": {
+    "insurance": "Frederik, 2026-12-01: the liability policy with If (Frederik keeps the policy)",
+    "contractTerms": "Frederik, 2026-12-01: no fixed period; never write a number",
+    "criminalRecordCheck": "Frederik, 2026-12-01: every employee is checked before starting",
+    "ecoLabel": "Frederik, 2026-12-01: \"næsten alle\", never \"alle\"",
+    "siteVisitAlways": "Frederik, 2026-12-01: a site visit is not always needed; never promise one",
+    "quoteBasis": "Frederik, 2026-12-01: a fixed quote can be given from the calculator and a call (quoteTime unchanged)",
+    "team": "Frederik, 2026-12-01: \"faste folk\" as a rule; never \"always the same people\"",
+    "documentation": "Frederik, 2026-12-01: photos and times via the client portal or an email report, as the client prefers",
+    "supplies": "Frederik, 2026-12-01: part of the agreement; refilled at the visits as needed, and on request",
+    "jobsNeedDrivingLicence": "Frederik, 2026-12-01: no driving licence needed (car-free)"
+  }
 }
