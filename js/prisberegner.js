@@ -50,6 +50,35 @@
 
         const PHOTO_LABELS = { none: 'Ingen billeder', after: 'Billeder (efter)', 'before-after': 'Billeder (før & efter)' };
 
+        const DAY_NAMES = { monday: 'mandag', tuesday: 'tirsdag', wednesday: 'onsdag', thursday: 'torsdag', friday: 'fredag', saturday: 'lørdag', sunday: 'søndag' };
+
+        // The estimate travels to kontakt.html?fra=prisberegner in sessionStorage,
+        // as plain lines of text: the contact page shows them and sends them in a
+        // hidden field. Nothing leaves the browser until the form is sent.
+        const ESTIMATE_KEY = 'dfmg-estimate';
+
+        function saveEstimate(prices, area) {
+            const days = Object.keys(DAY_NAMES)
+                .filter(day => state.cleaningTypes[day])
+                .map(day => `${DAY_NAMES[day]} (${state.cleaningTypes[day]})`);
+            const size = state.sizeMethod === 'employees'
+                ? `ca. ${area} m² (${state.employees} medarbejdere)`
+                : `${area} m²`;
+            const lines = [
+                `Størrelse: ${size}`,
+                `Mødelokaler: ${state.meetingRooms}, toiletter: ${state.toilets}, køkkener: ${state.kitchens}`,
+                `Dage: ${days.length ? days.join(', ') : 'ingen valgt'}`,
+                PHOTO_LABELS[state.photos],
+                `Opgaver: ${getTaskSummary()}`,
+                `Estimat: ${prices.total.toLocaleString('da-DK')} kr pr. måned`
+            ];
+            try {
+                sessionStorage.setItem(ESTIMATE_KEY, JSON.stringify({ lines }));
+            } catch (e) {
+                // Private mode or storage off: the contact page then shows no summary.
+            }
+        }
+
         // State management
         let state = {
             sizeMethod: 'area',
@@ -158,6 +187,7 @@
             document.querySelector('[data-price="tasks"] [data-value]').textContent = `${prices.tasks.toLocaleString('da-DK')} kr`;
             document.querySelector('[data-price="discount"] [data-value]').textContent = `-${prices.discountAmount.toLocaleString('da-DK')} kr`;
             document.getElementById('monthly-price').textContent = `${prices.total.toLocaleString('da-DK')} kr`;
+            document.getElementById('sticky-price').textContent = `${prices.total.toLocaleString('da-DK')} kr`;
 
             // Update dynamic labels
             document.querySelector('[data-price="base"] [data-label]').textContent = `Basispris (${area} m²)`;
@@ -176,6 +206,8 @@
 
             // Update task summary
             document.getElementById('task-summary-text').textContent = getTaskSummary();
+
+            saveEstimate(prices, area);
         }
 
         // Efficient input handling

@@ -35,6 +35,14 @@ scripts:
                         <!-- Hidden fields for Formspree -->
                         <input type="hidden" name="_subject" value="Ny henvendelse fra DFMG hjemmeside">
                         <input type="hidden" name="_next" value="https://dfmg.dk/pages/facility/tak.html">
+                        <input type="hidden" name="kilde" value="kontakt">
+                        <input type="hidden" name="prisberegner" value="">
+                            <!-- Filled by js/kontakt.js when the visitor comes from the calculator (?fra=prisberegner) -->
+                            <div class="form-group card card--soft" id="estimate-summary" hidden>
+                                <h3 class="heading heading--sm">Jeres estimat fra prisberegneren</h3>
+                                <ul class="checklist checklist--muted" id="estimate-lines"></ul>
+                                <p>Estimatet sendes med jeres forespørgsel. Skriv gerne i "Jeres behov", hvis noget skal være anderledes.</p>
+                            </div>
                             <div class="form-group">
                                 <div class="custom-dropdown">
                                     <div class="dropdown-selected" data-action="toggle-dropdown" role="button" tabindex="0" aria-expanded="false">

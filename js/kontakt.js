@@ -79,3 +79,40 @@
                 faqQuestion.classList.add('active');
             }
         });
+
+        // Where the request came from, and the calculator's estimate.
+        // A link such as kontakt.html?fra=prisberegner sets the hidden "kilde"
+        // field; from the calculator the estimate saved in sessionStorage by
+        // js/prisberegner.js is shown above the form and sent in a hidden field.
+        (function () {
+            const from = new URLSearchParams(window.location.search).get('fra');
+            if (!from || !/^[a-z0-9-]{1,40}$/.test(from)) return;
+
+            const source = document.querySelector('input[name="kilde"]');
+            if (source) source.value = from;
+            if (from !== 'prisberegner') return;
+
+            let estimate = null;
+            try {
+                estimate = JSON.parse(sessionStorage.getItem('dfmg-estimate'));
+            } catch (e) {
+                estimate = null;
+            }
+            if (!estimate || !Array.isArray(estimate.lines) || !estimate.lines.length) return;
+
+            const list = document.getElementById('estimate-lines');
+            estimate.lines.forEach(line => {
+                const item = document.createElement('li');
+                item.textContent = String(line);
+                list.appendChild(item);
+            });
+            document.querySelector('input[name="prisberegner"]').value = estimate.lines.join('\n');
+            document.getElementById('estimate-summary').hidden = false;
+
+            // The calculator prices office cleaning, so tick that service.
+            const cleaning = document.querySelector('#dropdown-options input[value="erhvervsrengoring"]');
+            if (cleaning && !cleaning.checked) {
+                cleaning.checked = true;
+                cleaning.dispatchEvent(new Event('change'));
+            }
+        })();

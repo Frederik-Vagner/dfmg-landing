@@ -1,7 +1,7 @@
 ---
 layout: base.html
-title: "DFMG - Tak for din besked"
-description: "Tak for din henvendelse til DFMG. Vi vender tilbage hurtigst muligt."
+title: "Tak for jeres forespørgsel | DFMG"
+description: "Vi har fået jeres forespørgsel. Vi ringer tilbage samme dag inden for åbningstiden og giver et fast tilbud inden for 24 timer."
 robots: "noindex, follow"
 ---
 
@@ -12,10 +12,10 @@ robots: "noindex, follow"
                     <iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon>
                 </div>
 
-                <h1 class="title">Tak for din henvendelse!</h1>
+                <h1 class="title">Tak, vi har fået jeres forespørgsel</h1>
 
                 <p class="lead">
-                    Vi har modtaget din forespørgsel og vender tilbage med et fast tilbud {{ facts.quoteTime }}.
+                    Vi ringer tilbage {{ facts.callback }} ({{ facts.phoneHours }}) og giver jer et fast tilbud {{ facts.quoteTime }}.
                 </p>
 
                 <div class="stack stack--wide">
@@ -28,11 +28,12 @@ robots: "noindex, follow"
 
                     <div class="card card--soft">
                         <h2 class="heading heading--md">Hvad sker der nu?</h2>
-                        <ul class="checklist checklist--success checklist--narrow">
-                            <li><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon> Vi gennemgår din forespørgsel</li>
-                            <li><iconify-icon icon="fluent:clipboard-text-20-filled" inline></iconify-icon> Vi forbereder os ud fra din information</li>
-                            <li><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon> Vi kontakter dig inden for 24 timer</li>
-                        </ul>
+                        <ol class="checklist checklist--success checklist--narrow">
+                            <li><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon> Vi ringer tilbage {{ facts.callback }} ({{ facts.phoneHours }}) og spørger ind til det, vi mangler.</li>
+                            <li><iconify-icon icon="fluent:document-20-filled" inline></iconify-icon> I får et fast tilbud {{ facts.quoteTime }}. Ofte kan det gives ud fra {{ facts.quoteBasis }}.</li>
+                            <li><iconify-icon icon="fluent:calendar-20-filled" inline></iconify-icon> Siger I ja, starter vi typisk om {{ facts.startTime }}.</li>
+                        </ol>
+                        <p>Haster det, så ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
                     </div>
                 </div>
             </div>

@@ -50,6 +50,7 @@
                     <form class="stacked-form" action="{{ site.formEndpoint if isProduction else '#preview' }}" method="POST">
                         <input type="hidden" name="_subject" value="{{ t.form.email_subject }}">
                         <input type="hidden" name="_next" value="https://dfmg.dk{{ t.formAction }}">
+                        <input type="hidden" name="kilde" value="platform-demo">
                         <div class="grid grid--2 grid--tight">
                             <div class="form-group">
                                 <label for="demo-name">{{ t.form.label_name }}</label>

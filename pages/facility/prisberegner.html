@@ -357,15 +357,21 @@ pageCss:
                         </div>
                     </div>
 
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md calc-column__cta">
+                    <a href="/pages/facility/kontakt.html?fra=prisberegner" class="btn btn--success btn--md calc-column__cta">
                         <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>
-                        Kontakt os for tilbud
+                        Send som forespørgsel
                     </a>
 
                     <p class="disclaimer calc-column__note">
-                        Dette er et estimat baseret på dine oplysninger. Den endelige pris kan variere afhængigt af specifikke forhold og krav. Kontakt os for et præcist tilbud.
+                        Dette er et estimat ud fra jeres oplysninger. Send det som forespørgsel, så får I et fast tilbud {{ facts.quoteTime }}.
                     </p>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- On a phone the estimate stays in view at the bottom while the fields are filled in -->
+    <div class="calc-sticky">
+        <span class="calc-sticky__price">Estimat <strong id="sticky-price">8.450 kr</strong> pr. måned</span>
+        <a href="/pages/facility/kontakt.html?fra=prisberegner" class="btn btn--success btn--sm calc-sticky__cta">Få tilbud</a>
+    </div>
