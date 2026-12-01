@@ -624,26 +624,6 @@ a.card {
     color: var(--success);
 }
 
-/* ── Price Display ── */
-.price-tag {
-    text-align: center;
-    padding: var(--space-md);
-}
-
-.price-tag__label {
-    color: var(--gray);
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
-    margin-bottom: var(--space-2xs);
-}
-
-.price-tag__amount {
-    font-size: var(--text-2xl);
-    font-weight: var(--font-weight-bold);
-    color: var(--primary);
-}
-
 /* ── Shop Item ── */
 .shop-preview {
     display: grid;
@@ -707,14 +687,6 @@ a.card {
     .card--sidebar {
         margin: 0 var(--space-xs);
         overflow-wrap: break-word;
-    }
-
-    .price-tag {
-        padding: var(--space-sm);
-    }
-
-    .price-tag__amount {
-        font-size: var(--text-xl);
     }
 
     .shop-preview {
