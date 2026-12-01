@@ -547,33 +547,6 @@ a.card {
     flex-grow: 1;
 }
 
-/* ── Staff card ── */
-.staff-member {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-}
-
-.staff-member__avatar {
-    width: 60px;
-    height: 60px;
-    border-radius: var(--radius-md);
-    flex-shrink: 0;
-    object-fit: cover;
-}
-
-.staff-member__name {
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: 2px;
-}
-
-.staff-member__role {
-    font-size: var(--text-xs);
-    color: var(--gray);
-}
-
-
 /* ── Gallery card (image + content) ── */
 
 /* ── Compact card (small padding, inline data) ── */
