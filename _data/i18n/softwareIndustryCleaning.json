@@ -29,7 +29,7 @@
         "id": "crews",
         "eyebrow": "CREWS",
         "title": "Crews that move between sites",
-        "body": "Several people on one visit, each with their own check-in, check-out and time. Task templates carry the method, the products and the time for each client.",
+        "body": "Several people on one visit, each with their own check-in, check-out and time.",
         "outcome": { "icon": "fluent:people-team-20-filled", "text": "Each person on a crew keeps their own time" }
       },
       {
@@ -62,7 +62,6 @@
     "faq": {
       "title": "Questions cleaning companies ask",
       "items": [
-        { "q": "Can a visit carry the method and the products for that client?", "a": "Yes. Task templates carry the method, the products and the time per client." },
         { "q": "Can several people clean the same site together?", "a": "Yes. Each person on a crew has their own check-in and check-out." },
         { "q": "Which rhythms can a clean have?", "a": "Daily, weekly, every two weeks, chosen weekdays, monthly, \"the first Monday\" and yearly." }
       ]
@@ -105,7 +104,7 @@
         "id": "crews",
         "eyebrow": "HOLD",
         "title": "Hold, der flytter sig mellem adresser",
-        "body": "Flere personer på ét besøg, hver med sin egen check-ind, check-ud og tid. Opgaveskabeloner bærer metoden, produkterne og tiden for hver kunde.",
+        "body": "Flere personer på ét besøg, hver med sin egen check-ind, check-ud og tid.",
         "outcome": { "icon": "fluent:people-team-20-filled", "text": "Hver person på et hold har sin egen tid" }
       },
       {
@@ -138,7 +137,6 @@
     "faq": {
       "title": "Spørgsmål fra rengøringsvirksomheder",
       "items": [
-        { "q": "Kan et besøg bære metoden og produkterne for kunden?", "a": "Ja. Opgaveskabeloner bærer metoden, produkterne og tiden pr. kunde." },
         { "q": "Kan flere personer gøre rent det samme sted sammen?", "a": "Ja. Hver person på et hold har sin egen check-ind og check-ud." },
         { "q": "Hvilke rytmer kan en rengøring have?", "a": "Dagligt, ugentligt, hver anden uge, valgte ugedage, månedligt, \"den første mandag\" og årligt." }
       ]
