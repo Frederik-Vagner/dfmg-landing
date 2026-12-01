@@ -3,7 +3,7 @@
     "hero": {
       "subtitle": "LOGISTICS",
       "title": "Know what is in every storage before you run out",
-      "body": "Products and equipment by storage, every movement in and out, and a level that warns you when something runs low.",
+      "body": "Products and equipment by storage, every movement in and out, and a low-stock level for each item.",
       "jump_label": "Jump to"
     },
     "sections": [
@@ -29,10 +29,10 @@
         "id": "low-stock",
         "jump": "Low stock",
         "eyebrow": "LOW STOCK",
-        "title": "A warning before the shelf is empty",
+        "title": "See what runs low before the shelf is empty",
         "body": "Set a level for each item. When stock falls under it, you see it in the platform.",
         "illustration": "i15-low-stock",
-        "illustrationAlt": "An illustration of two stock levels, one under its line, with a warning"
+        "illustrationAlt": "An illustration of two stock levels, one under its line"
       }
     ],
     "faq": {
@@ -57,7 +57,7 @@
     "hero": {
       "subtitle": "LOGISTIK",
       "title": "Vid, hvad der er på hvert lager, før det slipper op",
-      "body": "Produkter og udstyr efter lager, hver bevægelse ind og ud, og et niveau, der advarer jer, når noget er ved at slippe op.",
+      "body": "Produkter og udstyr efter lager, hver bevægelse ind og ud, og et minimumsniveau for hver vare.",
       "jump_label": "Gå til"
     },
     "sections": [
@@ -83,10 +83,10 @@
         "id": "low-stock",
         "jump": "Lav beholdning",
         "eyebrow": "LAV BEHOLDNING",
-        "title": "En advarsel, før hylden er tom",
+        "title": "Se, hvad der er ved at slippe op, før hylden er tom",
         "body": "Sæt et niveau for hver vare. Når beholdningen kommer under det, ser I det i platformen.",
         "illustration": "i15-low-stock",
-        "illustrationAlt": "En illustration af to lagerniveauer, det ene under sin linje, med en advarsel"
+        "illustrationAlt": "En illustration af to lagerniveauer, det ene under sin linje"
       }
     ],
     "faq": {

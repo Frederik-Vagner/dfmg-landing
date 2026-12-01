@@ -149,12 +149,6 @@
     --note-colour: var(--success-text);
 }
 
-.note--primary {
-    --note-bg: var(--bg-primary-subtle);
-    --note-border: var(--border-primary);
-    --note-colour: var(--primary-text);
-}
-
 /* Photo Documentation Options */
 .photo-options {
     display: flex;
@@ -190,71 +184,6 @@ color: var(--charcoal);
 .photo-option__status--red { color: var(--danger-text); }
 .photo-option__status--green { color: var(--success-text); }
 .photo-option__status--blue { color: var(--primary-text); }
-
-.chat {
-    background: var(--white);
-    border-radius: var(--radius-sm);
-    padding: 0;
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-}
-
-.chat__header {
-    background: var(--charcoal);
-    padding: var(--space-xs);
-    font-weight: var(--font-weight-semibold);
-    font-size: var(--text-sm);
-    text-align: center;
-    color: var(--white);
-}
-
-.message {
-    margin: var(--space-xs) var(--space-xs) 0.05rem var(--space-xs);
-    max-width: 85%;
-    position: relative;
-    clear: both;
-}
-
-.message span {
-    display: inline-block;
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-lg);
-    font-size: var(--text-sm);
-    line-height: var(--leading-snug);
-}
-
-.message--in {
-    float: left;
-    text-align: left;
-}
-
-.message--in span {
-    background: var(--color-border);
-}
-
-.message--out {
-    float: right;
-    text-align: right;
-}
-
-.message--out span {
-    background: var(--indigo-600); /* --indigo is 4.46:1 with white */
-    color: var(--white);
-}
-
-.message__time {
-    font-size: var(--text-xs);
-    color: var(--gray-light);
-    margin-top: var(--space-3xs);
-}
-
-.message--out .message__time {
-    text-align: right;
-}
-
-.message--in .message__time {
-    text-align: left;
-}
 
 /* Responsive */
 
@@ -296,48 +225,6 @@ color: var(--charcoal);
 }
 
 @layer pages {
-
-/* ── Schedule mockup ── */
-.schedule-mock {
-    border-radius: var(--radius-sm);
-    font-size: var(--text-xs);
-}
-
-.schedule-mock__month {
-    text-align: center;
-    font-weight: var(--font-weight-semibold);
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-sm);
-}
-
-/* Seven columns; the wide ones are the days with a booked visit. */
-.schedule-mock__grid {
-    display: grid;
-    grid-template-columns: 0.5fr 1.5fr 0.5fr 1.5fr 0.5fr 0.5fr 1.5fr;
-    gap: 3px 0;
-    text-align: center;
-    font-weight: var(--font-weight-medium);
-}
-
-.schedule-mock__weekday {
-    font-weight: var(--font-weight-semibold);
-    padding: var(--space-2xs);
-}
-
-.schedule-mock__day {
-    padding: var(--space-2xs);
-}
-
-.schedule-mock__visit {
-    border-radius: var(--radius-sm);
-    padding: 3px 0;
-    line-height: var(--leading-tight);
-    color: var(--white);
-}
-
-/* The darker shades: white text on --success / --amber is 2.3:1 / 2.2:1. */
-.schedule-mock__visit--completed { background: var(--green-700); }
-.schedule-mock__visit--upcoming { background: var(--amber-700); }
 
 /* ── Report mockup ── */
 .report-mock {
