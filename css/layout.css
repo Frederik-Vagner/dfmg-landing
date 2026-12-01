@@ -90,11 +90,6 @@
     grid-auto-rows: 1fr;
 }
 
-/* A cell that spans two rows of the grid */
-.grid__tall-cell {
-    grid-row: span 2;
-}
-
 /* --- Stack ---
    Space goes on the top of every child but the first. It is a margin, so it
    merges with a child's own bottom margin (a .lead, an .intro--spaced) instead

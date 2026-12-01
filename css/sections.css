@@ -350,44 +350,14 @@
     align-items: center;
 }
 
-.section--fullheight {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-}
-
 /* The container is a flex item in these sections, so its automatic minimum
    size is its min-content width — without this it refuses to shrink to a
    phone screen and a single long word pushes the whole column off the edge. */
-.section--fullheight > .container,
-.section--fullheight > .container-narrow,
-.section--fullheight > .container-wide,
 .section--half > .container,
 .section--half > .container-narrow,
 .section--half > .container-wide {
     min-width: 0;
     width: 100%;
-}
-
-/* ── Aside Note ── */
-.aside-note {
-    color: var(--gray-light);
-    font-size: var(--text-sm);
-    font-style: italic;
-    text-align: center;
-    margin: var(--space-lg) 0;
-}
-
-.aside-note--link {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    justify-content: center;
-}
-
-.aside-note--link iconify-icon {
-    color: var(--primary);
-    font-size: var(--text-2xl);
 }
 
 /* ── Featured Section ── */

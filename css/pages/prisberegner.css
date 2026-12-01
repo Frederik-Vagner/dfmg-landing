@@ -161,6 +161,12 @@
     font-size: var(--text-sm);
 }
 
+/* ── Sticky estimate ──
+   For phones only; on wider screens the price column is in view. */
+.calc-sticky {
+    display: none;
+}
+
 /* ========================================
    RESPONSIVE
    ======================================== */
@@ -206,6 +212,41 @@
 
     .price-summary {
         padding: var(--space-sm);
+    }
+
+    /* Fingers need a 44 px target; the small tab buttons are 30 px on a phone. */
+    .calculator-page .tab-button--sm {
+        min-height: 44px;
+    }
+
+    /* Room at the bottom so the sticky estimate never covers the last field. */
+    .calculator-container {
+        padding-bottom: var(--space-4xl);
+    }
+
+    /* The right padding keeps the chat button (bottom right) clear of the bar. */
+    .calc-sticky {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: var(--z-sticky);
+        padding: var(--space-sm) var(--space-3xl) var(--space-sm) var(--space-md);
+        background: var(--white);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .calc-sticky__price {
+        font-size: var(--text-sm);
+    }
+
+    .calc-sticky__cta {
+        flex-shrink: 0;
+        white-space: nowrap;
     }
 }
 
