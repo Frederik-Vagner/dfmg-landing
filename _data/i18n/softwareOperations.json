@@ -31,9 +31,9 @@
       },
       {
         "id": "crews",
-        "eyebrow": "CREWS",
+        "eyebrow": "CREWS AND TEMPLATES",
         "title": "Several people on one visit, each with their own time",
-        "body": "Put a crew on a visit and each person checks in and out on their own.",
+        "body": "Put a crew on a visit and each person checks in and out on their own. Task templates carry the tasks, the method and the time for each client.",
         "outcome": {
           "icon": "fluent:people-team-20-filled",
           "text": "Each person on a crew keeps their own time"
@@ -151,9 +151,9 @@
       },
       {
         "id": "crews",
-        "eyebrow": "HOLD",
+        "eyebrow": "HOLD OG SKABELONER",
         "title": "Flere personer på ét besøg, hver med sin egen tid",
-        "body": "Sæt et hold på et besøg, og hver person checker ind og ud for sig selv.",
+        "body": "Sæt et hold på et besøg, og hver person checker ind og ud for sig selv. Opgaveskabeloner bærer opgaverne, metoden og tiden for hver kunde.",
         "outcome": {
           "icon": "fluent:people-team-20-filled",
           "text": "Hver person på et hold har sin egen tid"

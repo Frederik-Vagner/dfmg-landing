@@ -32,7 +32,7 @@
         "title": "See what runs low before the shelf is empty",
         "body": "Set a level for each item. When stock falls under it, you see it in the platform.",
         "illustration": "i15-low-stock",
-        "illustrationAlt": "An illustration of two stock levels, one under its line, with a warning"
+        "illustrationAlt": "An illustration of two stock levels, one under its line"
       }
     ],
     "faq": {
@@ -86,7 +86,7 @@
         "title": "Se, hvad der er ved at slippe op, før hylden er tom",
         "body": "Sæt et niveau for hver vare. Når beholdningen kommer under det, ser I det i platformen.",
         "illustration": "i15-low-stock",
-        "illustrationAlt": "En illustration af to lagerniveauer, det ene under sin linje, med en advarsel"
+        "illustrationAlt": "En illustration af to lagerniveauer, det ene under sin linje"
       }
     ],
     "faq": {
