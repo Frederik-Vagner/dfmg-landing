@@ -52,7 +52,7 @@
         { "service": "Simply.com", "purpose": "Sending and receiving email", "where": "EU" },
         { "service": "VirusTotal", "purpose": "Checking email attachments for viruses", "where": "Not limited to the EU" }
       ],
-      "note": "The main services, read from the platform's own setup on 15 November 2026. The full list comes with the data processing agreement."
+      "note": "The main services, read from the platform's own setup on 15 November 2026."
     },
     "coming": {
       "subtitle": "NOT DONE YET",
@@ -126,7 +126,7 @@
         { "service": "Simply.com", "purpose": "Afsendelse og modtagelse af mail", "where": "EU" },
         { "service": "VirusTotal", "purpose": "Virustjek af vedhæftede filer i mails", "where": "Ikke begrænset til EU" }
       ],
-      "note": "De vigtigste tjenester, aflæst i platformens egen opsætning den 15. november 2026. Den fulde liste følger med databehandleraftalen."
+      "note": "De vigtigste tjenester, aflæst i platformens egen opsætning den 15. november 2026."
     },
     "coming": {
       "subtitle": "IKKE PÅ PLADS ENDNU",
