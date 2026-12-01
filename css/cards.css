@@ -579,12 +579,6 @@ a.card {
     margin-bottom: 2px;
 }
 
-.staff-member__detail {
-    font-size: var(--text-sm);
-    color: var(--gray);
-    margin-bottom: 1px;
-}
-
 .staff-member__role {
     font-size: var(--text-xs);
     color: var(--gray);
