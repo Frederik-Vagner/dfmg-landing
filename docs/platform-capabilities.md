@@ -26,6 +26,7 @@ Sources: the platform's production audits of 8 November 2026 and 15 November 202
 | Map of visits and sites | LIVE (15 Nov) |
 | Checklists in route order (the visit's tasks in the order you walk the site) | LIVE (15 Nov). Show the order, never ticks as proof |
 | Floor plans per site | LIVE (15 Nov) |
+| Task templates per client: the tasks, the method and the time (not products) | LIVE (Frederik, 1 Dec 2026) |
 | Location guides | UNKNOWN (15 Nov) |
 | Auto-plan (patterns suggested from past visits) | UNKNOWN (15 Nov) |
 | Needs-attention checks | UNKNOWN (15 Nov) |

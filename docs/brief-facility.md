@@ -41,6 +41,17 @@ From the facility fact pass of 2026-10-18. They live in `_data/facts.json`; use 
 | Start | `facts.startTime` | typisk 1–2 uger |
 | Urgent help | `facts.urgentHelp` | akut hjælp efter aftale |
 | 24/7 service | `facts.support247` | no: never claim 24/7 |
+| Insurance | `facts.insurance` | ansvarsforsikring hos If på op til 10 mio. kr. |
+| Contract | `facts.contractTerms` | agreed per client; never write a period or a number |
+| Criminal records | `facts.criminalRecordCheck` | alle medarbejdere tjekkes med straffeattest, før de starter |
+| Eco-labels | `facts.ecoLabel` | næsten alle vores produkter er svanemærkede (never "alle") |
+| Site visit | `facts.siteVisitAlways` | false: never promise a site visit; a quote can come from `facts.quoteBasis` |
+| Team | `facts.team` | "faste folk" as a rule; never "always the same people" |
+| Documentation | `facts.documentation` | photos and times via the client portal or an email report |
+| Supplies | `facts.supplies` | refilled at the visits as needed, and on request |
+| Driving licence for jobs | `facts.jobsNeedDrivingLicence` | false: jobs need no driving licence (car-free) |
+
+The facts added on 2026-12-01 come from Frederik; `facts.sources` says where each comes from.
 
 Phone, email, CVR and address are in `_data/site.json`.
 
@@ -73,6 +84,5 @@ Everything else, including any count of tasks, clients, employees or years, is n
 
 Frederik decides these. Don't resolve them in copy, don't add to either side, and leave the current wording alone unless the task is about exactly this.
 
-- **Bilfri vs. jobs that need a car.** The sustainability pages and the bilfri article say the company runs 100% car-free. The open jobs in `_data/jobs.json` ask for "kørekort og egen transport" (and a closed one for "bil til rådighed"). The bilfri article also contains its own unsourced figures, which stay until this is decided.
-- **The no-show wording.** The punctuality line on `services/rengoering.html` ("0 udeblivelser" with a period and a count) is waiting for approved wording.
+- **The no-show wording.** The punctuality line on `services/rengoering.html` ("0 udeblivelser" with a period and a count) is waiting for Frederik to confirm whether it is true. Leave it out until then.
 - **The handyman job.** The handyman job (closed for now, `published: false` in `_data/jobs.json`) asks for experience with plumbing and electrical work, while the service pages say that work goes via a partner. Don't reopen it before this is decided.

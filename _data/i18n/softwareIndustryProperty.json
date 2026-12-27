@@ -45,7 +45,7 @@
         "id": "from-site",
         "eyebrow": "FROM THE SITE",
         "title": "Something wrong in the building? Tell the office from the visit",
-        "body": "The employee messages the office from the visit, with a photo, and the conversation stays with that building's visit.",
+        "body": "The employee messages the office in the app, with a photo.",
         "illustration": "i08-phone-chat",
         "illustrationAlt": "An illustration of a phone with chat messages and a photo in one of them"
       },
@@ -60,9 +60,9 @@
       {
         "id": "built-here",
         "eyebrow": "BUILT INSIDE A FACILITY SERVICE COMPANY",
-        "title": "Used for our own visits at clients' properties",
-        "body": "DFMG cleans stairwells for property administrators and plans, runs and proves those visits on the platform, every day.",
-        "outcome": { "icon": "fluent:building-multiple-20-filled", "text": "Used every day for our own stairwell cleaning" }
+        "title": "Used for our own visits at clients' sites",
+        "body": "DFMG plans, runs and proves its own visits at clients' sites on the platform, every day.",
+        "outcome": { "icon": "fluent:building-multiple-20-filled", "text": "Used every day for our own visits" }
       }
     ],
     "faq": {
@@ -127,7 +127,7 @@
         "id": "from-site",
         "eyebrow": "FRA STEDET",
         "title": "Noget galt i bygningen? Sig det til kontoret fra besøget",
-        "body": "Medarbejderen skriver til kontoret fra besøget med et billede, og samtalen bliver ved den bygnings besøg.",
+        "body": "Medarbejderen skriver til kontoret i appen med et billede.",
         "illustration": "i08-phone-chat",
         "illustrationAlt": "En illustration af en telefon med chatbeskeder og et billede i den ene"
       },
@@ -142,9 +142,9 @@
       {
         "id": "built-here",
         "eyebrow": "BYGGET I EN FACILITY SERVICE-VIRKSOMHED",
-        "title": "Brugt til vores egne besøg ved kunders ejendomme",
-        "body": "DFMG gør rent i opgange for ejendomsadministratorer og planlægger, kører og dokumenterer de besøg i platformen hver dag.",
-        "outcome": { "icon": "fluent:building-multiple-20-filled", "text": "Brugt hver dag til vores egen trappevask" }
+        "title": "Brugt til vores egne besøg hos kunder",
+        "body": "DFMG planlægger, kører og dokumenterer sine egne besøg hos kunder i platformen hver dag.",
+        "outcome": { "icon": "fluent:building-multiple-20-filled", "text": "Brugt hver dag til vores egne besøg" }
       }
     ],
     "faq": {

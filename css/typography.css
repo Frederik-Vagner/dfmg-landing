@@ -59,11 +59,6 @@
     color: var(--success);
 }
 
-/* A quotation, with room before who said it */
-.quote {
-    margin-bottom: var(--space-lg);
-}
-
 .highlight {
     color: var(--primary-text);
     font-weight: var(--font-weight-semibold);

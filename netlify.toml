@@ -199,3 +199,15 @@
   from = "/pages/software/da/contact.html"
   to = "/pages/software/da/demo.html"
   status = 301
+
+# "Teknologi & processer" sold the system on the facility side. "Sådan
+# arbejder vi" replaces it (Frederik's decision of 1 Dec 2026).
+[[redirects]]
+  from = "/pages/facility/indblik/teknologi"
+  to = "/pages/facility/saadan-arbejder-vi.html"
+  status = 301
+
+[[redirects]]
+  from = "/pages/facility/indblik/teknologi.html"
+  to = "/pages/facility/saadan-arbejder-vi.html"
+  status = 301
