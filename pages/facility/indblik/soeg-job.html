@@ -1,0 +1,67 @@
+---
+layout: base.html
+title: "Søg job hos DFMG i København og omegn | DFMG"
+description: "Søg blandt ledige job hos DFMG. Vælg område og fuldtid eller deltid, se stillingen, og send din ansøgning direkte."
+componentCss:
+  - listing
+scripts:
+  - /js/listing.js
+---
+{%- from "partials/job-card.njk" import jobCard %}
+
+    <!-- Search: js/listing.js filters the cards below as you type or choose -->
+    <section class="section first">
+        <div class="container">
+            <div class="intro intro--start">
+                <h1 class="title">Søg job hos DFMG</h1>
+                <p class="body">Find et job, der passer til dig, og send din ansøgning direkte til os.</p>
+            </div>
+
+            <div class="listing-search stacked-form" role="search" aria-label="Søg job">
+                <div>
+                    <label for="listing-text">Søg</label>
+                    <input type="search" id="listing-text" placeholder="For eksempel rengøring">
+                </div>
+                <div>
+                    <label for="listing-area">Område</label>
+                    <select id="listing-area">
+                        <option value="">Alle</option>
+                        {%- for area in jobAreas %}
+                        <option value="{{ area.id }}">{{ area.title }}</option>
+                        {%- endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="listing-type">Fuldtid eller deltid</label>
+                    <select id="listing-type">
+                        <option value="">Alle</option>
+                        <option value="FULL_TIME">Fuldtid</option>
+                        <option value="PART_TIME">Deltid</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="listing-count" id="listing-count" role="status"><strong>{{ liveJobs.length }}</strong> {{ "ledigt job" if liveJobs.length == 1 else "ledige job" }}</p>
+
+            <div class="grid grid--3" id="listing-results">
+                {%- for job in liveJobs %}
+                {{ jobCard(job, jobAreas | areaOfJob(job), facts.area) }}
+                {%- endfor %}
+            </div>
+
+            <p class="body listing-empty" id="listing-empty"{% if liveJobs.length %} hidden{% endif %}>Vi har ikke et opslag, der passer, lige nu. Skriv gerne til os alligevel herunder.</p>
+        </div>
+    </section>
+
+    <!-- No match -->
+    <section class="section" id="uopfordret">
+        <div class="container">
+            <div class="cta">
+                <h2 class="cta__title">Fandt du ikke et job?</h2>
+                <p class="cta__text">Send en uopfordret ansøgning. Fortæl kort, hvem du er, og hvad du gerne vil arbejde med.</p>
+                <div class="cluster cluster--center">
+                    <a href="mailto:{{ site.email }}?subject=Uopfordret ansøgning" class="btn btn--ghost btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon> Send en mail</a>
+                </div>
+            </div>
+        </div>
+    </section>

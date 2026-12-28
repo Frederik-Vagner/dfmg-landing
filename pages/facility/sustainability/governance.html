@@ -1,268 +1,125 @@
 ---
 layout: base.html
 title: "Governance: åbenhed og ansvarlig drift | DFMG"
-description: "Sådan driver vi DFMG: dokumentation af hvert besøg, priser ud fra faktisk tidsforbrug og ordentlig behandling af persondata."
-bodyClass: "slide-deck"
-bodyAttrs: 'data-slide-theme="governance"'
-scripts:
-  - /js/sustainability-slider.js
-pageCss:
-  - sustainability
+description: "Sådan driver vi DFMG: åbne priser, dokumentation af hvert besøg, styr på data og nøgler og nej til sort arbejde."
 ---
 
-    <!-- Vertical Scrolling Container -->
-    <div class="vertical-container" id="verticalContainer">
+    <!-- Hero -->
+    <section class="section first">
+        <div class="container">
+            <div class="intro">
+                <div class="subtitle intro__eyebrow">ESG</div>
+                <h1 class="title">Governance</h1>
+                <p class="body intro__text">Ansvarlig drift er de valg, vi træffer hver dag: om priser, data og ordentlige forhold.</p>
+            </div>
+        </div>
+    </section>
 
-        <!-- Slide 1: Empty -->
-        <section class="slide">
-            <div class="slide-frame">
+    <!-- Openness -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="row row--center row--loose">
                 <div>
-                    <div class="badge">Governance</div>
-                    <h1>Systematik skaber ansvarlighed</h1>
-                    <div class="subtitle">Hos DFMG bygger vi governance på transparens, åbenhed og fair forretningsførelse, over for kunder, medarbejdere og samfundet.</div>
-
-                    <div class="row">
-                        <div class="card card--compact card--accent-top">
-                            <iconify-icon icon="fluent:eye-20-filled" inline></iconify-icon>
-                            <h2 class="heading heading--md">Fuldstændig transparens</h2>
-                            <p>Alt dokumenteret og tilgængeligt</p>
-                        </div>
-                        <div class="card card--compact card--accent-top">
-                            <iconify-icon icon="fluent:handshake-20-filled" inline></iconify-icon>
-                            <h2 class="heading heading--md">Åben kommunikation</h2>
-                            <p>Deler tanker og beslutninger</p>
-                        </div>
-                        <div class="card card--compact card--accent-top">
-                            <iconify-icon icon="fluent:shield-20-filled" inline></iconify-icon>
-                            <h2 class="heading heading--md">Fair konkurrence</h2>
-                            <p>Sort arbejde tolereres ikke</p>
-                        </div>
-                        <div class="card card--compact card--accent-top">
-                            <iconify-icon icon="fluent:data-trending-20-filled" inline></iconify-icon>
-                            <h2 class="heading heading--md">Data-drevet ansvar</h2>
-                            <p>Beslutninger baseret på fakta</p>
-                        </div>
-                    </div>
+                    <h2 class="title">I kan se, hvad I betaler for</h2>
+                    <p>Vores priser bygger på det faktiske tidsforbrug og omkostningerne. Vi viser gerne mellemregningerne.</p>
+                    <p>I får {{ facts.documentation }}.</p>
+                </div>
+                <div class="portrait-frame">
+                    <img class="cover-image" src="/images/sustainability/gennemgang-tablet.webp" width="1200" height="800" alt="To personer gennemgår tal sammen på en tablet" fetchpriority="high" decoding="async" data-photo-slot="gov-transparens">
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 2: Empty -->
-        <section class="slide">
-            <div class="slide-frame slide-frame--wide">
-                <div class="row row--center">
-                    <div class="intro">
-                        <div class="badge">Data & Transparens</div>
-                        <h2>GDPR som en del af driften</h2>
-                        <div class="subtitle">Når datasikkerhed bliver til tillid og troværdighed</div>
-                        <div class="body">Alle data er beskyttet, sporet og tilgængeligt efter behov.</div>
+    <!-- Data and keys -->
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Styr på data og nøgler</h2>
+            </div>
 
-                        <div class="stack">
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:lock-closed-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <div class="card__content">
-                                        <h3 class="heading heading--sm">Rollbaseret adgang</h3>
-                                        <p>Kun relevante medarbejdere har adgang til kundedata og adgangskoder</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:key-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <div class="card__content">
-                                        <h3 class="heading heading--sm">Nøgle-inventar tracking</h3>
-                                        <p>Systematisk sporbarhed af hvem der har hvilke nøgler med timestamps</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:cloud-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <div class="card__content">
-                                        <h3 class="heading heading--sm">Sikker hosting</h3>
-                                        <p>Heroku + AWS infrastruktur med automatiske backups og 30-dages sletning</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:document-text-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <div class="card__content">
-                                        <h3 class="heading heading--sm">Digital kontrakter</h3>
-                                        <p>Integreret kontrakthåndtering fjerner eksterne leverandører og øger sikkerheden</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <img class="slide-visual" src="/images/sustainability/digital-kontrakt.webp" width="1200" height="801" alt="Hånd der skriver under på en tablet med en digital pen" loading="lazy" decoding="async" data-photo-slot="gov-digital-kontrakter">
-                    </div>
+            <div class="grid grid--4">
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:lock-closed-20-filled" inline></iconify-icon></div>
+                    <h3>Adgang</h3>
+                    <p>Kun de medarbejdere, der har brug for det, kan se kundedata og adgangskoder.</p>
+                </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:key-20-filled" inline></iconify-icon></div>
+                    <h3>Nøgler</h3>
+                    <p>Vi registrerer, hvem der har hvilke nøgler, og hvornår de har fået dem.</p>
+                </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:shield-20-filled" inline></iconify-icon></div>
+                    <h3>Persondata</h3>
+                    <p>Vi behandler persondata efter vores <a href="/pages/facility/components/privatlivspolitik.html">privatlivspolitik</a>.</p>
+                </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:document-text-20-filled" inline></iconify-icon></div>
+                    <h3>Kontrakter</h3>
+                    <p>Aftalerne bliver lavet og opbevaret digitalt.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 3: Empty -->
-        <section class="slide">
-            <div class="slide-frame slide-frame--wide">
-                <div class="row row--center">
-                    <div class="stack">
-                        <div class="card card--compact media media--wrap">
-                            <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon>
-                            <div>
-                                <div>Åben Prisfastsættelse</div>
-                                <div>Kunder kan se præcis hvordan priser beregnes ud fra tidsdata og omkostninger</div>
-                            </div>
-                        </div>
-                        <div class="card card--compact media media--wrap">
-                            <iconify-icon icon="fluent:people-20-filled" inline></iconify-icon>
-                            <div>
-                                <div>Involvering I Beslutninger</div>
-                                <div>Medarbejdere forstår virksomhedens udfordringer og tanker bag beslutninger</div>
-                            </div>
-                        </div>
-                        <div class="card card--compact media media--wrap">
-                            <iconify-icon icon="fluent:warning-20-filled" inline></iconify-icon>
-                            <div>
-                                <div>Klager Som Læremuligheder</div>
-                                <div>"Det er faktisk det vi gror mest af" - systematisk håndtering og forbedring</div>
-                            </div>
-                        </div>
-                        <div class="card card--compact media media--wrap">
-                            <iconify-icon icon="fluent:clock-20-filled" inline></iconify-icon>
-                            <div>
-                                <div>Same-Day Respons</div>
-                                <div>Vi gør rent {{ facts.cleaningHours }}, og vi ringer tilbage {{ facts.callback }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="badge">Åben Kommunikation</div>
-                        <h2>Transparens som våben</h2>
-                        <div class="subtitle">Vi viser mellemregninger og deler tankeprocesser</div>
-                        <p>Mange virksomheder skjuler deres processer. Vi gør det modsatte - <span class="highlight">åbenhed skaber tillid</span> og differentiere os fra konkurrenterne.</p>
-                        <div class="card card--glass card--compact card--quote">
-                            "Jeg er rimelig åben overfor mine kunder og giver dem også gerne mine mellemregninger på hvorfor prisen er som den er."
-                        </div>
-                        <img class="slide-visual slide-visual--short" src="/images/sustainability/gennemgang-tablet.webp" width="1200" height="800" alt="To personer gennemgår tal sammen på en tablet" loading="lazy" decoding="async" data-photo-slot="gov-transparens">
-                    </div>
+    <!-- Quality -->
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Når hverdagen driller</h2>
+            </div>
+
+            <div class="grid grid--3">
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:hat-graduation-20-filled" inline></iconify-icon></div>
+                    <h3>Oplæring</h3>
+                    <p>Alle medarbejdere bliver sat ind i vores produkter og procedurer.</p>
+                </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:people-20-filled" inline></iconify-icon></div>
+                    <h3>Afløsning</h3>
+                    <p>Er en medarbejder syg, kan vi trække på kollegaer og faste samarbejdspartnere.</p>
+                </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:arrow-sync-20-filled" inline></iconify-icon></div>
+                    <h3>Klager</h3>
+                    <p>Vi samler op på klager og bruger dem til at blive bedre. Vi ringer tilbage {{ facts.callback }}.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 4: Kvalitetssikring -->
-        <section class="slide">
-            <div class="slide-frame slide-frame--wide">
+    <!-- Fair business -->
+    <section class="section">
+        <div class="container">
+            <div class="row row--center row--loose row--reverse">
                 <div>
-                    <div class="badge">Kvalitet & Kontinuitet</div>
-                    <h2>Systematisk kvalitetssikring</h2>
-                    <div class="subtitle">Fra procedurer til performance - alt er dokumenteret og måleligt</div>
-
-                    <div class="stack stack--wide">
-                        <div class="grid grid--3 grid--even">
-                            <div class="card card--compact">
-                                <h3 class="heading heading--xs">Produkttræning</h3>
-                                <p>Alle medarbejdere får grundig gennemgang af vores produkter</p>
-                            </div>
-
-                            <div class="card card--compact">
-                                <h3 class="heading heading--xs">Backup netværk</h3>
-                                <p>Fuldtids, deltids og trusted partnere sikrer kontinuerlig service</p>
-                            </div>
-
-                            <div class="card card--compact">
-                                <h3 class="heading heading--xs">Sikkerhedsinstruktion</h3>
-                                <p>Alle medarbejdere får grundig gennemgang af vores procedurer</p>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="card card--compact">
-                                <h3 class="heading heading--xs">Klage dokumentation</h3>
-                                <p>Systematisk opsamling af og læring fra kundernes feedback</p>
-                            </div>
-                        </div>
-                        <div class="card card--glass card--compact card--quote">
-                            "Transparens og systematik er fundamentet for tillid. Vores kunder skal altid vide præcist hvad vi gør, hvornår vi gør det, og hvorfor."
-                        </div>
-                    </div>
+                    <h2 class="title">Ordentlige forhold i branchen</h2>
+                    <p>Vi tolererer ikke sort arbejde. Det ødelægger det for alle dem, der gør det rigtigt.</p>
+                    <ul class="checklist checklist--success">
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ facts.criminalRecordCheck | capitalize }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi har {{ facts.insurance }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> I får et fast tilbud, før vi starter</li>
+                    </ul>
+                </div>
+                <div class="portrait-frame">
+                    <img class="cover-image" src="/images/sustainability/rengoeringshold-uniform.webp" width="1200" height="800" alt="Rengøringshold i arbejdsuniformer" loading="lazy" decoding="async" data-photo-slot="gov-enabler">
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 5: Governance i praksis -->
-        <section class="slide">
-            <div class="slide-frame slide-frame--wide">
-                <div class="row row--center">
-                    <div>
-                        <div class="badge">Ansvarlig Drift</div>
-                        <h2>Governance i praksis</h2>
-                        <div class="subtitle">Etik, strukturer og ansvar i det daglige arbejde</div>
-                        <p>Governance er ikke et dokument i en skuffe. Det er <span class="highlight">de valg vi træffer hver dag</span> — om konkurrence, om systemer og om hvordan vi behandler hinanden.</p>
-                        <div class="grid grid--2">
-                            <div class="card card--compact card--accent-top">
-                                <iconify-icon icon="fluent:scales-20-filled" inline></iconify-icon>
-                                <div>
-                                    <div>Fair Konkurrence</div>
-                                    <div>Står for etisk forretningsførelse og afslører unfair practices</div>
-                                </div>
-                            </div>
-                            <div class="card card--compact card--accent-top">
-                                <iconify-icon icon="fluent:settings-20-filled" inline></iconify-icon>
-                                <div>
-                                    <div>Strukturer, Ikke Kontrol</div>
-                                    <div>Faste rutiner guider arbejdet, men medarbejderne tager selv ansvar for at følge dem</div>
-                                </div>
-                            </div>
-                            <div class="card card--compact card--accent-top">
-                                <iconify-icon icon="fluent:people-settings-20-filled" inline></iconify-icon>
-                                <div>
-                                    <div>Supervisor Empowerment</div>
-                                    <div>Involverer medarbejdere i virksomhedens udfordringer så de kan handle selvstændigt</div>
-                                </div>
-                            </div>
-                            <div class="card card--compact card--accent-top">
-                                <iconify-icon icon="fluent:arrow-expand-20-filled" inline></iconify-icon>
-                                <div>
-                                    <div>Skalerbar Governance</div>
-                                    <div>Systematikken sikrer at DFMG-værdierne bevares når virksomheden vokser</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="row">
-                            <div class="card card--compact">
-                                <div class="row">
-                                    <iconify-icon icon="fluent:building-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <h3>Fremtidens facility management</h3>
-                                </div>
-                                <p>Klare rutiner fra første dag hos en ny kunde. Strukturer der guider mod ansvarlig forretningsførelse.</p>
-                            </div>
-
-                            <div class="card card--compact">
-                                <div class="row">
-                                    <iconify-icon icon="fluent:building-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <h3>Enabler, ikke dommer</h3>
-                                </div>
-                                <p>Vi skaber værktøjer til ansvarlig drift, men tvinger ikke andre til at følge vores værdier. Valget er deres - konsekvenserne også.</p>
-                            </div>
-                        </div>
-                        <div class="card card--glass card--compact card--quote">
-                            "Sort arbejde tolereres ikke, da virksomheder som gør sig i dette ødelægger det for alle os andre - og det vil være noget som jeg vil afsløre hvis opdaget."
-                        </div>
-                        <img class="slide-visual slide-visual--short" src="/images/sustainability/rengoeringshold-uniform.webp" width="1200" height="800" alt="Rengøringshold i arbejdsuniformer" loading="lazy" decoding="async" data-photo-slot="gov-enabler">
-                    </div>
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2 class="cta__title">Vil I vide mere?</h2>
+                <p class="cta__text">Se, hvordan et besøg foregår fra plan til dokumentation, eller spørg os.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Kontakt os</a>
+                    <a href="/pages/facility/saadan-arbejder-vi.html" class="btn btn--ghost btn--md">Sådan arbejder vi</a>
                 </div>
             </div>
-        </section>
-    </div>
-
-    <!-- Slide Navigation -->
-    <div class="slide-nav">
-        <div class="slide-dot active" data-slide="0"></div>
-        <div class="slide-dot" data-slide="1"></div>
-        <div class="slide-dot" data-slide="2"></div>
-        <div class="slide-dot" data-slide="3"></div>
-        <div class="slide-dot" data-slide="4"></div>
-    </div>
+        </div>
+    </section>

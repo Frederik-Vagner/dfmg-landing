@@ -7,39 +7,15 @@ scripts:
   - /js/tab-switcher.js
 ---
 
-<!-- Hero Section -->
-<section class="section first section--slab">
-    <div class="container">
-        <div class="measure">
-            <div>
-                <h1 class="title">Handyman service</h1>
-                <p class="lead">Professionelle håndværkere der løser alle jeres små og store opgaver. Fra akutte reparationer til planlagte vedligeholdelsesprojekter.</p>
-
-                <div class="stack">
-                    <div class="cluster">
-                        <div class="badge">VVS & El via samarbejdspartner</div>
-                        <div class="badge">Maling & Spartling</div>
-                        <div class="badge">Møbelmontering</div>
-                        <div class="badge">Akut Service</div>
-                        <div class="badge">Små Renoveringer</div>
-                    </div>
-
-                    <div class="cluster">
-                        <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                            <iconify-icon icon="fluent:wrench-20-filled" inline></iconify-icon>
-                            Book handyman
-                        </a>
-                        <a href="#services" class="btn btn--primary btn--md">
-                            <iconify-icon icon="fluent:arrow-down-20-filled" inline></iconify-icon>
-                            Se services
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
+{%- from "partials/page-top.njk" import pageTop, pageSummary %}
+{{ pageTop("Handyman service", "Professionelle håndværkere, der løser alle jeres små og store opgaver. Fra akutte reparationer til planlagte vedligeholdelsesprojekter.") }}
+{{ pageSummary([
+    "Maling og spartling",
+    "Møbelmontering",
+    "Små renoveringer",
+    facts.urgentHelp | capitalize,
+    "VVS og el via samarbejdspartner"
+], "/images/service/handyman.webp", "Håndværker arbejder ved et åbent vindue") }}
 
 <!-- Services Carousel Section -->
 <section class="section" id="services">
@@ -52,7 +28,7 @@ scripts:
 
         <div class="carousel" data-carousel>
             <div class="carousel-track">
-                <div class="card card--hover-line">
+                <div class="card card--compact card--hover-line">
                     <iconify-icon icon="fluent:drop-20-filled" inline class="card__icon"></iconify-icon>
                     <h3>VVS småopgaver</h3>
                     <p>Reparation af vandhaner, toilet, afløb og andre mindre VVS-opgaver der holder jeres faciliteter funktionsdygtige. Udføres via samarbejdspartner.</p>
@@ -65,20 +41,20 @@ scripts:
                     </ul>
                 </div>
 
-                <div class="card card--hover-line">
+                <div class="card card--compact card--hover-line">
                     <iconify-icon icon="fluent:flash-20-filled" inline class="card__icon"></iconify-icon>
                     <h3>El-arbejde & belysning</h3>
-                    <p>Sikker håndtering af mindre el-opgaver, udskiftning af belysning og installeringer af strømforsyning. Udføres via samarbejdspartner.</p>
+                    <p>Vi hænger lamper op og skifter pærer. Tilslutning og alt andet el-arbejde udføres via samarbejdspartner.</p>
                     <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Udskiftning af pærer og armaturer</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Kontakter og afbrydere</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Mindre installationer</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fejlfinding og reparationer</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Udføres via samarbejdspartner</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Udskiftning af pærer</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Ophængning af lamper</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Armaturer, kontakter og afbrydere via samarbejdspartner</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Mindre installationer via samarbejdspartner</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fejlfinding og reparationer via samarbejdspartner</li>
                     </ul>
                 </div>
 
-                <div class="card card--hover-line">
+                <div class="card card--compact card--hover-line">
                     <iconify-icon icon="fluent:paint-brush-20-filled" inline class="card__icon"></iconify-icon>
                     <h3>Maling & spartling</h3>
                     <p>Professionel maling af vægge, lofter og træværk samt reparation af huller og skader i gips og puds.</p>
@@ -91,7 +67,7 @@ scripts:
                     </ul>
                 </div>
 
-                <div class="card card--hover-line">
+                <div class="card card--compact card--hover-line">
                     <iconify-icon icon="fluent:couch-20-filled" inline class="card__icon"></iconify-icon>
                     <h3>Møbelmontering</h3>
                     <p>Montering af kontormøbler, hylder, skabe og andre møbler til jeres arbejdsplads eller private hjem.</p>
@@ -104,7 +80,7 @@ scripts:
                     </ul>
                 </div>
 
-                <div class="card card--hover-line">
+                <div class="card card--compact card--hover-line">
                     <iconify-icon icon="fluent:door-arrow-right-20-filled" inline class="card__icon"></iconify-icon>
                     <h3>Døre & vinduer</h3>
                     <p>Reparation og justering af døre og vinduer, udskiftning af låse og håndtag samt montering af nye elementer.</p>
@@ -117,7 +93,7 @@ scripts:
                     </ul>
                 </div>
 
-                <div class="card card--hover-line">
+                <div class="card card--compact card--hover-line">
                     <iconify-icon icon="fluent:grid-20-filled" inline class="card__icon"></iconify-icon>
                     <h3>Fliser & badeværelse</h3>
                     <p>Reparation og udskiftning af fliser, fugning og mindre renoveringer i badeværelser og køkkener. Flisearbejde udføres via samarbejdspartner.</p>
@@ -153,39 +129,39 @@ scripts:
         </div>
 
         <div class="grid grid--3">
-            <div class="card card--center card--accent-top card--accent-success">
+            <div class="card card--compact card--center card--accent-top card--accent-success">
                 <iconify-icon icon="fluent:wrench-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Almindeligt håndværk</h3>
+                <h3>Almindeligt håndværk</h3>
                 <p>Generelle reparationer og vedligeholdelse</p>
             </div>
 
-            <div class="card card--center card--accent-top card--accent-success">
+            <div class="card card--compact card--center card--accent-top card--accent-success">
                 <iconify-icon icon="fluent:wrench-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Tømrerarbejde</h3>
+                <h3>Tømrerarbejde</h3>
                 <p>Træarbejde, montering og reparationer</p>
             </div>
 
-            <div class="card card--center card--accent-top card--accent-success">
+            <div class="card card--compact card--center card--accent-top card--accent-success">
                 <iconify-icon icon="fluent:paint-brush-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Malerarbejde</h3>
+                <h3>Malerarbejde</h3>
                 <p>Professionel maling og overfladebehandling</p>
             </div>
 
-            <div class="card card--center card--accent-top card--accent-success">
+            <div class="card card--compact card--center card--accent-top card--accent-success">
                 <iconify-icon icon="fluent:plug-connected-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">El-installation</h3>
-                <p>Mindre el-opgaver og belysning via samarbejdspartner</p>
+                <h3>El og belysning</h3>
+                <p>Vi hænger lamper op og skifter pærer. El-arbejde udføres via samarbejdspartner</p>
             </div>
 
-            <div class="card card--center card--accent-top card--accent-success">
+            <div class="card card--compact card--center card--accent-top card--accent-success">
                 <iconify-icon icon="fluent:drop-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">VVS service</h3>
+                <h3>VVS service</h3>
                 <p>Rørarbejde og sanitære installationer via samarbejdspartner</p>
             </div>
 
-            <div class="card card--center card--accent-top card--accent-success">
+            <div class="card card--compact card--center card--accent-top card--accent-success">
                 <iconify-icon icon="fluent:wrench-screwdriver-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Maskinreparation</h3>
+                <h3>Maskinreparation</h3>
                 <p>Service på udstyr og maskiner</p>
             </div>
         </div>
@@ -213,7 +189,7 @@ scripts:
                     <h3>Komplet toiletrum renovering</h3>
                     <p class="lead">Vi udførte en total renovering af toiletfaciliteterne på en kundes hovedkontor, inkl. nye fliser, fugning, maling og VVS-arbejde.</p>
                     <div class="row">
-                        <div class="card card--soft card--accent-left card--accent-success">
+                        <div class="card card--compact card--soft card--accent-left card--accent-success">
                             <h4>Opgaver udført:</h4>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fjernelse af gamle fliser og fuge</li>
@@ -232,7 +208,7 @@ scripts:
                     <h3>Komplet kontorindretning</h3>
                     <p class="lead">Montering af over 25 arbejdspladser inkl. skriveborde, stole, opbevaring og fællesområde møbler for en kundes nye lokaler.</p>
                     <div class="row">
-                        <div class="card card--soft card--accent-left card--accent-success">
+                        <div class="card card--compact card--soft card--accent-left card--accent-success">
                             <h4>Opgaver udført:</h4>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> 25 arbejdspladser med skriveborde</li>
@@ -251,7 +227,7 @@ scripts:
                     <h3>Professionel maling af kontorfaciliteter</h3>
                     <p class="lead">Oprydning og maling af hele kontoretagen hos en kunde, inkl. vægge, lofter og træværk i deres corporate farver.</p>
                     <div class="row">
-                        <div class="card card--soft card--accent-left card--accent-success">
+                        <div class="card card--compact card--soft card--accent-left card--accent-success">
                             <h4>Opgaver udført:</h4>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Spartling og forberedelse</li>
@@ -278,28 +254,28 @@ scripts:
         </div>
 
         <div class="cluster cluster--center cluster--loose">
-            <div class="card card--soft">
+            <div class="card card--compact card--soft">
                 <h3>1</h3>
                 <div>
                     <h4>Konsultation</h4>
                     <p>Vi gennemgår opgaven og giver dig et fast tilbud</p>
                 </div>
             </div>
-            <div class="card card--soft">
+            <div class="card card--compact card--soft">
                 <h3>2</h3>
                 <div>
                     <h4>Planlægning</h4>
                     <p>Materialer bestilles og tidsplan aftales</p>
                 </div>
             </div>
-            <div class="card card--soft">
+            <div class="card card--compact card--soft">
                 <h3>3</h3>
                 <div>
                     <h4>Udførelse</h4>
                     <p>Professionel håndværk med højeste kvalitet</p>
                 </div>
             </div>
-            <div class="card card--soft">
+            <div class="card card--compact card--soft">
                 <h3>4</h3>
                 <div>
                     <h4>Aflevering</h4>
@@ -320,18 +296,11 @@ scripts:
 <section class="section">
     <div class="container">
         <div class="cta">
-            <div>
-                <h2>Få hjælp til det praktiske – når I har brug for det</h2>
-                <p>Ingen faste bindinger – vi rykker hurtigt ud, når I har brug for ekstra hænder.</p>
-                <p>Brugt af <strong>kontorfællesskaber og ejendomsejere i København</strong>.</p>
-                <div class="cluster">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                        <iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et tilbud
-                    </a>
-                    <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md">
-                        <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os
-                    </a>
-                </div>
+            <h2 class="cta__title">Få hjælp til det praktiske – når I har brug for det</h2>
+            <p class="cta__text">Ingen faste bindinger – vi rykker hurtigt ud, når I har brug for ekstra hænder.</p>
+            <div class="cluster cluster--center">
+                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et tilbud</a>
+                <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os</a>
             </div>
         </div>
     </div>

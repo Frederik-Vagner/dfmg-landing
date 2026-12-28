@@ -6,78 +6,16 @@ scripts:
   - /js/tab-switcher.js
 ---
 
-<!-- Hero Section -->
-<section class="section first section--fade">
-    <div class="container">
-        <div class="row row--center row--wide">
-            <div>
-                <h1 class="title">Supplies & produkter</h1>
-                <p class="lead">Alt hvad I har brug for til jeres arbejdsplads - fra hygiejneprodukter til kontorartikler. Vi leverer direkte til jeres dør.</p>
-
-                <div class="stack stack--wide">
-                    <div class="grid grid--2">
-                        <div class="card card--soft card--center card--compact">
-                            <iconify-icon icon="fluent:vehicle-truck-profile-20-filled" inline class="card__icon"></iconify-icon>
-                            <h2 class="heading heading--sm">Hurtig levering</h2>
-                            <p>Direkte til jeres dør</p>
-                        </div>
-                        <div class="card card--soft card--center card--compact">
-                            <iconify-icon icon="fluent:tag-multiple-20-filled" inline class="card__icon"></iconify-icon>
-                            <h2 class="heading heading--sm">Konkurrencedygtige priser</h2>
-                            <p>Forhandlet med vores leverandører</p>
-                        </div>
-                        <div class="card card--soft card--center card--compact">
-                            <iconify-icon icon="fluent:leaf-one-20-filled" inline class="card__icon"></iconify-icon>
-                            <h2 class="heading heading--sm">Miljøvenlige produkter</h2>
-                            <p>Grønne alternativer i sortimentet</p>
-                        </div>
-                    <div class="card card--soft card--center card--compact">
-                            <iconify-icon icon="fluent:cart-20-filled" inline class="card__icon"></iconify-icon>
-                            <h2 class="heading heading--sm">Nem bestilling</h2>
-                            <p>Send os jeres bestilling, så sørger vi for resten</p>
-                        </div>
-                    </div>
-
-                    <div class="cluster cluster--center">
-                        <a href="#categories" class="btn btn--success btn--md">
-                            <iconify-icon icon="fluent:cart-20-filled" inline></iconify-icon>
-                            Se produkter
-                        </a>
-                        <a href="#hygiene" class="btn btn--primary btn--md">
-                            <iconify-icon icon="fluent:broom-sparkle-20-filled" inline></iconify-icon>
-                            Hygiejneprodukter
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <div class="grid grid--2">
-                    <div class="card card--soft card--center card--compact">
-                        <iconify-icon icon="fluent:box-20-filled" inline class="card__icon"></iconify-icon>
-                        <h2 class="heading heading--sm">Toiletpapir</h2>
-                        <p>Hygiejne</p>
-                    </div>
-                    <div class="card card--soft card--center card--compact">
-                        <iconify-icon icon="fluent:drink-coffee-20-filled" inline class="card__icon"></iconify-icon>
-                        <h2 class="heading heading--sm">Kaffe & te</h2>
-                        <div>Drikkevarer</div>
-                    </div>
-                    <div class="card card--soft card--center card--compact">
-                        <iconify-icon icon="fluent:pen-20-filled" inline class="card__icon"></iconify-icon>
-                        <h2 class="heading heading--sm">Kontorartikler</h2>
-                        <div>Office Supplies</div>
-                    </div>
-                    <div class="card card--soft card--center card--compact">
-                        <iconify-icon icon="fluent:cookies-20-filled" inline class="card__icon"></iconify-icon>
-                        <h2 class="heading heading--sm">Snacks</h2>
-                        <div>Forplejning</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+{%- from "partials/page-top.njk" import pageTop, pageSummary %}
+{{ pageTop("Supplies & produkter", "Alt, hvad I har brug for til jeres arbejdsplads, fra hygiejneprodukter til kontorartikler. Vi leverer direkte til jeres dør.", "Se produkter", "#categories") }}
+{{ pageSummary([
+    "Hygiejneprodukter",
+    "Kontorartikler",
+    "Kaffe, te og drikkevarer",
+    "Snacks og forplejning",
+    "Miljøvenlige alternativer",
+    "Levering direkte til jeres dør"
+], "/images/service/delivery.webp", "Mand bærer en stak papkasser", "Det leverer vi") }}
 
 <!-- Categories Section -->
 <section class="section" id="categories">
@@ -91,12 +29,7 @@ scripts:
         <div class="row">
             <div class="stack">
                 <div class="card card--soft card--accent-left card--accent-success active" data-tab="hygiene" role="button" tabindex="0">
-                    <div class="cluster">
-                        <iconify-icon icon="fluent:broom-sparkle-20-filled" inline class="card__icon"></iconify-icon>
-                        <div>
-                            <h3>Hygiejneprodukter</h3>
-                        </div>
-                    </div>
+                    <h3><iconify-icon icon="fluent:broom-sparkle-20-filled" inline class="card__icon"></iconify-icon> Hygiejneprodukter</h3>
                     <p>Professionelle rengøringsprodukter og hygiejneartikler til jeres faciliteter</p>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Toiletpapir og håndklædeark</li>
@@ -107,12 +40,7 @@ scripts:
                 </div>
 
                 <div class="card card--soft card--accent-left card--accent-success" data-tab="office" role="button" tabindex="0">
-                    <div class="cluster">
-                        <iconify-icon icon="fluent:edit-20-filled" inline class="card__icon"></iconify-icon>
-                        <div>
-                            <h3>Kontorartikler</h3>
-                        </div>
-                    </div>
+                    <h3><iconify-icon icon="fluent:edit-20-filled" inline class="card__icon"></iconify-icon> Kontorartikler</h3>
                     <p>Alt hvad I har brug for til den daglige kontordrift og administration</p>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Skriveredskaber og papir</li>
@@ -123,12 +51,7 @@ scripts:
                 </div>
 
                 <div class="card card--soft card--accent-left card--accent-success" data-tab="beverages" role="button" tabindex="0">
-                    <div class="cluster">
-                        <iconify-icon icon="fluent:drink-coffee-20-filled" inline class="card__icon"></iconify-icon>
-                        <div>
-                            <h3>Kaffe, te & drikkevarer</h3>
-                        </div>
-                    </div>
+                    <h3><iconify-icon icon="fluent:drink-coffee-20-filled" inline class="card__icon"></iconify-icon> Kaffe, te & drikkevarer</h3>
                     <p>Høj kvalitets kaffe, te og andre drikkevarer til jeres medarbejdere</p>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Premium kaffe og espresso</li>
@@ -139,12 +62,7 @@ scripts:
                 </div>
 
                 <div class="card card--soft card--accent-left card--accent-success" data-tab="snacks" role="button" tabindex="0">
-                    <div class="cluster">
-                        <iconify-icon icon="fluent:cookies-20-filled" inline class="card__icon"></iconify-icon>
-                        <div>
-                            <h3>Snacks & forplejning</h3>
-                        </div>
-                    </div>
+                    <h3><iconify-icon icon="fluent:cookies-20-filled" inline class="card__icon"></iconify-icon> Snacks & forplejning</h3>
                     <p>Sunde og lækre snacks til møder, events og den daglige pause</p>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Sunde snacks og nødder</li>
@@ -160,7 +78,7 @@ scripts:
                 <div class="toggle-content active" id="hygiene">
                     <div class="intro intro--spaced intro--start">
                         <div class="badge badge--light">Professionel Hygiejne</div>
-                        <h4 class="title">Hygiejneprodukter</h4>
+                        <h3>Hygiejneprodukter</h3>
                         <p>Professionelle hygiejneprodukter der sikrer rene og sunde arbejdsmiljøer. Alle produkter er af højeste kvalitet og miljøcertificerede.</p>
                     </div>
 
@@ -231,32 +149,32 @@ scripts:
                 <div class="toggle-content" id="office">
                     <div class="intro intro--spaced intro--start">
                         <div class="badge badge--light">Kontorløsninger</div>
-                        <h4 class="title">Kontorartikler & office supplies</h4>
+                        <h3>Kontorartikler & office supplies</h3>
                         <p>Komplet sortiment af kontorartikler til jeres daglige drift.</p>
                     </div>
 
                     <div class="grid grid--2">
-                        <div class="card card--center">
+                        <div class="card card--compact card--center">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Office Supplies</div>
                             <div class="card__icon card__icon--primary"><iconify-icon icon="fluent:pen-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">BIC M10 Original kuglepen</h5>
+                            <h4>BIC M10 Original kuglepen</h4>
                             <div class="card__price">800.00 DKK</div>
                         </div>
-                        <div class="card card--center">
+                        <div class="card card--compact card--center">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Office Supplies</div>
                             <div class="card__icon card__icon--primary"><iconify-icon icon="fluent:print-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Kopipapir A4/80g/500 ark</h5>
+                            <h4>Kopipapir A4/80g/500 ark</h4>
                             <div class="card__price">59.00 DKK</div>
                         </div>
-                        <div class="card card--center">
+                        <div class="card card--compact card--center">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Office Supplies</div>
                             <div class="card__icon card__icon--primary"><iconify-icon icon="fluent:note-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Post-it notes 76x76 mm</h5>
+                            <h4>Post-it notes 76x76 mm</h4>
                             <div class="card__price">15.00 DKK</div>
                         </div>
                     </div>
 
-                    <h5>Kategorier i vores shop:</h5>
+                    <h4>Kategorier i vores shop:</h4>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Office Supplies</li>
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Kaffe & Te</li>
@@ -279,32 +197,32 @@ scripts:
                 <div class="toggle-content" id="beverages">
                     <div class="intro intro--spaced intro--start">
                         <div class="badge badge--light">Premium Drikkevarer</div>
-                        <h4 class="title">Kaffe, te & drikkevarer</h4>
+                        <h3>Kaffe, te & drikkevarer</h3>
                         <p>Højkvalitets kaffe og te til jeres medarbejdere. Vi leverer alt fra økologisk espresso til specialte-blandinger.</p>
                     </div>
 
                     <div class="grid grid--2">
-                        <div class="card card--center">
+                        <div class="card card--compact card--center">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Coffee</div>
                             <div class="card__icon card__icon--primary"><iconify-icon icon="fluent:drink-coffee-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Evo pulver 1kg</h5>
+                            <h4>Evo pulver 1kg</h4>
                             <div class="card__price">179.00 DKK</div>
                         </div>
-                        <div class="card card--center">
+                        <div class="card card--compact card--center">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Tea</div>
                             <div class="card__icon card__icon--primary"><iconify-icon icon="fluent:leaf-one-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Earl Grey Premium</h5>
+                            <h4>Earl Grey Premium</h4>
                             <div class="card__price">89.00 DKK</div>
                         </div>
-                        <div class="card card--center">
+                        <div class="card card--compact card--center">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Coffee</div>
                             <div class="card__icon card__icon--primary"><iconify-icon icon="fluent:drink-coffee-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Espresso blend</h5>
+                            <h4>Espresso blend</h4>
                             <div class="card__price">195.00 DKK</div>
                         </div>
                     </div>
 
-                    <h5>Vores kaffesortiment:</h5>
+                    <h4>Vores kaffesortiment:</h4>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Økologisk espresso og filterkaffe</li>
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Instant kaffe til hurtig servering</li>
@@ -317,7 +235,7 @@ scripts:
                 <div class="toggle-content" id="snacks">
                     <div class="intro intro--spaced intro--start">
                         <div class="badge badge--light">Sund Forplejning</div>
-                        <h4 class="title">Snacks & forplejning</h4>
+                        <h3>Snacks & forplejning</h3>
                         <p>Sunde og lækre snacks til jeres medarbejdere og møder. Alt fra nødder og frugt til special catering.</p>
                     </div>
 
@@ -325,24 +243,24 @@ scripts:
                         <div class="card card--compact card--center card--selectable">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Snacks</div>
                             <div class="card__icon card__icon--primary card__icon--large"><iconify-icon icon="fluent:plant-grass-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Blandede nødder</h5>
+                            <h4>Blandede nødder</h4>
                             <div class="card__price">65.00 DKK</div>
                         </div>
                         <div class="card card--compact card--center card--selectable">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Snacks</div>
                             <div class="card__icon card__icon--primary card__icon--large"><iconify-icon icon="fluent:food-apple-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Frisk frugt levering</h5>
+                            <h4>Frisk frugt levering</h4>
                             <div class="card__price">125.00 DKK</div>
                         </div>
                         <div class="card card--compact card--center card--selectable">
                             <div class="badge-inline badge-inline--sm badge-inline--light badge-inline--caps">Snacks</div>
                             <div class="card__icon card__icon--primary card__icon--large"><iconify-icon icon="fluent:cookies-20-filled" inline></iconify-icon></div>
-                            <h5 class="heading heading--xs">Økologiske kiks</h5>
+                            <h4>Økologiske kiks</h4>
                             <div class="card__price">45.00 DKK</div>
                         </div>
                     </div>
 
-                    <h5>Specialservice:</h5>
+                    <h4>Specialservice:</h4>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Ugentlig frugtleverancer</li>
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Catering til møder og events</li>
@@ -447,18 +365,11 @@ scripts:
 <section class="section">
     <div class="container">
         <div class="cta">
-            <div>
-                <h2>Bestil office supplies direkte hos os</h2>
-                <p>Saml alt ét sted – rengøringsløsning og forbrugsvarer i én samlet aftale.</p>
-                <p>Virksomheder samler både <strong>facility service og kontorartikler ét sted hos os</strong>.</p>
-                <div class="cluster">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                        <iconify-icon icon="fluent:cart-20-filled" inline></iconify-icon>Bestil nu
-                    </a>
-                    <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md">
-                        <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os
-                    </a>
-                </div>
+            <h2 class="cta__title">Bestil office supplies direkte hos os</h2>
+            <p class="cta__text">Saml alt ét sted – rengøringsløsning og forbrugsvarer i én samlet aftale.</p>
+            <div class="cluster cluster--center">
+                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:cart-20-filled" inline></iconify-icon>Bestil nu</a>
+                <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os</a>
             </div>
         </div>
     </div>

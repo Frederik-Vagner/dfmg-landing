@@ -19,6 +19,12 @@
     margin-bottom: var(--space-sm);
 }
 
+/* A bold label close to its heading, so the two read as one */
+.subtitle--bold {
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-2xs);
+}
+
 .body {
     font-size: var(--text-lg);
     font-weight: var(--font-weight-light);
@@ -59,11 +65,6 @@
     color: var(--success);
 }
 
-.highlight {
-    color: var(--primary-text);
-    font-weight: var(--font-weight-semibold);
-}
-
 /* Headings using a text style take its spacing, not the heading's */
 h1.title, h2.title, h3.title,
 h1.subtitle, h2.subtitle, h3.subtitle {
@@ -90,15 +91,15 @@ h1.subtitle, h2.subtitle, h3.subtitle {
 }
 
 /* A heading whose level follows the page outline but whose size is set
-   here: --lg is the h3 size, --md a card title, --sm the h4 size, --xs h5/h6. */
+   here: --lg is the h3 size, --sm the h4 size. A title in a card needs neither:
+   the card sets it (cards.css). */
 .heading {
     font-weight: var(--font-weight-medium);
 }
 
 .heading--lg { font-size: var(--text-2xl); }
-.heading--md { font-size: var(--text-xl); }
 .heading--sm { font-size: var(--text-base); }
-.heading--xs { font-size: var(--text-sm); }
+.heading--bold { font-weight: var(--font-weight-bold); }
 
 /* Heading defaults */
 h1 {
@@ -129,20 +130,6 @@ h6 {
 
 h1.title {
     font-size: var(--heading-1);
-}
-
-/* ── Governance Number ── */
-/* A small capitalised label above a heading; --governance in the violet */
-.eyebrow {
-    font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: var(--space-2xs);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wider);
-}
-
-.eyebrow--governance {
-    color: var(--governance);
 }
 
 /* ====================================

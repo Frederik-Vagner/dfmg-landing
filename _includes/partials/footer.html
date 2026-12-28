@@ -1,80 +1,23 @@
-<footer class="footer">
+<footer class="footer footer--compact">
     <div class="footer__inner">
         <div class="footer__main">
             <div class="footer__section">
-                <p class="footer__description">
-                    Siden {{ facts.founded.year }} har vi gjort rent og holdt bygninger ved lige for virksomheder i {{ facts.area }}.
-                </p>
-                <p class="footer__description">
-                    Vi leverer omfattende facility services hvor én kontaktperson håndterer alle jeres facility behov gennem langsigtede partnerskaber.
-                </p>
-            </div>
-            
-            <div class="footer__section">
-                <div class="footer__links">
-                    <div class="footer__links-row">
-                        <a href="/pages/facility/indblik/jobs.html" class="footer__link">Karriere</a>
-                        <a href="/pages/facility/services/services.html" class="footer__link">Services</a>
-                        <a href="/pages/facility/indblik/om.html" class="footer__link">Om DFMG</a>
-                    </div>
-                    <div class="footer__links-row footer__links-row--spaced">
-                        <a href="/pages/facility/indblik/indblik.html" class="footer__link">Vores arbejde</a>
-                        <a href="/pages/facility/sustainability/social.html" class="footer__link">Vores aftryk</a>
-                    </div>
-                    <div class="footer__links-row">
-                        <a href="/pages/facility/saadan-arbejder-vi.html" class="footer__link">Sådan arbejder vi</a>
-                        <a href="/pages/facility/sustainability/sustainability.html" class="footer__link">Bæredygtighed</a>
-                        <a href="/pages/facility/kontakt.html" class="footer__link">Kontakt</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer__section">
-                <div class="footer__info">
-                    <div class="footer__contact">
-                        <a href="tel:{{ site.phone }}">
-                            <iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>
-                            <span>{{ site.phoneDisplay }} <span class="footer__hours">({{ facts.phoneHours }})</span></span>
-                        </a>
-                        <a href="mailto:{{ site.email }}">
-                            <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>
-                            {{ site.email }}
-                        </a>
-                        <a href="{{ site.cvrUrl }}" target="_blank" rel="noopener">
-                            <iconify-icon icon="fluent:building-20-filled" inline></iconify-icon>
-                            CVR: {{ site.cvr }}
-                        </a>
-                        <address class="footer__address">
-                            <iconify-icon icon="fluent:location-20-filled" inline></iconify-icon>
-                            {{ site.address }}
-                        </address>
-                    </div>
-                    <div class="footer__logo">
-                        <a href="/" class="footer__logo-link">
-                            <span class="logo-mark" role="img" aria-label="DFMG"></span>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer__social">
-                    <a href="{{ site.linkedin }}" class="footer__social-icon" target="_blank" rel="noopener" aria-label="DFMG på LinkedIn">
-                        <iconify-icon icon="fa6-brands:linkedin-in" inline></iconify-icon>
-                    </a>
-                </div>
+                <a href="/" class="footer__brand" aria-label="DFMG, til forsiden">
+                    <span class="footer__logo"><span class="logo-mark" aria-hidden="true"></span></span>
+                </a>
             </div>
         </div>
-        
+
         <div class="footer__bottom">
             <div class="footer__section">
+                <span class="footer__copyright">© <span data-current-year>{{ buildYear }}</span> DFMG. Alle rettigheder forbeholdes.</span>
                 <a href="/pages/facility/components/privatlivspolitik.html">Privatlivspolitik</a>
                 <a href="/pages/facility/components/cookiepolitik.html">Cookiepolitik</a>
             </div>
-            <div class="footer__section">
-                <a href="/pages/software/index.html">Software til servicevirksomheder: DFMG Platform</a>
-            </div>
-            <div class="footer__section">
-                <div class="footer__copyright">
-                    © 2026 DFMG. Alle rettigheder forbeholdes.
-                </div>
+            <div class="footer__social">
+                <a href="{{ site.linkedin }}" class="footer__social-icon" target="_blank" rel="noopener" aria-label="DFMG på LinkedIn">
+                    <iconify-icon icon="fa6-brands:linkedin-in" inline></iconify-icon>
+                </a>
             </div>
         </div>
     </div>

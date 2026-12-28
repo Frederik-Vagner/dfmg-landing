@@ -108,21 +108,21 @@ Sådan opdager I om I er på vej mod phase 4:
 
 Vi har designet vores forretningsmodel til at undgå denne fælde:
 
-### 1. fair prisfastsættelse fra start
+### 1. Fair prisfastsættelse fra start
 
 - Ingen "honeymoon-rabatter" der skaber økonomisk pres senere
 - Transparente omkostningsberegninger baseret på faktisk data
 - Bæredygtige marginer der sikrer langsigtet kvalitet
 
-### 2. systematisk kvalitetssikring
+### 2. Systematisk kvalitetssikring
 
 - Samme serviceniveau til alle kunder - uanset kontraktstørrelse
 - Dokumenterede processer sikrer konsistent levering
 - Digital kvalitetskontrol hver måned
 
-### 3. personlig kontakt
+### 3. Personlig kontakt
 
-- I taler altid med mig personligt - ikke en account manager
+- I har én kontakt hos os
 - Kvartalsvis opfølgning med alle kunder
 - Jeres feedback får øjeblikkelig handling
 

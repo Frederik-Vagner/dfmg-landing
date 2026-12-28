@@ -11,7 +11,7 @@ excerpt: "Hvorfor den menneskelige faktor aldrig bliver erstattet af teknologi, 
 
 Robotstøvsugere. AI-drevne rengøringssystemer. Automatiserede facility management platforme. Teknologien udvikler sig hurtigt, og mange spørger: "Bliver mennesker erstattet af robotter i facility management?"
 
-Som teknologi-entusiast og facility service udbyder har jeg et nuanceret svar: Både ja og nej.
+Som facility service-virksomhed med interesse for teknologi har vi et nuanceret svar: Både ja og nej.
 
 ## Hvad robotter kan (og gør) godt
 

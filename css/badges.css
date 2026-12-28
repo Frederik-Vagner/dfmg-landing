@@ -96,12 +96,4 @@
     color: var(--white);
 }
 
-/* Small and cyan */
-.step-number--small {
-    width: 25px;
-    height: 25px;
-    background: var(--cyan);
-    font-size: var(--text-sm);
-}
-
 }

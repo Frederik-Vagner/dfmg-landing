@@ -1,299 +1,122 @@
 ---
 layout: base.html
-title: "Miljø og klima i vores rengøring | DFMG"
-description: "Bilfri transport, svanemærkede produkter og affaldssortering: sådan holder vi miljøaftrykket nede i det daglige arbejde."
-bodyClass: "slide-deck"
-bodyAttrs: 'data-slide-theme="klima"'
-scripts:
-  - /js/sustainability-slider.js
-pageCss:
-  - sustainability
+title: "Miljø og klima i vores facility service | DFMG"
+description: "Svanemærkede produkter, rigtig dosering, affaldssortering og genbrug: sådan holder vi miljøaftrykket nede i det daglige arbejde."
 ---
 
-    <!-- Vertical Scrolling Container -->
-    <div class="vertical-container" id="verticalContainer">
+    <!-- Hero -->
+    <section class="section first">
+        <div class="container">
+            <div class="intro">
+                <div class="subtitle intro__eyebrow">ESG</div>
+                <h1 class="title">Miljø & klima</h1>
+                <p class="body intro__text">Vi har tænkt på miljøet siden den første dag. Det handler mest om små ting, vi gør på hvert eneste besøg.</p>
+            </div>
+        </div>
+    </section>
 
-        <!-- Slide 1: Empty -->
-        <section class="slide">
-            <div class="slide-content slide-content--medium">
+    <!-- Products -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="row row--center row--loose">
                 <div>
-                    <div class="badge">Miljø & Klima</div>
-                    <h1 class="slide-accent">Grøn drift som standard</h1>
-                    <div class="stack stack--wide">
-                        <div>Siden dag ét har DFMG bygget miljøhensyn ind i alt vi gør. Ikke som en eftertanke, men som fundamentet for hvordan vi driver forretning.</div>
-
-                        <div class="row">
-                            <div class="card card--accent-top card--accent-success">
-                                <iconify-icon icon="fluent:vehicle-bicycle-20-filled" inline class="slide-accent"></iconify-icon>
-                                <h2 class="heading heading--md">100% bilfri drift</h2>
-                                <p>Fra leverandør til kunde - hele supply chain kører grønt</p>
-                            </div>
-                            <div class="card card--accent-top card--accent-success">
-                                <iconify-icon icon="fluent:arrow-sync-20-filled" inline class="slide-accent"></iconify-icon>
-                                <h2 class="heading heading--md">Cirkulær økonomi</h2>
-                                <p>Genbrug, markedsplads og minimal spild i alle processer</p>
-                            </div>
-                            <div class="card card--accent-top card--accent-success">
-                                <iconify-icon icon="fluent:leaf-one-20-filled" inline class="slide-accent"></iconify-icon>
-                                <h2 class="heading heading--md">Ansvarlig kemi</h2>
-                                <p>Svanemærkede produkter og smart kemikalievalg</p>
-                            </div>
-                        </div>
-                    </div>
+                    <h2 class="title">Vi vælger skånsomme produkter</h2>
+                    <p>{{ facts.ecoLabel | capitalize }}. Vi bruger dem hver dag, så det er her, vores valg betyder mest.</p>
+                    <p>Det er bedre for miljøet, for dem, der gør rent med produkterne, og for jer, der er i lokalerne bagefter.</p>
+                </div>
+                <div class="portrait-frame">
+                    <img class="cover-image" src="/images/sustainability/genbrugsflasker.webp" width="1200" height="800" alt="Genanvendelige sprayflasker, beholdere og en svamp" fetchpriority="high" decoding="async" data-photo-slot="klima-instruktion-2">
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 2: Empty -->
-        <section class="slide">
-            <div class="row">
-                <div>
-                    <div class="badge">Bilfri Supply Chain</div>
-                    <h2>100% bilfri - hele vejen</h2>
-                    <div>Fra leverandør til kunde på cykel og offentlig transport</div>
-                    <p>Vi har ikke bare bilfri medarbejdertransport - <span class="slide-accent">hele vores supply chain</span> kører grønt. Dansk leverandør sender til vores lager, og derfra distribuerer vi alt på cykel.</p>
-                    <img class="slide-visual slide-visual--short" src="/images/article/ladcykler-koebenhavn.webp" width="730" height="440" alt="Ladcykler og cyklister på en gade i København en sommerdag" loading="lazy" decoding="async" data-photo-slot="klima-bilfri">
-                    <div class="card card--glass card--compact card--quote">
-                        "Jeg er vokset op på en cykel, så jeg er superkomfortabel med at køre rundt i København med store tasker og 4-5 transportposer på styret."
-                    </div>
+    <!-- On every visit -->
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Det gør vi på hvert besøg</h2>
+            </div>
+
+            <div class="grid grid--4">
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:phone-20-filled" inline></iconify-icon></div>
+                    <h3>Mindre papir</h3>
+                    <p>Planer, billeder og tider ligger digitalt, så vi ikke behøver at printe dem.</p>
                 </div>
-                <div class="stack">
-                    <div class="card card--accent-left">
-                        <div class="media media--center media--tight">
-                            <iconify-icon icon="fluent:vehicle-truck-profile-20-filled" inline class="slide-accent"></iconify-icon>
-                            <div class="card__content">
-                                <h3 class="heading heading--sm">Dansk leverandør</h3>
-                                <p>Korte transportveje fra leverandør til vores centrale lager</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card card--accent-left">
-                        <div class="media media--center media--tight">
-                            <iconify-icon icon="fluent:vehicle-bicycle-20-filled" inline class="slide-accent"></iconify-icon>
-                            <div class="card__content">
-                                <h3 class="heading heading--sm">Cykel distribution</h3>
-                                <p>Store tasker + transportposer på styret giver serious cargo capacity</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card card--accent-left">
-                        <div class="media media--center media--tight">
-                            <iconify-icon icon="fluent:vehicle-subway-20-filled" inline class="slide-accent"></iconify-icon>
-                            <div class="card__content">
-                                <h3 class="heading heading--sm">Offentlig transport</h3>
-                                <p>Alle medarbejdere bruger offentlig transport eller cykel til arbejde</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card card--accent-left">
-                        <div class="media media--center media--tight">
-                            <iconify-icon icon="fluent:location-20-filled" inline class="slide-accent"></iconify-icon>
-                            <div class="card__content">
-                                <h3 class="heading heading--sm">København focus</h3>
-                                <p>Perfekt størrelse til cykel-logistik - effektivt og miljøvenligt</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:drop-20-filled" inline></iconify-icon></div>
+                    <h3>Rigtig dosering</h3>
+                    <p>Medarbejderne lærer at dosere, så vi ikke bruger mere, end der skal til.</p>
+                </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:shield-20-filled" inline></iconify-icon></div>
+                    <h3>Stærke midler</h3>
+                    <p>Dem bruger vi kun, når det er nødvendigt, og altid med instruktion.</p>
+                </div>
+                <div class="card card--compact card--center card--accent-top card--accent-success">
+                    <div><iconify-icon icon="fluent:arrow-sync-20-filled" inline></iconify-icon></div>
+                    <h3>Klude og mopper</h3>
+                    <p>De bliver kogevasket og brugt igen.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 3: Empty -->
-        <section class="slide">
-            <div class="slide-content slide-content--split">
-                <div class="stack">
-                    <img class="slide-visual slide-visual--short" src="/images/sustainability/nyhavn.webp" width="1200" height="798" alt="Nyhavn i København med farverige huse og sejlbåde" loading="lazy" decoding="async" data-photo-slot="klima-kbh-1">
-                    <img class="slide-visual slide-visual--short" src="/images/sustainability/parkerede-cykler.webp" width="1200" height="800" alt="Række af parkerede bycykler" loading="lazy" decoding="async" data-photo-slot="klima-kbh-2">
+    <!-- Reuse -->
+    <section class="section">
+        <div class="container">
+            <div class="intro">
+                <h2 class="title">Ting, der får nyt liv</h2>
+                <p class="body intro__text intro__text--spaced">Har I ting, I ikke længere bruger, kan de komme videre til en af vores andre kunder.</p>
+            </div>
+
+            <div class="grid grid--3">
+                <div class="card card--soft card--compact">
+                    <div class="step-number">1</div>
+                    <h3>I stiller det til rådighed</h3>
+                    <p>Det kan være elektronik, kontorting eller møbler.</p>
                 </div>
-                <div>
-                    <div class="badge">Cirkulær Økonomi</div>
-                    <h2>Fra affald til værdi</h2>
-                    <div>Markedsplads hvor ting får nyt liv</div>
-                    <p>Vi har skabt en intern markedsplads hvor vores kunder kan aflevere ting de ikke længere har brug for. Vi <span class="slide-accent slide-accent--primary">rengør og istandsætter</span> dem, så andre kan give dem nyt liv.</p>
-
-                    <div class="stack stack--wide">
-                        <div class="row">
-                            <div class="card card--compact">
-                                <div class="step-number step-number--small">1</div>
-                                <h3>Afhentning</h3>
-                                <p>Kunder stiller elektronik, kontorting og møbler til rådighed</p>
-                            </div>
-
-                            <div class="card card--compact">
-                                <div class="step-number step-number--small">2</div>
-                                <h3>Istandsættelse</h3>
-                                <p>Vi rengør, reparerer og fotograferer tingene professionelt</p>
-                            </div>
-
-                            <div class="card card--compact">
-                                <div class="step-number step-number--small">3</div>
-                                <h3>Nyt liv</h3>
-                                <p>Andre kunder kan få tingene og give dem ny værdi</p>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:laptop-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <div class="card__content">
-                                        <h4>Mest populært: elektronik</h4>
-                                        <p>Computere, skærme og kontorelectronik får ofte nyt liv hos andre virksomheder</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:shirt-20-filled" inline class="slide-accent slide-accent--primary"></iconify-icon>
-                                    <div class="card__content">
-                                        <h4>Kogevask & genbrug</h4>
-                                        <p>Alle klude og mopper kogevaskes og genbruges - minimal tekstilspild</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="card card--soft card--compact">
+                    <div class="step-number">2</div>
+                    <h3>Vi sætter det i stand</h3>
+                    <p>Vi gør det rent, reparerer det og tager billeder af det.</p>
+                </div>
+                <div class="card card--soft card--compact">
+                    <div class="step-number">3</div>
+                    <h3>En anden får glæde af det</h3>
+                    <p>Computere, skærme og anden kontorelektronik er det mest populære.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 4: Empty -->
-        <section class="slide">
-            <div class="slide-content">
+    <!-- Waste -->
+    <section class="section">
+        <div class="container">
+            <div class="row row--center row--loose row--reverse">
                 <div>
-                    <div class="badge">Smart Produktvalg</div>
-                    <h5>Ansvarlig kemikalievalg</h5>
-                    <div>Svanemærkede produkter og korrekt anvendelse</div>
-                    <div class="stack stack--loose">
-                        <p>Vi bruger primært <span class="slide-accent">svanemærkede produkter</span> og har en ansvarlig tilgang til stærke kemikalier. Høje pH-niveauer kun når det er nødvendigt, og altid med korrekt instruktion.</p>
-
-                         <div class="grid grid--2">
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:beaker-20-filled" inline class="slide-accent"></iconify-icon>
-                                    <div class="card__content">
-                                        <h4>Smart kemi-brug</h4>
-                                        <p>Stærke produkter kun når nødvendigt - intelligent tilgang frem for total undgåelse</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:arrow-sync-20-filled" inline class="slide-accent"></iconify-icon>
-                                    <div class="card__content">
-                                        <h4>Minimal spild</h4>
-                                        <p>Korrekt dosering og anvendelse reducerer både miljøpåvirkning og omkostninger</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:certificate-20-filled" inline class="slide-accent"></iconify-icon>
-                                    <div class="card__content">
-                                        <h4>Svanemærkede som standard</h4>
-                                        <p>Hovedparten af vores produkter er certificeret miljøvenlige</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card card--accent-left">
-                                <div class="media media--center media--tight">
-                                    <iconify-icon icon="fluent:hat-graduation-20-filled" inline class="slide-accent"></iconify-icon>
-                                    <div class="card__content">
-                                        <h4>Grundig instruktion</h4>
-                                        <p>Medarbejdere får nøje oplæring i korrekt brug for at minimere spild og risiko</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card card--glass card--compact card--quote">
-                        "Vi vægter reuse og genbrug højt - både i vores produkter og i måden vi arbejder på."
-                    </div>
+                    <h2 class="title">Vi sorterer, hvor vi kan</h2>
+                    <p>Vi sorterer affaldet hos jer, når der er containere til det. Det er der ikke alle steder, så det er ikke perfekt endnu.</p>
+                    <p>Har I jeres egne miljømål, hjælper vi gerne med sortering og genbrug.</p>
                 </div>
-                <div class="grid grid--2">
-                    <img class="slide-visual slide-visual--short" src="/images/sustainability/rengoeringshold-arbejde.webp" width="1200" height="800" alt="Rengøringshold i arbejdstøj gør rent i en spisestue" loading="lazy" decoding="async" data-photo-slot="klima-instruktion-1">
-                    <img class="slide-visual slide-visual--short" src="/images/sustainability/genbrugsflasker.webp" width="1200" height="800" alt="Genanvendelige sprayflasker, beholdere og en svamp" loading="lazy" decoding="async" data-photo-slot="klima-instruktion-2">
+                <div class="portrait-frame">
+                    <img class="cover-image" src="/images/article/skraldespand-papir.webp" width="{{ "/images/article/skraldespand-papir.webp" | imgWidth }}" height="{{ "/images/article/skraldespand-papir.webp" | imgHeight }}" alt="Papirkurv under et skrivebord med sammenkrøllet papir i og omkring" loading="lazy" decoding="async" data-photo-slot="klima-sortering">
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Slide 5: Empty -->
-        <section class="slide">
-            <div class="slide-content">
-                <div>
-                    <div class="badge">Fremtiden</div>
-                    <h5>Miljø som konkurrencefordel</h5>
-                    <div class="subtitle">Grøn facility service uden kompromis på kvalitet eller pris</div>
-
-                    <div class="grid grid--2">
-                        <div class="card card--compact">
-                            <h5>
-                                <iconify-icon icon="fluent:data-trending-20-filled" inline class="slide-accent"></iconify-icon>
-                                Omkostningseffektiv grøn drift
-                            </h5>
-                            <p>Vores grønne tilgang er ikke dyrere - den er ofte mere effektiv. Cykel-logistik sparer brændstof, genbrug reducerer indkøb, og korrekt kemikalievalg minimerer spild.</p>
-                        </div>
-
-                        <div class="card card--compact">
-                            <h5>
-                                <iconify-icon icon="fluent:handshake-20-filled" inline class="slide-accent"></iconify-icon>
-                                Kunders miljømål
-                            </h5>
-                            <p>Vi hjælper kunder med at nå deres egne bæredygtighedsmål gennem vores markedsplads, affaldssortering og miljøvenlige processer.</p>
-                        </div>
-
-                        <div class="card card--compact">
-                            <h5>
-                                <iconify-icon icon="fluent:plant-grass-20-filled" inline class="slide-accent"></iconify-icon>
-                                Kontinuerlig forbedring
-                            </h5>
-                            <p>Vi søger konstant nye måder at reducere miljøpåvirkning på - fra bedre sortering til optimeret cykel-ruter og mindre packaging.</p>
-                        </div>
-
-                        <div class="card card--compact">
-                            <h5>
-                                <iconify-icon icon="fluent:globe-20-filled" inline class="slide-accent"></iconify-icon>
-                                Inspiration til branchen
-                            </h5>
-                            <p>Vi deler gerne vores erfaringer med grøn drift med kunder og samarbejdspartnere.</p>
-                        </div>
-                    </div>
-
-                    <div class="card card--glass card--compact card--quote">
-                        "Vi affaldsorterer hvor vi kan. Det er ikke hos alle vores kunder hvor der er opstillet nok forskellige containere til at udføre den bedst mulige sortering, men hvor vi kan, gør vi det."
-                    </div>
-
-                    <div class="stack">
-                        <div class="card card--accent-left">
-                            <div class="media media--center media--tight">
-                                <iconify-icon icon="fluent:ribbon-star-20-filled" inline class="slide-accent"></iconify-icon>
-                                <div class="card__content">
-                                    <h4>Autentisk miljøprofil</h4>
-                                    <p>Grøn drift fra dag ét - ikke en efterrationalisering eller marketingtrick</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card card--accent-left">
-                            <div class="media media--center media--tight">
-                                <iconify-icon icon="fluent:scales-20-filled" inline class="slide-accent"></iconify-icon>
-                                <div class="card__content">
-                                    <h4>Praktisk miljøtænkning</h4>
-                                    <p>Vi gør hvad vi kan, hvor vi kan - realisme frem for perfektionisme</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2 class="cta__title">Har I spørgsmål om miljøet?</h2>
+                <p class="cta__text">Skriv til os, eller læs, hvordan vi passer på dem, der arbejder her.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Kontakt os</a>
+                    <a href="/pages/facility/sustainability/social.html" class="btn btn--ghost btn--md">Social bæredygtighed</a>
                 </div>
             </div>
-        </section>
-    </div>
-
-    <!-- Slide Navigation -->
-    <div class="slide-nav">
-        <div class="slide-dot active" data-slide="0"></div>
-        <div class="slide-dot" data-slide="1"></div>
-        <div class="slide-dot" data-slide="2"></div>
-        <div class="slide-dot" data-slide="3"></div>
-        <div class="slide-dot" data-slide="4"></div>
-    </div>
+        </div>
+    </section>

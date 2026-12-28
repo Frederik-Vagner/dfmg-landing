@@ -107,7 +107,9 @@
     transition: border-radius var(--transition-fast) 0.1s;
 }
 
-.nav a {
+/* .nav__trigger: a top item that opens its dropdown and is not a link itself */
+.nav a,
+.nav__trigger {
     text-decoration: none;
     color: var(--text-on-dark);
     font-weight: var(--font-weight-normal);
@@ -116,14 +118,36 @@
 }
 
 .nav a:hover,
-.nav__item:hover > a {
+.nav__item:hover > a,
+.nav__trigger:is(:hover, :focus-visible),
+.nav__item.is-open > .nav__trigger {
     color: var(--white);
+}
+
+/* No box around the item in focus: it takes the hover colour instead (below).
+   Transparent, not none, so high-contrast modes still draw it. */
+.nav__trigger:focus-visible {
+    outline-color: transparent;
 }
 
 .nav__item {
     position: static;
     padding: var(--space-xs) 0;
     margin: calc(-1 * var(--space-xs)) 0;
+}
+
+.nav__chevron {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: var(--space-3xs);
+    vertical-align: -0.15em;
+    transition: transform var(--transition-fast);
+}
+
+.nav__item:hover > a .nav__chevron,
+.nav__item.is-open .nav__chevron {
+    transform: rotate(180deg);
 }
 
 /* ".nav .x" so these outrank ".nav a" (a class plus an element) on specificity.
@@ -178,13 +202,15 @@
     transition: opacity 0.15s ease 0.2s, visibility 0.15s ease 0.2s;
 }
 
-.nav__item:hover > .dropdown {
+/* A top item that is a link (platform header) opens its dropdown on hover; a
+   .nav__trigger opens it on click, see .is-open below. */
+.nav__item:hover > a + .dropdown {
     opacity: 1;
     visibility: visible;
     transition: opacity var(--transition-fast) 0.1s, visibility var(--transition-fast) 0.1s;
 }
 
-.header:has(.nav__item:hover) .nav {
+.header:has(.nav__item:hover > a) .nav {
     border-radius: var(--radius-normal) var(--radius-normal) 0 0;
 }
 
@@ -221,14 +247,61 @@
     overflow-wrap: break-word;
 }
 
-/* --- Phone in the desktop nav ---
-   Static, never rotating (the old phone/e-mail carousel moved every 4 s and
-   was hidden at every width anyway). Shown from 1200px, where the nav has
-   room for it; below that it is in the mobile menu and the footer. */
+/* --- Tabs in a dropdown (facility header) ---
+   The row of tabs sits above the links; one panel shows at a time. */
 
-.nav .nav__phone {
-    display: none;
-    font-variant-numeric: tabular-nums;
+.dropdown--tabs {
+    display: block;
+}
+
+.menu-tabs {
+    display: flex;
+    gap: var(--space-md);
+    margin: 0 var(--space-xs) var(--space-2xs);
+    border-bottom: 1px solid var(--white-a15);
+}
+
+.menu-tabs__tab {
+    padding: var(--space-2xs) 0;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--text-on-dark-soft);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.menu-tabs__tab:hover {
+    color: var(--white);
+}
+
+.menu-tabs__tab[aria-selected="true"] {
+    color: var(--white);
+    border-bottom-color: var(--white);
+}
+
+.dropdown__panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Long names wrap on a narrow bar instead of being cut off. */
+.header--light .dropdown strong {
+    white-space: normal;
+}
+
+/* Only the colour fades: a link that also fades its visibility in cannot take
+   the focus yet when Tab comes right after opening. */
+.header--light .dropdown a {
+    transition: color var(--transition-fast);
+}
+
+/* Opened by its .nav__trigger, with a click, a tap or the keyboard
+   (js/components.js) */
+.nav__item.is-open > .dropdown {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* --- Mobile Menu --- */
@@ -346,9 +419,112 @@
     }
 }
 
-@media (min-width: 1200px) {
-    .nav .nav__phone {
-        display: inline;
+/* --- Light header (facility) ---
+   White, so the logo has its own grey. The text colours the parts above use
+   for a dark bar are given their light-ground values here, once. */
+
+.header--light {
+    --glass-bg: var(--white);
+    --glass-bg-heavy: var(--white);
+    --text-on-dark: var(--charcoal);
+    --text-on-dark-soft: var(--gray);
+    --text-on-dark-muted: var(--gray);
+    --text-on-dark-subtle: var(--gray-light);
+    --white-a15: var(--color-border);
+    --overlay-light: var(--color-border);
+}
+
+.header--light .logo,
+.header--light .menu-btn,
+.header--light .mobile-nav a:hover {
+    color: var(--charcoal);
+}
+
+.header--light .logo-mark {
+    color: var(--brand-logo);
+}
+
+.header--light .nav a:hover,
+.header--light .nav__trigger:is(:hover, :focus-visible),
+.header--light .nav__item.is-open > .nav__trigger,
+.header--light .dropdown a:hover strong,
+.header--light .dropdown a:hover small,
+.header--light .menu-tabs__tab:hover,
+.header--light .menu-tabs__tab[aria-selected="true"] {
+    color: var(--primary-text);
+}
+
+.header--light .menu-tabs__tab[aria-selected="true"] {
+    border-bottom-color: var(--primary-text);
+}
+
+.header--light .nav .nav__cta {
+    background: var(--charcoal);
+    color: var(--white);
+}
+
+.header--light .nav .nav__cta:hover {
+    background: var(--charcoal-dark);
+    color: var(--white);
+}
+
+.header--light .mobile-nav {
+    box-shadow: var(--shadow-md);
+}
+
+/* It opens and closes at once: two menus never show on top of each other when
+   you go from one to the next, and Tab can move straight into it.
+   No space of its own at the top: the bar already has some under its text.
+   The shadow is cut off at the top, where the open menu meets the bar: 1px
+   inside the menu, which lies 2px over the bar, or the edge shows as a line. */
+.header--light .dropdown {
+    top: calc(100% - 2px);
+    padding-top: 0;
+    transition: none;
+    box-shadow: var(--shadow-md);
+    clip-path: inset(1px calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)));
+}
+
+/* It has more and longer names than fit a tablet, and wide menus do not suit
+   a small screen, so up to 1100px it uses the menu button. */
+@media (max-width: 1100px) {
+    .header--light .nav {
+        display: none;
+    }
+
+    .header--light .menu-btn,
+    .header--light.is-menu-open .mobile-nav {
+        display: flex;
+    }
+
+    .header--light .logo,
+    .header--light .menu-btn {
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* Above that, the logo and the menu share one bar in the middle of the page,
+   and the open menu takes the width of the whole bar. */
+@media not all and (max-width: 1100px) {
+    .header--light .header__inner {
+        position: relative;
+        width: max-content;
+        margin: 0 auto;
+        background: var(--white);
+        border-radius: var(--radius-normal);
+        box-shadow: var(--shadow-md);
+    }
+
+    .header--light .header__inner:has(.nav__item.is-open) {
+        border-radius: var(--radius-normal) var(--radius-normal) 0 0;
+    }
+
+    .header--light .logo,
+    .header--light .nav {
+        position: static;
+        background: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
     }
 }
 

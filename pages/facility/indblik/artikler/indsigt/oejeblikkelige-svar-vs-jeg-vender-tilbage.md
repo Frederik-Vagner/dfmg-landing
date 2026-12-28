@@ -98,7 +98,7 @@ Vores ERP-system samler al information ét sted:
 - Billeddokumentation for alt
 
 {% callout "success" %}
-**Resultat:** Jeg kan besvare enhver kunde-henvendelse øjeblikkelig med konkrete data og dokumentation.
+**Resultat:** Vi kan besvare enhver kunde-henvendelse øjeblikkelig med konkrete data og dokumentation.
 {% endcallout %}
 
 ## Konkrete eksempler fra hverdagen
@@ -128,7 +128,7 @@ Vores medarbejdere har ikke "kontor" - deres smartphone er deres arbejdsstation:
 
 ### Dashboard med realtidsdata
 
-Jeg har konstant adgang til live data fra alle vores lokationer:
+Vi har konstant adgang til live data fra alle vores lokationer:
 
 - **Aktivt arbejde:** Hvem gør hvad hvor lige nu
 - **Afsluttede opgaver:** Komplet historik med dokumentation
@@ -162,12 +162,7 @@ Jeg har konstant adgang til live data fra alle vores lokationer:
 
 ### Fasen før DFMG's system
 
-Som programmør og grundlægger brugte jeg selv uger på at udvikle det perfekte system. Situationen før var frustrerende:
-
-<blockquote>
-"Jeg måtte konstant ringe til medarbejdere for at få svar til kunder. Det var ineffektivt, uprofessionelt, og jeg vidste at vi kunne gøre det bedre."
-<br><em>- Mig selv, før systemudvikling</em>
-</blockquote>
+Før vi udviklede vores eget system, måtte vi konstant ringe til medarbejdere for at få svar til kunder. Det var ineffektivt og uprofessionelt, og vi vidste, at vi kunne gøre det bedre.
 
 ### Udviklingen af vores ERP-system
 

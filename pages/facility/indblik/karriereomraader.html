@@ -1,0 +1,53 @@
+---
+layout: base.html
+title: "Karriereområder: rengøring, montering og mere | DFMG"
+description: "Se, hvad du kan arbejde med hos DFMG i København og omegn: rengøring, montering, logistik og salg. Find et ledigt job, eller søg uopfordret."
+---
+
+    <!-- Hero -->
+    <section class="section first">
+        <div class="container">
+            <div class="intro">
+                <div class="subtitle intro__eyebrow">KARRIERE HOS DFMG</div>
+                <h1 class="title">Karriereområder</h1>
+                <p class="body intro__text">Facility service er mange slags arbejde. Se, hvad du kan lave hos os, og hvad der passer til dig.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- One card per area (_data/jobAreas.json), each with its own page -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="grid grid--4">
+                {%- for area in jobAreas %}
+                <div class="card card--compact card--media">
+                    <div class="article-image">
+                        <img data-photo-skip src="{{ area.image }}" width="{{ area.image | imgWidth }}" height="{{ area.image | imgHeight }}" alt="{{ area.imageAlt }}" class="cover-image" decoding="async">
+                    </div>
+                    <div class="article-content">
+                        <h2 class="article-title"><a href="/pages/facility/indblik/karriereomraader/{{ area.id }}.html">{{ area.title }}</a></h2>
+                        <p class="article-excerpt">{{ area.short }}</p>
+                        <div class="article-meta">
+                            <span class="read-time">Læs mere</span>
+                            <iconify-icon icon="fluent:arrow-right-20-filled" inline></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2 class="cta__title">Vil du vide mere, før du søger?</h2>
+                <p class="cta__text">Læs, hvad du kan regne med som en del af holdet, eller gå direkte til de ledige job.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/indblik/soeg-job.html" class="btn btn--success btn--md">Søg job her</a>
+                    <a href="/pages/facility/indblik/hvorfor-dfmg.html" class="btn btn--ghost btn--md">Hvorfor arbejde hos DFMG?</a>
+                </div>
+            </div>
+        </div>
+    </section>

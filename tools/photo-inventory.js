@@ -506,7 +506,7 @@ ${sections}
                 var d = dots[[].indexOf.call(photos, el)];
                 if (d) d.click();
             }
-            // A card in a sliding carousel (the homepage services) that sits
+            // A card in a sliding carousel (the handyman page) that sits
             // past the visible ones: press the carousel's own "next" button.
             var carousel = el.closest && el.closest("[data-carousel]");
             if (carousel && !carousel.hasAttribute("data-pi-moved")) {
@@ -527,14 +527,6 @@ ${sections}
             }
             // Still hidden: outline the nearest visible box.
             while (target.parentElement && target !== doc.body && !(target.offsetWidth && target.offsetHeight)) target = target.parentElement;
-            // Slide decks (the sustainability pages) show one slide at a time:
-            // switch to the slot's slide with its navigation dot.
-            var slide = target.closest(".slide");
-            if (slide) {
-                var index = [].indexOf.call(doc.querySelectorAll(".slide"), slide);
-                var dot = doc.querySelectorAll(".slide-dot")[index];
-                if (dot && !dot.classList.contains("active")) dot.click();
-            }
             target.style.setProperty("--pi-color", COLOR[status] || COLOR.missing);
             if (el.tagName !== "TEMPLATE") target.classList.add("pi-target");
             center(win, target);
@@ -546,7 +538,7 @@ ${sections}
 
     // Centre the slot inside the preview only. scrollIntoView would also
     // scroll this page, since the preview is same-origin. Pages may scroll in
-    // an inner box (the sustainability slides) or sideways (carousels), so
+    // an inner box or sideways (carousels), so
     // every scrolling box around the slot is moved, innermost first.
     function center(win, target) {
         for (var p = target.parentElement; p && p !== win.document.documentElement; p = p.parentElement) {

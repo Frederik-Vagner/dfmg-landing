@@ -9,25 +9,12 @@ pageCss:
   - rengoering
 ---
 
-    <!-- Floating Calculator Button -->
-    <a href="/pages/facility/prisberegner.html" class="btn btn--primary btn--sm floater">
-        <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon>
-        Prisberegner
-    </a>
+{%- from "partials/page-top.njk" import pageTop %}
+{{ pageTop("Erhvervsrengøring i " + facts.area, (facts.team | capitalize) + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
 
-    <!-- Services Section -->
-    <section class="section first">
+    <!-- Where we clean -->
+    <section class="section section--flush-top">
         <div class="container">
-            <div class="intro">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">ERHVERVSRENGØRING</div>
-                <h1 class="title">Erhvervsrengøring i {{ facts.area }}</h1>
-                <p class="body">{{ facts.team | capitalize }} på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent {{ facts.cleaningHours }} og giver et fast tilbud {{ facts.quoteTime }}.</p>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Få et fast tilbud</a>
-                    <a href="/pages/facility/prisberegner.html" class="btn btn--ghost btn--md">Beregn pris</a>
-                </div>
-            </div>
-
             <div class="carousel-controls">
                 <button type="button" class="icon-button" data-carousel-prev aria-label="Forrige">
                     <iconify-icon icon="fluent:chevron-left-20-filled" inline></iconify-icon>
@@ -40,7 +27,7 @@ pageCss:
             <div class="carousel" data-carousel>
                 <div class="carousel-track">
                     <!-- Restauranter & Caféer Card -->
-                    <div class="card card--wide">
+                    <div class="card card--wide" id="restauranter">
                         <div class="card__photo">
                             <img class="photo" src="/images/service/restaurant-1.webp" width="640" height="853" alt="Rengøring af restaurantkøkken" fetchpriority="high" decoding="async">
                             <img class="photo" src="/images/service/restaurant-2.webp" width="810" height="1080" alt="Aftørring af bord i caféområde" loading="lazy" decoding="async">
@@ -56,7 +43,7 @@ pageCss:
                             </div>
                         </div>
                         <div class="card__body">
-                            <h2 class="heading heading--md">Restauranter & caféer</h2>
+                            <h2>Restauranter & caféer</h2>
                             <p>Specialiseret fødevaresikker rengøring af køkkener, spiseområder og sanitære faciliteter. HACCP-dokumentation og ventilationsrensning via samarbejdspartner.</p>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> HACCP via samarbejdspartner</li>
@@ -69,7 +56,7 @@ pageCss:
                     </div>
 
                     <!-- Ejendomsrengøring Card -->
-                    <div class="card card--wide">
+                    <div class="card card--wide" id="ejendomme">
                         <div class="card__photo">
                             <img class="photo" src="/images/service/ejendom-1.webp" width="878" height="1400" alt="Rengøring af trappeopgang i ejendom" loading="lazy" decoding="async">
                             <div class="photo-dots">
@@ -79,7 +66,7 @@ pageCss:
                             </div>
                         </div>
                         <div class="card__body">
-                            <h2 class="heading heading--md">Ejendomsrengøring</h2>
+                            <h2>Ejendomsrengøring</h2>
                             <p>Omfattende rengøring af fællesarealer, trappeopgange, elevatorer og udendørs områder for ejendomsselskaber.</p>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fællesarealer og opgange</li>
@@ -91,7 +78,7 @@ pageCss:
                     </div>
 
                     <!-- Kontorfællesskaber Card -->
-                    <div class="card card--wide">
+                    <div class="card card--wide" id="kontorfaellesskaber">
                         <div class="card__photo">
                             <img class="photo" src="/images/service/kontorfaellesskab.webp" width="1136" height="560" alt="Åbent kontorfællesskab med lange fællesborde og arbejdspladser" loading="lazy" decoding="async">
                             <div class="photo-dots">
@@ -101,7 +88,7 @@ pageCss:
                             </div>
                         </div>
                         <div class="card__body">
-                            <h2 class="heading heading--md">Kontorfællesskaber</h2>
+                            <h2>Kontorfællesskaber</h2>
                             <p>Rengøring af kontorfællesskaber og coworking-kontorer, hvor mange deler køkken, mødelokaler og toiletter.</p>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fælles arbejdsområder</li>
@@ -114,7 +101,7 @@ pageCss:
                     </div>
 
                     <!-- Eventlokationer Card -->
-                    <div class="card card--wide">
+                    <div class="card card--wide" id="eventlokationer">
                         <div class="card__photo">
                             <img class="photo" src="/images/service/eventlokale-stolerader.webp" width="1136" height="560" alt="Rækker af tomme stole i en konferencesal" loading="lazy" decoding="async">
                             <div class="photo-dots">
@@ -125,7 +112,7 @@ pageCss:
                             </div>
                         </div>
                         <div class="card__body">
-                            <h2 class="heading heading--md">Eventlokationer</h2>
+                            <h2>Eventlokationer</h2>
                             <p>Rengøring før og efter arrangementer i konference- og festlokaler, så lokalerne er klar til det næste.</p>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Før og efter arrangementer</li>
@@ -138,7 +125,7 @@ pageCss:
                     </div>
 
                     <!-- Skoler Card -->
-                    <div class="card card--wide">
+                    <div class="card card--wide" id="skoler">
                         <div class="card__photo">
                             <img class="photo" src="/images/service/skole-klasselokale.webp" width="1136" height="560" alt="Klasselokale med borde, stole og grøn tavle i dagslys" loading="lazy" decoding="async">
                             <div class="photo-dots">
@@ -150,7 +137,7 @@ pageCss:
                             </div>
                         </div>
                         <div class="card__body">
-                            <h2 class="heading heading--md">Skoler & institutioner</h2>
+                            <h2>Skoler & institutioner</h2>
                             <p>Børnevenlig og sikker rengøring af undervisningslokaler, kantiner og fællesområder med miljøvenlige produkter.</p>
                             <ul class="checklist checklist--success">
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Klasselokaler og auditorier</li>
@@ -169,24 +156,24 @@ pageCss:
     <!-- Cleaning levels -->
     <section class="section">
         <div class="container">
-            <div class="intro">
+            <div class="intro intro--spaced">
                 <h2 class="title">Tre niveauer af rengøring</h2>
                 <p class="body">Vi aftaler niveauet for hvert rum, så I betaler for det, I har brug for.</p>
             </div>
             <div class="grid grid--3">
-                <div class="card card--accent-top">
+                <div class="card card--compact card--accent-top">
                     <div class="badge-inline badge-inline--dark">Løbende</div>
-                    <h3 class="heading heading--md">Let rengøring</h3>
+                    <h3>Let rengøring</h3>
                     <p>Den faste rengøring: støvsugning, gulvvask, borde og kontaktflader, toiletter, køkken og affald.</p>
                 </div>
-                <div class="card card--accent-top">
+                <div class="card card--compact card--accent-top">
                     <div class="badge-inline badge-inline--dark">Løbende</div>
-                    <h3 class="heading heading--md">Grundig rengøring</h3>
+                    <h3>Grundig rengøring</h3>
                     <p>Det hele fra let rengøring, plus paneler, karme, under og bag møbler og afkalkning af armaturer og fliser.</p>
                 </div>
-                <div class="card card--accent-top">
+                <div class="card card--compact card--accent-top">
                     <div class="badge-inline badge-inline--dark">Efter behov</div>
-                    <h3 class="heading heading--md">Dybdegående rengøring</h3>
+                    <h3>Dybdegående rengøring</h3>
                     <p>Hovedrengøring fra gulv til loft, for eksempel en gang om året, efter en ombygning eller når et lejemål skal afleveres. Ventilationsrens via samarbejdspartner.</p>
                 </div>
             </div>
@@ -194,16 +181,16 @@ pageCss:
     </section>
 
     <!-- Stability Section -->
-    <section class="section">
+    <section class="section" id="kontorer">
         <div class="container">
-            <div class="intro">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">FAST PLAN</div>
+            <div class="intro intro--spaced">
+                <div class="subtitle intro__eyebrow">FAST PLAN</div>
                 <h2 class="title">Faste folk, der ved, hvad der skal gøres</h2>
                 <div class="body intro__text">Vi gør rent {{ facts.cleaningHours }}, på de dage og tider vi aftaler med jer.</div>
             </div>
             <div class="row row--center row--1-2">
                 <div class="intro intro--start">
-                    <div class="subtitle intro__eyebrow intro__eyebrow--primary">FASTE FOLK</div>
+                    <div class="subtitle intro__eyebrow">FASTE FOLK</div>
                     <h3>De samme ansigter som udgangspunkt</h3>
                     <p>I får {{ facts.team }}, der lærer jeres lokaler at kende. Ved sygdom og ferie sætter vi en afløser ind, som arbejder efter den samme plan.</p>
                     <p>{{ facts.criminalRecordCheck | capitalize }}.</p>
@@ -244,7 +231,7 @@ pageCss:
     <section class="section">
         <div class="container">
             <div class="intro intro--tight">
-                <div class="subtitle intro__eyebrow intro__eyebrow--primary">DOKUMENTATION</div>
+                <div class="subtitle intro__eyebrow">DOKUMENTATION</div>
                 <h2 class="title">Sådan dokumenterer vi besøget</h2>
                 <p class="body">I får {{ facts.documentation }}. Så kan I vise jeres ledelse, kunder eller lejere, at rengøringen er udført, uden selv at være til stede. Eksemplet nedenfor er opdigtet.</p>
             </div>
@@ -285,7 +272,7 @@ pageCss:
                             <div class="report-mock__times">
                                 <div class="report-mock__line">⏰ Start: 17:30 | Slut: 21:30</div>
                                 <div class="report-mock__line report-mock__line--done">✅ Status: Udført</div>
-                                <div class="report-mock__line report-mock__line--worker">👤 Udført af: Diya Phuyal</div>
+                                <div class="report-mock__line report-mock__line--worker">👤 Udført af: Medarbejder</div>
                             </div>
 
                             <div class="report-mock__attachments">
@@ -302,24 +289,24 @@ pageCss:
     <!-- Questions -->
     <section class="section">
         <div class="container">
-            <div class="intro">
+            <div class="intro intro--spaced">
                 <h2 class="title">Det spørger kunder ofte om</h2>
             </div>
             <div class="grid grid--2">
                 <div class="card card--compact">
-                    <h3 class="heading heading--sm">Hvor hurtigt kan I starte?</h3>
+                    <h3>Hvor hurtigt kan I starte?</h3>
                     <p>Typisk {{ facts.startTime }} efter, at I har sagt ja. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
                 </div>
                 <div class="card card--compact">
-                    <h3 class="heading heading--sm">Hvordan får vi en pris?</h3>
+                    <h3>Hvordan får vi en pris?</h3>
                     <p>Vi giver et fast tilbud {{ facts.quoteTime }}. Tilbuddet kan ofte gives ud fra {{ facts.quoteBasis }}, så et møde er ikke altid nødvendigt.</p>
                 </div>
                 <div class="card card--compact">
-                    <h3 class="heading heading--sm">Hvem gør rent hos os?</h3>
+                    <h3>Hvem gør rent hos os?</h3>
                     <p>{{ facts.team | capitalize }}, som kender jeres plan. {{ facts.criminalRecordCheck | capitalize }}.</p>
                 </div>
                 <div class="card card--compact">
-                    <h3 class="heading heading--sm">Er I forsikret?</h3>
+                    <h3>Er I forsikret?</h3>
                     <p>Ja. Vi har {{ facts.insurance }}</p>
                 </div>
             </div>
@@ -330,18 +317,10 @@ pageCss:
     <section class="section">
         <div class="container">
             <div class="cta">
-                <div>
-                    <h2>Få et fast tilbud på jeres rengøring</h2>
-                    <p>Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}. Vil I først se et estimat, kan I bruge prisberegneren.</p>
-                    <p>Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
-                    <div class="cluster">
-                        <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                            <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Få et fast tilbud
-                        </a>
-                        <a href="/pages/facility/prisberegner.html" class="btn btn--secondary btn--md">
-                            <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon>Beregn pris
-                        </a>
-                    </div>
+                <h2 class="cta__title">Få et fast tilbud på jeres rengøring</h2>
+                <p class="cta__text">Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}. Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Få et fast tilbud</a>
                 </div>
             </div>
         </div>

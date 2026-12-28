@@ -1,40 +1,42 @@
-// Service pillar interaction
+// The six services as photo columns on the front page (.panels in
+// css/components/services.css). A click on a column opens the service in place.
+// Without this file each title is a link to the service's own page.
+// Facts here follow _data/facts.json; there are no numbers in these texts.
 const serviceDetails = {
     cleaning: {
         title: "Erhvervsrengøring",
-        badge: "Mest populære",
+        image: "cleaning",
         url: "/pages/facility/services/rengoering.html",
-        description: "Erhvervsrengøring af kontorer, skoler, restauranter og eventlokaler med fokus på kvalitet og bæredygtighed.",
-        detailedDescription: "Vores erfarne rengøringsteams leverer konsistent høj kvalitet gennem faste processer og miljøvenlige produkter.",
+        description: "Daglig og periodisk rengøring af kontorer, skoler, restauranter og eventlokaler.",
         categories: [
             {
                 name: "Kontorrengøring",
-                items: ["Daglig eller ugentlig service", "Gulvbehandling og støvsugning", "Sanitær og køkkenfaciliteter", "Papirkurve og affaldssortering"]
+                items: ["Daglig eller ugentlig service", "Gulvbehandling og støvsugning", "Toiletter og køkken", "Papirkurve og affaldssortering"]
             },
             {
                 name: "Restauranter & caféer",
-                items: ["Køkkenrengøring og fedtfjerning", "Ventilationsrensning via samarbejdspartner", "Fødevaresikkerhed", "Specialudstyr til foodservice"]
+                items: ["Køkkenrengøring og fedtfjerning", "Spiseområder og toiletter", "Ventilationsrens via samarbejdspartner"]
             },
             {
                 name: "Skoler & institutioner",
-                items: ["Børnevenlige produkter", "Desinfektion og hygiejne", "Klasseværelser og fællesarealer", "Legepladser og udendørs områder"]
+                items: ["Klasseværelser og fællesarealer", "Kantiner", "Desinfektion og hygiejne"]
             }
         ],
         features: [
-            "Miljøvenlige og allergivenlige produkter",
-            "Faste og forsikrede medarbejdere",
-            "Fleksible tidsplaner der passer jeres drift",
-            "Digital rapportering og kvalitetskontrol"
+            "Faste folk hos jer",
+            "Næsten alle produkter er svanemærkede",
+            "Billeder og tider fra hvert besøg"
         ]
     },
     property: {
         title: "Ejendomsservice",
+        image: "janitor",
         url: "/pages/facility/services/ejendomsservice.html",
         description: "Vedligeholdelse af trapper, opgange, elevatorer og udendørs områder.",
         categories: [
             {
                 name: "Fællesarealer & opgange",
-                items: ["Daglig rengøring", "Gulvbehandling", "Belysning", "Mindre reparationer"]
+                items: ["Rengøring", "Gulvbehandling", "Belysning", "Mindre reparationer"]
             },
             {
                 name: "Udendørs områder",
@@ -42,16 +44,16 @@ const serviceDetails = {
             }
         ],
         features: [
-            "Proaktiv vedligeholdelse",
             "Akut hjælp efter aftale",
             "Fagopgaver via samarbejdspartner",
-            "Digital rapportering"
+            "Billeder og tider fra hvert besøg"
         ]
     },
     handyman: {
         title: "Handyman services",
+        image: "handyman",
         url: "/pages/facility/services/handyman.html",
-        description: "Reparationer, vedligeholdelse og møbelmontering med hurtig responstid.",
+        description: "Reparationer, vedligeholdelse og møbelmontering.",
         categories: [
             {
                 name: "VVS & el via samarbejdspartner",
@@ -63,137 +65,124 @@ const serviceDetails = {
             }
         ],
         features: [
-            "Bred ekspertise",
-            "Akut service",
-            "Fagopgaver via samarbejdspartner",
-            "Garanti på arbejde"
+            "Også de små opgaver",
+            "Akut hjælp efter aftale",
+            "Fagopgaver via samarbejdspartner"
         ]
     },
     supplies: {
         title: "Supplies & produkter",
+        image: "delivery",
         url: "/pages/facility/services/produkter.html",
-        description: "Hygiejneprodukter og office supplies med automatisk påfyldning.",
+        description: "Hygiejneprodukter og kontorartikler, som vi fylder op ved besøgene.",
         categories: [
             {
                 name: "Hygiejneprodukter",
                 items: ["Sæbe og desinfektion", "Toiletpapir", "Affaldssække", "Dispensere"]
             },
             {
-                name: "Office supplies",
-                items: ["Printerpapir", "Kaffe og te", "Rengøringsmidler", "Kontorprodukter"]
+                name: "Til kontoret",
+                items: ["Printerpapir", "Kaffe og te", "Rengøringsmidler", "Kontorartikler"]
             }
         ],
         features: [
-            "Automatisk påfyldning",
-            "Konkurrencedygtige priser",
-            "Miljøvenlige produkter",
-            "Digital bestilling"
+            "Fyldes op ved besøgene efter behov",
+            "Ekstra varer, når I bestiller",
+            "Næsten alle produkter er svanemærkede"
         ]
     },
     piccoline: {
         title: "Piccoline ordning",
+        image: "picoline",
         url: "/pages/facility/services/picoline.html",
-        description: "Mindre administrative opgaver og specialopgaver der gør hverdagen nemmere.",
+        description: "Mindre administrative og praktiske opgaver, der gør hverdagen nemmere.",
         categories: [
             {
                 name: "Administrative opgaver",
-                items: ["Dokumenthåndtering", "Datarengøring", "Mødetilberedelse", "Korrespondance"]
+                items: ["Dokumenthåndtering", "Klargøring af møder", "Korrespondance"]
             },
             {
                 name: "Praktiske opgaver",
-                items: ["Indkøb", "Levering", "Inventar", "Event-support"]
+                items: ["Indkøb", "Levering", "Hjælp til arrangementer"]
             }
         ],
         features: [
-            "Fleksible løsninger",
-            "Hurtig responstid",
-            "Erfarne specialister",
-            "Digital opgavestyring"
+            "Opgaver, der passer til jeres kontor",
+            "Én kontakt hos os"
         ]
     },
     windows: {
         title: "Vinduespolering",
+        image: "windowcleaning",
         url: "/pages/facility/services/vinduespudsning.html",
-        description: "Professionel vinduesrens indvendig og udvendig.",
+        description: "Vinduespolering indvendigt og udvendigt.",
         categories: [
             {
-                name: "Indvendig vinduesrens",
-                items: ["Vinduesflader", "Karme og riller", "Glaspartitioner", "Specialbehandling"]
+                name: "Indvendigt",
+                items: ["Vinduesflader", "Karme og riller", "Glasvægge"]
             },
             {
-                name: "Udvendig polering",
-                items: ["Højdearbejde via samarbejdspartner", "Facade og rammer", "Solafskærmning", "Tagvinduer"]
+                name: "Udvendigt",
+                items: ["Facadevinduer og rammer", "Tagvinduer", "Arbejde i højden via samarbejdspartner"]
             }
         ],
         features: [
-            "Miljøvenlige midler",
-            "Erfarne vinduespolere",
-            "Fuld forsikring"
+            "Én gang eller som fast aftale",
+            "Vi har ansvarsforsikring",
+            "Én kontakt, også når en samarbejdspartner udfører arbejdet"
         ]
     }
 };
 
-function toggleService(column) {
-    const allColumns = document.querySelectorAll('.panels__item');
-    const isExpanded = column.classList.contains('panels__item--open');
-    const serviceType = column.getAttribute('data-service');
+const columns = document.querySelectorAll('.panels__item[data-service]');
+const wide = matchMedia('(min-width: 769px)');
 
-    // Reset all columns
-    closeExpandedContent();
-
-    if (!isExpanded) {
-        // Expand clicked column and collapse others
-        column.classList.add('panels__item--open');
-        allColumns.forEach(col => {
-            if (col !== column) {
-                col.classList.add('panels__item--closed');
-            }
-        });
-
-        // Add detailed content overlay
-        showExpandedContent(column, serviceType);
-    }
+function closeService() {
+    columns.forEach(column => {
+        const detail = column.querySelector('.panels__detail');
+        if (detail) detail.remove();
+        column.classList.remove('panels__item--open', 'panels__item--closed');
+        column.querySelector('.panels__link').setAttribute('aria-expanded', 'false');
+    });
 }
 
-function getImageName(serviceType) {
-    const imageMap = {
-        'property': 'janitor',
-        'piccoline': 'picoline',
-        'cleaning': 'cleaning',
-        'handyman': 'handyman',
-        'supplies': 'delivery',
-        'windows': 'windowcleaning'
-    };
-    return imageMap[serviceType] || serviceType;
+function openService(column) {
+    closeService();
+    column.classList.add('panels__item--open');
+    columns.forEach(other => {
+        if (other !== column) other.classList.add('panels__item--closed');
+    });
+    column.querySelector('.panels__link').setAttribute('aria-expanded', 'true');
+    column.appendChild(detailFor(serviceDetails[column.dataset.service]));
+    column.querySelector('.panels__close').focus({ preventScroll: true });
+    // The open service fills the screen under the menu. On a phone the columns
+    // are stacked, so the page goes to the one that was tapped.
+    (wide.matches ? column.parentElement : column).scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
 }
 
-function showExpandedContent(column, serviceType) {
-    const service = serviceDetails[serviceType];
-    if (!service) return;
-
-    const expandedContent = document.createElement('div');
-    expandedContent.className = 'panels__detail';
-    expandedContent.innerHTML = `
-
+function detailFor(service) {
+    const check = item => `<li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> ${item}</li>`;
+    const detail = document.createElement('div');
+    detail.className = 'panels__detail';
+    detail.innerHTML = `
         <div class="panels__detail-layout">
             <div class="panels__detail-main">
-                <button class="icon-button panels__close" data-action="close-expanded">
+                <button type="button" class="icon-button panels__close" aria-label="Luk ${service.title}">
                     <iconify-icon icon="fluent:arrow-reply-20-filled" inline></iconify-icon>
                 </button>
                 <h3 class="panels__detail-title">${service.title}</h3>
                 <p class="panels__detail-text">${service.description}</p>
 
                 <div class="panels__specialties">
-                    <h4 class="panels__specialties-title">Specialområder</h4>
+                    <h4 class="panels__specialties-title">Det kan vi hjælpe med</h4>
                     <div class="grid grid--fit">
                         ${service.categories.map(category => `
                             <div class="panels__specialty-group">
                                 <h5 class="panels__specialty-title">${category.name}</h5>
-                                <ul class="checklist checklist--success checklist--compact">
-                                    ${category.items.map(item => `
-                                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> ${item}</li>
-                                    `).join('')}
-                                </ul>
+                                <ul class="checklist checklist--success checklist--compact">${category.items.map(check).join('')}</ul>
                             </div>
                         `).join('')}
                     </div>
@@ -202,87 +191,50 @@ function showExpandedContent(column, serviceType) {
 
             <div class="panels__detail-aside stack stack--loose">
                 <div class="panels__detail-image">
-                    <img src="/images/service/${getImageName(serviceType)}.webp" alt="${service.title}" class="panels__detail-photo" loading="lazy" decoding="async">
+                    <img src="/images/service/${service.image}.webp" alt="" class="panels__detail-photo" decoding="async">
                 </div>
                 <div class="panels__benefits">
                     <h4 class="panels__benefits-title">Hvorfor DFMG</h4>
-                    <ul class="checklist checklist--success grid grid--fit grid--tight">
-                        ${service.features.map(feature => `
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> ${feature}</li>
-                        `).join('')}
-                    </ul>
+                    <ul class="checklist checklist--success checklist--compact">${service.features.map(check).join('')}</ul>
                 </div>
 
                 <div class="panels__detail-actions">
                     <a href="${service.url}" class="btn btn--primary btn--md">
                         <iconify-icon icon="fluent:info-20-filled" inline></iconify-icon> Læs mere
                     </a>
-                    <a href="/pages/facility/kontakt.html" class="btn btn--secondary btn--md">
-                        <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon> Få tilbud
-                    </a>
+                    <a href="/pages/facility/kontakt.html" class="btn btn--secondary btn--md">Få et fast tilbud</a>
                 </div>
             </div>
         </div>
     `;
-
-    column.appendChild(expandedContent);
+    return detail;
 }
 
-function closeExpandedContent(event) {
-    // Prevent event bubbling to parent elements
-    if (event) {
-        event.stopPropagation();
-        event.preventDefault();
-    }
-
-    const allColumns = document.querySelectorAll('.panels__item');
-    allColumns.forEach(col => {
-        // Hide panels__item--open content immediately before removing
-        const expandedContent = col.querySelector('.panels__detail');
-        if (expandedContent) {
-            expandedContent.classList.add('panels__detail--closing');
-            // Remove after a brief moment to allow for smooth visual transition
-            setTimeout(() => {
-                if (expandedContent.parentNode) {
-                    expandedContent.remove();
-                }
-            }, 50);
+columns.forEach(column => {
+    column.querySelector('.panels__link').setAttribute('aria-expanded', 'false');
+    column.addEventListener('click', e => {
+        // A new tab (cmd/ctrl/shift click) goes to the page as usual.
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        if (e.target.closest('.panels__close')) {
+            closeService();
+            column.querySelector('.panels__link').focus({ preventScroll: true });
+            return;
         }
-        col.classList.remove('panels__item--open', 'panels__item--closed');
-    });
-}
-// Add click handlers to service columns
-document.querySelectorAll('.panels__item').forEach(column => {
-    column.addEventListener('click', () => toggleService(column));
-});
-
-// Close panels__item--open content via data-action
-document.addEventListener('click', (e) => {
-    if (!e.target || typeof e.target.closest !== 'function') return;
-    if (e.target.closest('[data-action="close-expanded"]')) {
-        closeExpandedContent(e);
-        return;
-    }
-});
-
-// Close panels__item--open service when clicking outside
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.panels__item')) {
-        document.querySelectorAll('.panels__item').forEach(col => {
-            col.classList.remove('panels__item--open', 'panels__item--closed');
-        });
-    }
-});
-
-// Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
+        // Text and links in the open service work normally.
+        if (e.target.closest('.panels__detail')) return;
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-            });
-        }
+        if (column.classList.contains('panels__item--open')) closeService();
+        else openService(column);
     });
+});
+
+document.addEventListener('keydown', e => {
+    const open = document.querySelector('.panels__item--open');
+    if (e.key !== 'Escape' || !open) return;
+    closeService();
+    open.querySelector('.panels__link').focus({ preventScroll: true });
+});
+
+document.addEventListener('click', e => {
+    if (e.target.isConnected && !e.target.closest('.panels, .header, .chatbot')) closeService();
 });

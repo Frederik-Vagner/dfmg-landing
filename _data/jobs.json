@@ -1,5 +1,5 @@
 {
-  "//": "Open positions for /pages/facility/indblik/jobs.html and one page per job with JobPosting data. Shape and rules: tools/schemas.js (jobsFile). published: false keeps a job out of the site; so does a validThrough in the past. location.label is what the card shows; leave it out to show facts.area. The address is used for Google's jobLocation.",
+  "//": "Open positions for /pages/facility/indblik/soeg-job.html and one page per job with JobPosting data. Shape and rules: tools/schemas.js (jobsFile). published: false keeps a job out of the site; so does a validThrough in the past. location.label is what the card shows; leave it out to show facts.area. The address is used for Google's jobLocation.",
   "schemaVersion": 1,
   "generatedAt": "2026-10-21T00:00:00Z",
   "jobs": [

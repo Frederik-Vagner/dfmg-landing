@@ -6,46 +6,32 @@ scripts:
   - /js/tab-switcher.js
 ---
 
-<!-- Hero Section -->
-<section class="section first">
-    <div class="container stack stack--wide">
-        <div class="intro">
-            <div class="badge">Piccoline Service</div>
-            <h1 class="title">Jeres kontor's usynlige hjælper</h1>
-            <p class="lead">En piccoline er kontorets øjne, ører og arme - den person der sørger for at alt fungerer perfekt, så jeres medarbejdere kan fokusere på det de er bedst til.</p>
-        </div>
+{%- from "partials/page-top.njk" import pageTop %}
+{{ pageTop("Piccoline-ordning", "Jeres kontors usynlige hjælper: en piccoline er kontorets øjne, ører og arme og sørger for, at alt fungerer, så jeres medarbejdere kan fokusere på det, de er bedst til.") }}
+
+<section class="section section--flush-top">
+    <div class="container">
         <div class="grid grid--4">
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <iconify-icon icon="fluent:clock-20-filled" inline class="card__icon"></iconify-icon>
-                <h2 class="heading heading--md">Møder først</h2>
+                <h2>Møder først</h2>
                 <p class="caption">Klargør kontoret før medarbejderne ankommer</p>
             </div>
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <iconify-icon icon="fluent:drink-coffee-20-filled" inline class="card__icon"></iconify-icon>
-                <h2 class="heading heading--md">Kaffe klar</h2>
+                <h2>Kaffe klar</h2>
                 <p class="caption">Sørger for at kaffemaskinen er klar til dagens første kop</p>
             </div>
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <iconify-icon icon="fluent:food-20-filled" inline class="card__icon"></iconify-icon>
-                <h2 class="heading heading--md">Frokost service</h2>
+                <h2>Frokost service</h2>
                 <p class="caption">Klargør og rydder op efter fælles måltider</p>
             </div>
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <iconify-icon icon="fluent:task-list-square-20-filled" inline class="card__icon"></iconify-icon>
-                <h2 class="heading heading--md">Ad hoc opgaver</h2>
+                <h2>Ad hoc opgaver</h2>
                 <p class="caption">Løser de uventede opgaver der opstår i løbet af dagen</p>
             </div>
-        </div>
-
-        <div class="cluster cluster--center">
-            <a href="#services" class="btn btn--secondary btn--lg">
-                <iconify-icon icon="fluent:arrow-down-20-filled" inline></iconify-icon>
-                Se vores services
-            </a>
-            <a href="/pages/facility/kontakt.html" class="btn btn--primary btn--lg">
-                <iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>
-                Få tilbud
-            </a>
         </div>
     </div>
 </section>
@@ -62,11 +48,6 @@ scripts:
         <div class="row">
             <div>
                 <p>En piccoline/piccolo har til opgave at sørge for kontorets daglige drift, hvor deres opgaver typisk er mere praktiske end administrative. De er ofte dem, som møder først ind på kontoret - her tænder de lys og kaffemaskine, skruer op eller ned på radiatorer, og tjekker at alt er klar til at de øvrige medarbejdere møder ind.</p>
-
-                <div class="highlight">
-                    "Jeg gør egentlig bare alt for, at de andre får en nemmere hverdag."
-                    <br><strong>- Petrine, Piccoline hos Maigaard & Mølbech</strong>
-                </div>
 
                 <p>Udover de mange praktiske opgaver, varetager en piccoline også ofte såkaldte ad hoc opgaver - de opgaver som du snubler over, når du egentlig står og laver noget helt andet. Det er den type opgaver, som ikke kan blive skemalagt på samme måde som de øvrige faste opgaver.</p>
             </div>
@@ -296,7 +277,7 @@ scripts:
     <div class="container stack stack--wide">
         <div class="card card--soft card--center card--accent-top card--accent-success">
             <div class="badge">AD HOC OPGAVER</div>
-            <h3 class="title">Hvad er ad hoc-opgaver?</h3>
+            <h3>Hvad er ad hoc-opgaver?</h3>
             <p class="lead">Ad hoc opgaver er de opgaver som du snubler over, når du egentlig står og laver noget helt andet. Det er den type opgaver, som ikke kan blive skemalagt på samme måde som de øvrige faste opgaver, da det ikke vil være nødvendigt at udføre dem hver dag, men som oftest bliver gjort efter behov.</p>
         </div>
 
@@ -429,18 +410,11 @@ scripts:
 <section class="section">
     <div class="container">
         <div class="cta">
-            <div>
-                <h2>En fleksibel piccoline-ordning til jeres kontor</h2>
-                <p>Vi tager os af de små opgaver, så jeres medarbejdere kan fokusere på det vigtige.</p>
-                <p>Populær løsning hos <strong>kontorfællesskaber og kreative miljøer i København</strong>.</p>
-                <div class="cluster">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                        <iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et tilbud
-                    </a>
-                    <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md">
-                        <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os
-                    </a>
-                </div>
+            <h2 class="cta__title">En fleksibel piccoline-ordning til jeres kontor</h2>
+            <p class="cta__text">Vi tager os af de små opgaver, så jeres medarbejdere kan fokusere på det vigtige.</p>
+            <div class="cluster cluster--center">
+                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et tilbud</a>
+                <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os</a>
             </div>
         </div>
     </div>

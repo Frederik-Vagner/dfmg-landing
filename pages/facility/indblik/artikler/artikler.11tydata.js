@@ -99,7 +99,7 @@ module.exports = {
                         "@type": "BreadcrumbList",
                         itemListElement: [
                             { "@type": "ListItem", position: 1, name: "Forside", item: data.site.url + "/" },
-                            { "@type": "ListItem", position: 2, name: "Indblik", item: data.site.url + "/pages/facility/indblik/nyheder.html" },
+                            { "@type": "ListItem", position: 2, name: "Nyheder", item: data.site.url + "/pages/facility/indblik/nyheder.html" },
                             { "@type": "ListItem", position: 3, name: data.articleTitle },
                         ],
                     },

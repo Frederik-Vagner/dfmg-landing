@@ -27,7 +27,7 @@ Hos DFMG møder vi konstant kunder som kommer fra frustrerende oplevelser med de
 **DFMG's tilgang:** Vi kan øjeblikkelig fortælle jer præcis hvad der er sket på jeres lokation - ned til minuttet, med billeddokumentation.
 {% endcallout %}
 
-## 2. medarbejderskift betyder kvalitetsskift
+## 2. Medarbejderskift betyder kvalitetsskift
 
 **Problemet:** Hver gang jeres faste medarbejder skiftes ud, falder servicekvaliteten drastisk. Den nye person kender ikke jeres præferencer, rutiner eller særlige behov.
 
@@ -42,7 +42,7 @@ Hos DFMG møder vi konstant kunder som kommer fra frustrerende oplevelser med de
 <br><em>- Tidligere kunde hos konkurrent</em>
 </blockquote>
 
-## 3. ingen dokumentation = ingen ansvarlighed
+## 3. Ingen dokumentation = ingen ansvarlighed
 
 **Problemet:** Jeres leverandør kan ikke bevise hvad der er blevet gjort, hvornår det blev gjort, eller hvorfor noget ikke blev udført som aftalt.
 
@@ -57,7 +57,7 @@ Hos DFMG møder vi konstant kunder som kommer fra frustrerende oplevelser med de
 Uden dokumentation er det jeres ord mod deres - og I betaler regningen.
 {% endcallout %}
 
-## 4. prisforhøjelser uden forbedret service
+## 4. Prisforhøjelser uden forbedret service
 
 **Problemet:** Prisen stiger år efter år, men serviceniveauet forbliver det samme - eller forværres. Der gives ingen data til at retfærdiggøre stigningerne.
 
@@ -69,7 +69,7 @@ Uden dokumentation er det jeres ord mod deres - og I betaler regningen.
 
 Men hvor er data'en? Hvor er beviser for øget værdi eller forbedret service?
 
-## 5. reaktiv i stedet for proaktiv service
+## 5. Reaktiv i stedet for proaktiv service
 
 **Problemet:** Jeres leverandør løser kun problemer efter I har klaget. De kommer aldrig med forslag til forbedringer eller optimering.
 

@@ -28,6 +28,10 @@ module.exports = function (eleventyConfig) {
   // tools/check-content.js fails the build if the endpoint leaks.
   const isProduction = process.env.CONTEXT === "production";
   eleventyConfig.addGlobalData("isProduction", isProduction);
+
+  // The footers' copyright year; js/components.js corrects it in the browser
+  // when a new year starts before the next build.
+  eleventyConfig.addGlobalData("buildYear", () => new Date().getFullYear());
   // The site data the browser gets (window.DFMG in base.html).
   eleventyConfig.addFilter("clientSite", (site) => {
     if (isProduction) return site;
@@ -99,12 +103,18 @@ module.exports = function (eleventyConfig) {
 
   // Jobs: _data/jobs.json is checked before anything renders, and
   // `liveJobs` holds the published ones that have not expired. The list on
-  // jobs.html and the job pages (indblik/jobs/job.njk) both use it, so a
+  // soeg-job.html and the job pages (indblik/jobs/job.njk) both use it, so a
   // closed job disappears from both.
   const readJobs = () => JSON.parse(fs.readFileSync(path.join(__dirname, "_data/jobs.json"), "utf8"));
   eleventyConfig.on("eleventy.before", () => validateJobsFile(readJobs()));
   eleventyConfig.addGlobalData("liveJobs", () => liveJobs(readJobs()));
   eleventyConfig.addFilter("employmentLabel", (type) => ({ FULL_TIME: "Fuldtid", PART_TIME: "Deltid" })[type] || "Andet");
+
+  // The area (_data/jobAreas.json) a job belongs to: the one with a jobIds
+  // entry that the job's id starts with.
+  const areaOfJob = (areas, job) => areas.find((a) => a.jobIds.some((start) => job.id.startsWith(start)));
+  eleventyConfig.addFilter("areaOfJob", areaOfJob);
+  eleventyConfig.addFilter("jobsInArea", (jobs, area, areas) => jobs.filter((job) => areaOfJob(areas, job) === area));
 
   // {{ page.date | danishDate }} -> "15. december 2024"; isoDate -> "2024-12-15".
   eleventyConfig.addFilter("danishDate", danishDate);

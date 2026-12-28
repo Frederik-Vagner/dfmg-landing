@@ -25,14 +25,14 @@ Når service afhænger af individuelle færdigheder frem for systematiske proces
 
 ## Systematikens kraft: konkrete eksempler
 
-Lad mig give jer et konkret eksempel fra vores hverdag. Når en kunde ringer og spørger: "Blev der gjort rent i mødelokalet i går?", kan jeg øjeblikkelig svare:
+Her er et konkret eksempel fra vores hverdag. Når en kunde ringer og spørger: "Blev der gjort rent i mødelokalet i går?", kan vi øjeblikkelig svare:
 
 - Præcis hvornår opgaven startede og sluttede
 - Hvilke specifikke opgaver der blev udført
 - Billeddokumentation før og efter
 - Hvis der var afvigelser eller særlige forhold
 
-Før vi implementerede vores ERP-system måtte jeg sige "jeg vender tilbage" og kontakte medarbejderen. Nu får kunden svar med det samme.
+Før vi implementerede vores ERP-system måtte vi sige "vi vender tilbage" og kontakte medarbejderen. Nu får kunden svar med det samme.
 
 ### Dokumentation som kvalitetssikring
 
@@ -82,7 +82,7 @@ Systematik kræver investering i processer og teknologi. Men alternativet - at v
 Systematik har gjort os i stand til at levere rettidig service, uanset hvilken medarbejder der udfører opgaven. Kvaliteten er blevet forudsigelig, og kunderne ved præcis hvad de kan forvente.
 
 {% callout %}
-Når I ringer til DFMG, taler I altid med mig personligt. Men informationen jeg giver jer, er baseret på systematiske data - ikke hukommelse eller gætværk.
+I har én kontakt hos DFMG. Men informationen, I får, er baseret på systematiske data - ikke hukommelse eller gætværk.
 {% endcallout %}
 
 ## Konklusion

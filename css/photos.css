@@ -59,37 +59,6 @@
     object-position: bottom;
 }
 
-/* ── Visual Blocks (image/content placeholders) ── */
-.slide-visual {
-    width: 100%;
-    height: 450px;
-    border-radius: var(--radius-xl);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white-a80);
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-medium);
-    text-shadow: 0 2px 4px var(--black-a30);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    box-shadow: var(--shadow-xl);
-    object-fit: cover;
-}
-
-/* A photo under the slide text, sized to stay inside the slide */
-.slide-visual--short {
-    height: 300px;
-}
-
-@media (max-width: 768px) {
-    .slide-visual {
-        height: 300px;
-        font-size: var(--text-lg);
-    }
-}
-
 /* ── Avatar ── */
 
 }

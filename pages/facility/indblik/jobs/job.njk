@@ -4,13 +4,14 @@ pagination:
   data: liveJobs
   size: 1
   alias: job
+  addAllPagesToCollections: true # else only the first is in the sitemap
 ---
     <section class="section first">
         <div class="container">
             <div class="breadcrumb">
                 <a href="/">Forside</a>
                 <span>›</span>
-                <a href="/pages/facility/indblik/jobs.html">Ledige stillinger</a>
+                <a href="/pages/facility/indblik/soeg-job.html">Ledige stillinger</a>
                 <span>›</span>
                 <span>{{ job.title }}</span>
             </div>
@@ -25,7 +26,7 @@ pagination:
                 <div class="card measure">
                     <p>{{ job.summary }}</p>
 
-                    <h2 class="heading heading--sm">Vi forventer:</h2>
+                    <h2>Vi forventer:</h2>
                     <ul class="checklist checklist--success">
                         {%- for requirement in job.requirements %}
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ requirement }}</li>
@@ -44,7 +45,7 @@ pagination:
 
     <section class="back-to-news">
         <div class="container">
-            <a href="/pages/facility/indblik/jobs.html" class="back-btn">
+            <a href="/pages/facility/indblik/soeg-job.html" class="back-btn">
                 <iconify-icon icon="fluent:arrow-left-20-filled" inline></iconify-icon>
                 Alle ledige stillinger
             </a>

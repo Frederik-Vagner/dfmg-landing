@@ -1,0 +1,14 @@
+{#- One open job as a card that links to its page. area is its entry in
+    _data/jobAreas.json; fallback is the place when the job has no label; level is the heading
+    level (h3 when the cards sit under a section title). -#}
+{% macro jobCard(job, area, fallback, level = "h2") %}
+<a href="/pages/facility/indblik/jobs/{{ job.id }}.html" class="card card--compact card--lift listing" data-area="{{ area.id }}" data-type="{{ job.employmentType }}" data-text="{{ job.summary }}">
+    <{{ level }}>{{ job.title }}</{{ level }}>
+    {%- if area %}
+    <span class="listing__area">{{ area.title }}</span>
+    {%- endif %}
+    <span>{{ job.employmentType | employmentLabel }}</span>
+    <span>{{ job.location.label or fallback }}</span>
+    <span class="listing__date">Slået op {{ job.datePosted | danishDate }}</span>
+</a>
+{% endmacro %}

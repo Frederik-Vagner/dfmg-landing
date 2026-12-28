@@ -95,6 +95,24 @@
                 update();
             });
 
+            // A link to a card (…#skoler) moves the track to that card. The browser
+            // scrolls the frame sideways to reach it, which would add to the
+            // track's own offset, so that is put back first.
+            function showLinkedCard() {
+                var id = location.hash.slice(1);
+                var card = id && document.getElementById(id);
+                var index = Array.prototype.indexOf.call(track.children, card);
+                container.scrollLeft = 0;
+                if (index === -1) return;
+                currentIndex = index;
+                update();
+            }
+            showLinkedCard();
+            window.addEventListener('hashchange', showLinkedCard);
+            container.addEventListener('scroll', function() {
+                if (container.scrollLeft) showLinkedCard();
+            });
+
             // Handle window resize
             var resizeTimer;
             window.addEventListener('resize', function() {

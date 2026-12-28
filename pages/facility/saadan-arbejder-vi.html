@@ -15,25 +15,25 @@ description: "Faste aftaler på en fast plan, opgaverne i en fast rækkefølge o
             <div class="grid grid--4">
                 <div class="card card--soft card--compact">
                     <div class="step-number">1</div>
-                    <h2 class="heading heading--sm">Planlagt på forhånd</h2>
+                    <h2>Planlagt på forhånd</h2>
                     <p>Hvert besøg ligger i en fast plan. En fast aftale har sin egen rytme, for eksempel tirsdag og torsdag morgen, og vi planlægger den i god tid.</p>
                 </div>
 
                 <div class="card card--soft card--compact">
                     <div class="step-number">2</div>
-                    <h2 class="heading heading--sm">En fast rækkefølge på stedet</h2>
+                    <h2>En fast rækkefølge på stedet</h2>
                     <p>Medarbejderne har opgaverne i den rækkefølge, man går gennem jeres lokaler, og en plan over stedet. Så bliver det gjort ens hver gang.</p>
                 </div>
 
                 <div class="card card--soft card--compact">
                     <div class="step-number">3</div>
-                    <h2 class="heading heading--sm">Billeder før og efter</h2>
+                    <h2>Billeder før og efter</h2>
                     <p>Hvert besøg dokumenteres med billeder før og efter, så det er tydeligt, hvad der er gjort, og hvordan det så ud bagefter.</p>
                 </div>
 
                 <div class="card card--soft card--compact">
                     <div class="step-number">4</div>
-                    <h2 class="heading heading--sm">Tider for hver medarbejder</h2>
+                    <h2>Tider for hver medarbejder</h2>
                     <p>Hver medarbejder tjekker ind og ud på besøget. Vi kan se, hvem der var der, og hvor længe, sammenlignet med den planlagte tid.</p>
                 </div>
             </div>
@@ -63,7 +63,7 @@ description: "Faste aftaler på en fast plan, opgaverne i en fast rækkefølge o
 
             <div class="row">
                 <div class="card card--soft card--compact card--accent-left">
-                    <h3 class="heading heading--sm">Telefon og svar</h3>
+                    <h3>Telefon og svar</h3>
                     <ul class="checklist checklist--success">
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Telefon {{ facts.phoneHours }}</li>
                         <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi ringer tilbage {{ facts.callback }}</li>
@@ -72,12 +72,12 @@ description: "Faste aftaler på en fast plan, opgaverne i en fast rækkefølge o
                 </div>
 
                 <div class="card card--soft card--compact card--accent-left">
-                    <h3 class="heading heading--sm">Besked direkte til holdet</h3>
+                    <h3>Besked direkte til holdet</h3>
                     <p>Kontoret og medarbejderne skriver sammen i én chat. Når I beder om noget, når beskeden frem til den, der skal være hos jer.</p>
                 </div>
 
-                <div class="card card--soft card--compact card--accent-left">
-                    <h3 class="heading heading--sm">Via samarbejdspartner</h3>
+                <div class="card card--soft card--compact card--accent-left" id="samarbejdspartnere">
+                    <h3>Via samarbejdspartner</h3>
                     <p>Det, vi ikke selv gør, klarer vi via samarbejdspartnere, så I stadig har én kontakt: {{ facts.viaPartner | join(", ") }}.</p>
                 </div>
             </div>
@@ -87,12 +87,11 @@ description: "Faste aftaler på en fast plan, opgaverne i en fast rækkefølge o
     <!-- CTA -->
     <section class="section">
         <div class="container">
-            <div class="intro card card--primary">
-                <h2 class="heading heading--md">Få et fast tilbud {{ facts.quoteTime }}</h2>
-                <p>Fortæl os, hvad I har brug for, eller ring {{ site.phoneDisplay }} ({{ facts.phoneHours }}).</p>
-                <div class="cluster">
+            <div class="cta">
+                <h2 class="cta__title">Få et fast tilbud {{ facts.quoteTime }}</h2>
+                <p class="cta__text">Fortæl os, hvad I har brug for, eller ring {{ site.phoneDisplay }} ({{ facts.phoneHours }}).</p>
+                <div class="cluster cluster--center">
                     <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Få et fast tilbud</a>
-                    <a href="/pages/facility/prisberegner.html" class="btn btn--ghost btn--md">Beregn pris</a>
                 </div>
             </div>
         </div>

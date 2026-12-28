@@ -1,0 +1,245 @@
+[
+  {
+    "id": "rengoering",
+    "jobIds": [
+      "rengoering",
+      "ejendomsservice",
+      "vindue"
+    ],
+    "title": "Rengøring",
+    "short": "Kontorer, skoler, trapper og opgange",
+    "description": "Gør rent på kontorer, skoler og i opgange i København og omegn. Se, hvad du laver, hvordan et besøg foregår, og hvilke job der er ledige.",
+    "text": "Du gør rent på kontorer og skoler og i opgange og på trapper efter en fast plan, så du ved, hvad der skal gøres på hvert besøg.",
+    "tasks": [
+      "Støvsuger og vasker gulve",
+      "Tørrer borde og kontaktflader af",
+      "Gør toiletter og køkkener rene",
+      "Tømmer skraldespande og sorterer affald",
+      "Tager billeder før og efter hvert besøg"
+    ],
+    "suits": "Du er ansvarlig og til at stole på, og du har det godt med et fysisk arbejde.",
+    "sections": [
+      {
+        "title": "Her arbejder du",
+        "text": "Vi gør rent mange slags steder. Hvert sted har sin egen plan, så du ved, hvad der skal gøres.",
+        "cards": [
+          {
+            "icon": "building-20-filled",
+            "title": "Kontorer",
+            "text": "Kontorer og kontorfællesskaber, hvor mange deler køkken, mødelokaler og toiletter."
+          },
+          {
+            "icon": "door-arrow-right-20-filled",
+            "title": "Trapper og opgange",
+            "text": "Fællesarealer, trapper og elevatorer i ejendomme."
+          },
+          {
+            "icon": "people-20-filled",
+            "title": "Skoler og institutioner",
+            "text": "Klasselokaler, kantiner og fællesområder."
+          },
+          {
+            "icon": "food-20-filled",
+            "title": "Restauranter og caféer",
+            "text": "Køkkener, spiseområder og toiletter."
+          },
+          {
+            "icon": "ribbon-star-20-filled",
+            "title": "Eventlokationer",
+            "text": "Konference- og festlokaler før og efter arrangementer."
+          }
+        ]
+      },
+      {
+        "title": "Sådan foregår et besøg",
+        "text": "Det er samme måde hver gang, uanset hvor du er.",
+        "cards": [
+          {
+            "icon": "calendar-checkmark-20-filled",
+            "title": "Du kender planen",
+            "text": "Besøget er planlagt på forhånd, så du ved, hvor du skal hen, og hvornår."
+          },
+          {
+            "icon": "clock-20-filled",
+            "title": "Du tjekker ind",
+            "text": "Du tjekker ind, når du kommer, og ud, når du går."
+          },
+          {
+            "icon": "task-list-square-20-filled",
+            "title": "Du følger rækkefølgen",
+            "text": "Opgaverne står i den rækkefølge, man går gennem lokalerne."
+          },
+          {
+            "icon": "phone-20-filled",
+            "title": "Du tager billeder",
+            "text": "Billeder før og efter viser, hvad du har lavet."
+          }
+        ]
+      }
+    ],
+    "image": "/images/sustainability/rengoeringshold-arbejde.webp",
+    "imageAlt": "Tre kolleger i røde overalls gør rent i et stort køkken"
+  },
+  {
+    "id": "montering",
+    "jobIds": [
+      "handyman",
+      "mont"
+    ],
+    "title": "Montering",
+    "short": "Møbler, lamper og små reparationer",
+    "description": "Saml møbler, hæng lamper op og klar små reparationer hos vores kunder i København og omegn. Se, hvad du laver, og hvordan du søger.",
+    "text": "Du samler møbler, hænger lamper op og klarer små reparationer ude hos vores kunder.",
+    "tasks": [
+      "Samler kontormøbler, skabe og hylder",
+      "Hænger lamper op og skifter pærer",
+      "Justerer døre og vinduer og skifter håndtag",
+      "Spartler huller og maler vægge",
+      "Tager billeder før og efter hvert besøg"
+    ],
+    "suits": "Du er god med hænderne, arbejder selvstændigt og holder orden i opgaverne.",
+    "sections": [
+      {
+        "title": "Sådan foregår en opgave",
+        "text": "Du arbejder selvstændigt, men du står ikke alene med det.",
+        "cards": [
+          {
+            "icon": "calendar-checkmark-20-filled",
+            "title": "Du kender planen",
+            "text": "Opgaven er planlagt på forhånd, så du ved, hvor du skal hen, og hvad der skal laves."
+          },
+          {
+            "icon": "chat-multiple-20-filled",
+            "title": "Du kan altid spørge",
+            "text": "Kontoret og medarbejderne skriver sammen i én chat."
+          },
+          {
+            "icon": "phone-20-filled",
+            "title": "Du tager billeder",
+            "text": "Billeder før og efter viser, hvad du har lavet."
+          },
+          {
+            "icon": "handshake-20-filled",
+            "title": "El, VVS og fliser",
+            "text": "Den slags klarer vores samarbejdspartnere, så det skal du ikke stå med."
+          }
+        ]
+      }
+    ],
+    "image": "/images/service/handyman.webp",
+    "imageAlt": "Håndværker i overalls arbejder ved et åbent vindue"
+  },
+  {
+    "id": "logistik",
+    "jobIds": [
+      "drift",
+      "logistik"
+    ],
+    "title": "Logistik",
+    "short": "Planlægning, produkter og nøgler",
+    "description": "Planlæg besøgene, og hold styr på produkter og nøgler i København og omegn. Se, hvad du laver, og hvordan du søger job hos DFMG.",
+    "text": "Du planlægger besøgene og sørger for, at produkter og nøgler er de rigtige steder til tiden.",
+    "tasks": [
+      "Planlægger besøgene i god tid",
+      "Finder en afløser, når en kollega er syg eller har ferie",
+      "Sørger for, at holdet har de produkter, de skal bruge",
+      "Holder styr på nøglerne",
+      "Giver medarbejderne besked, når planen ændrer sig"
+    ],
+    "suits": "Du kan lide at planlægge og holder overblikket, også når planen ændrer sig.",
+    "sections": [
+      {
+        "title": "Det holder du styr på",
+        "text": "Når det her virker, kan resten af holdet gøre deres arbejde.",
+        "cards": [
+          {
+            "icon": "calendar-checkmark-20-filled",
+            "title": "Planen",
+            "text": "Faste aftaler har hver sin rytme, for eksempel tirsdag og torsdag morgen."
+          },
+          {
+            "icon": "people-20-filled",
+            "title": "Holdet",
+            "text": "Faste folk hos kunderne, og en afløser, der følger den samme plan, når der er brug for det."
+          },
+          {
+            "icon": "box-multiple-20-filled",
+            "title": "Produkterne",
+            "text": "Hygiejneprodukter bliver fyldt op ved besøgene, når der er brug for det."
+          },
+          {
+            "icon": "key-20-filled",
+            "title": "Nøglerne",
+            "text": "De rigtige nøgler skal være hos den rigtige kollega til tiden."
+          }
+        ]
+      }
+    ],
+    "image": "/images/sustainability/baere-kasser-sammen.webp",
+    "imageAlt": "To kolleger bærer kasser gennem et lager"
+  },
+  {
+    "id": "salg",
+    "jobIds": [
+      "salg"
+    ],
+    "title": "Salg",
+    "short": "Nye kunder og dem, vi allerede har",
+    "description": "Find nye kunder til rengøring og facility service i København og omegn. Se, hvad du laver, hvad du kan tilbyde, og hvordan du søger.",
+    "text": "Du finder nye kunder og tager dig godt af dem, vi allerede har.",
+    "tasks": [
+      "Kontakter nye kunder",
+      "Taler med virksomheder, der ringer eller skriver til os",
+      "Finder ud af, hvad de har brug for",
+      "Giver dem et fast tilbud",
+      "Holder kontakten til de kunder, vi allerede har"
+    ],
+    "suits": "Du er god til at tale med folk og har lyst til at opsøge nye kunder.",
+    "sections": [
+      {
+        "title": "Det kan du tilbyde",
+        "text": "Kunderne kan nøjes med én service eller samle det hele i én aftale.",
+        "cards": [
+          {
+            "icon": "broom-20-filled",
+            "title": "Erhvervsrengøring",
+            "text": "Daglig, ugentlig eller efter behov.",
+            "service": "rengoering"
+          },
+          {
+            "icon": "building-20-filled",
+            "title": "Ejendomsservice",
+            "text": "Fællesarealer, opgange og udendørs områder.",
+            "service": "ejendomsservice"
+          },
+          {
+            "icon": "wrench-screwdriver-20-filled",
+            "title": "Handyman service",
+            "text": "Møbler, maling og små reparationer.",
+            "service": "handyman"
+          },
+          {
+            "icon": "broom-sparkle-20-filled",
+            "title": "Vinduespolering",
+            "text": "Vinduer indvendigt og udvendigt.",
+            "service": "vinduespudsning"
+          },
+          {
+            "icon": "box-multiple-20-filled",
+            "title": "Supplies & produkter",
+            "text": "Hygiejneprodukter, kontorartikler og kaffe.",
+            "service": "produkter"
+          },
+          {
+            "icon": "clipboard-text-20-filled",
+            "title": "Piccoline-ordning",
+            "text": "En fast hjælper til de små opgaver på kontoret.",
+            "service": "picoline"
+          }
+        ]
+      }
+    ],
+    "image": "/images/sustainability/kollegaer-planlaegning.webp",
+    "imageAlt": "To kolleger planlægger sammen ved en computer"
+  }
+]

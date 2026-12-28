@@ -4,7 +4,6 @@
     document.addEventListener('DOMContentLoaded', function() {
         const filterTabs = document.querySelectorAll('[data-filter]');
         const articleCards = document.querySelectorAll('[data-category]');
-        const featuredArticles = document.querySelectorAll('[data-featured-category]');
         const searchInput = document.getElementById('searchInput');
         const emptyState = document.getElementById('articlesEmpty');
 
@@ -18,12 +17,6 @@
 
         function update() {
             const searchTerm = searchInput.value.trim().toLowerCase();
-
-            // The featured slot belongs to the category view; a search hides it.
-            featuredArticles.forEach(featured => {
-                const show = !searchTerm && featured.getAttribute('data-featured-category') === activeFilter;
-                featured.hidden = !show;
-            });
 
             let shown = 0;
             articleCards.forEach(card => {

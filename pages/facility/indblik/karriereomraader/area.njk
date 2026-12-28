@@ -1,0 +1,105 @@
+---
+# One page per career area; the text is in _data/jobAreas.json.
+pagination:
+  data: jobAreas
+  size: 1
+  alias: area
+  addAllPagesToCollections: true # else only the first is in the sitemap
+---
+{%- from "partials/page-top.njk" import pageTop, pageSummary %}
+{%- from "partials/job-card.njk" import jobCard %}
+{%- set openJobs = liveJobs | jobsInArea(area, jobAreas) %}
+{%- if openJobs.length %}
+{{ pageTop("Arbejd med " + (area.title | lower), area.text, "Se ledige job", "#ledige-job", "KARRIEREOMRÅDER") }}
+{%- else %}
+{{ pageTop("Arbejd med " + (area.title | lower), area.text, "Søg uopfordret", "/pages/facility/indblik/soeg-job.html#uopfordret", "KARRIEREOMRÅDER") }}
+{%- endif %}
+{{ pageSummary(area.tasks, area.image, area.imageAlt, "Det laver du", area.suits, "omraade-" + area.id) }}
+
+    {%- for section in area.sections %}
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">{{ section.title }}</h2>
+                <p class="body intro__text">{{ section.text }}</p>
+            </div>
+
+            <div class="grid {% if section.cards.length == 4 %}grid--4{% elif section.cards.length == 5 %}grid--3-over-2{% else %}grid--3{% endif %}">
+                {%- for item in section.cards %}
+                {%- if item.service %}
+                <a href="/pages/facility/services/{{ item.service }}.html" class="card card--compact card--lift">
+                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.text }}</p>
+                </a>
+                {%- else %}
+                <div class="card card--compact">
+                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.text }}</p>
+                </div>
+                {%- endif %}
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+    {%- endfor %}
+
+    <section class="section">
+        <div class="container">
+            {% include "partials/work-conditions.njk" %}
+        </div>
+    </section>
+
+    {%- if openJobs.length %}
+    <section class="section" id="ledige-job">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Ledige job i {{ area.title | lower }}</h2>
+            </div>
+            <div class="grid grid--3">
+                {%- for job in openJobs %}
+                {{ jobCard(job, area, facts.area, "h3") }}
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+    {%- endif %}
+
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Se de andre områder</h2>
+            </div>
+            <div class="grid grid--3">
+                {%- for other in jobAreas %}
+                {%- if other.id != area.id %}
+                <a href="/pages/facility/indblik/karriereomraader/{{ other.id }}.html" class="card card--compact card--lift">
+                    <h3>{{ other.title }}</h3>
+                    <p>{{ other.short }}</p>
+                </a>
+                {%- endif %}
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                {%- if openJobs.length %}
+                <h2 class="cta__title">Vil du være en del af holdet?</h2>
+                <p class="cta__text">Vælg et job, og send din ansøgning på mail. Er du i tvivl, så skriv til os først.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/indblik/soeg-job.html" class="btn btn--success btn--md">Søg job her</a>
+                {%- else %}
+                <h2 class="cta__title">Er det noget for dig?</h2>
+                <p class="cta__text">Vi har ikke et opslag i {{ area.title | lower }} lige nu, men hører gerne fra dig.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/indblik/soeg-job.html#uopfordret" class="btn btn--success btn--md">Søg uopfordret</a>
+                {%- endif %}
+                    <a href="/pages/facility/indblik/hvorfor-dfmg.html" class="btn btn--ghost btn--md">Hvorfor arbejde hos DFMG?</a>
+                </div>
+            </div>
+        </div>
+    </section>

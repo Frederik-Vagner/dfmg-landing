@@ -1,89 +1,108 @@
 ---
 layout: base.html
-title: "Indblik: råd om rengøring og facility | DFMG"
-description: "Artikler og cases for facility- og kontoransvarlige: valg af leverandør, kvalitet og hverdagen med rengøring."
-scripts:
-  - /js/carousel.js
+title: "Vores forretning: hvad vi gør, og for hvem | DFMG"
+description: "DFMG gør rent og holder bygninger ved lige for virksomheder i København og omegn. Se, hvad vi laver, hvem vi hjælper, og hvad I kan regne med."
 ---
 
-    <!-- How We Work Section -->
+    <!-- Hero -->
     <section class="section first">
-        <div class="container-wide stack">
+        <div class="container">
             <div class="intro">
-                <h1 class="title">Hvordan vi arbejder</h1>
-                <div class="body intro__text intro__text--spaced">Vores succesformel bygger på systematisk tilgang, høje standarder og konstant fokus på forbedring</div>
+                <div class="subtitle intro__eyebrow">OM DFMG</div>
+                <h1 class="title">Vores forretning</h1>
+                <p class="body intro__text">Vi gør rent og holder bygninger ved lige for virksomheder i {{ facts.area }}. I kan vælge en enkelt service eller samle det hele i én aftale.</p>
             </div>
-
-            <div class="row">
-                <div class="card card--soft card--compact card--center">
-                    <div class="stat">1</div>
-                    <h2 class="heading heading--md">Analyse & forståelse</h2>
-                    <p>Vi starter altid med en grundig analyse af kundens behov, udfordringer og målsætninger for at skabe den perfekte løsning.</p>
-                </div>
-
-                <div class="card card--soft card--compact card--center">
-                    <div class="stat">2</div>
-                    <h2 class="heading heading--md">Skræddersyet plan</h2>
-                    <p>Baseret på analysen udvikler vi en detaljeret serviceplan der er tilpasset specifikke krav og forventninger.</p>
-                </div>
-
-                <div class="card card--soft card--compact card--center">
-                    <div class="stat">3</div>
-                    <h2 class="heading heading--md">Professionel udførelse</h2>
-                    <p>Vores erfarne teams udfører alle opgaver med højeste kvalitet, sikkerhed og opmærksomhed på detaljer.</p>
-                </div>
-
-                <div class="card card--soft card--compact card--center">
-                    <div class="stat">4</div>
-                    <h2 class="heading heading--md">Kontinuerlig optimering</h2>
-                    <p>Vi monitorerer løbende performance, indsamler feedback og optimerer vores services for bedst mulige resultater.</p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="card card--soft card--accent-left card--accent-primary">
-                    <h2 class="heading heading--md">
-                        <iconify-icon icon="fluent:shield-20-filled" inline></iconify-icon>
-                        Kvalitetssikring
-                    </h2>
-                    <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Systematiske kvalitetskontroller ved hver service</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Faste medarbejdere med løbende træning</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Digitale checklister og dokumentation</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Proaktiv problemløsning og forbedringer</li>
-                    </ul>
-                </div>
-
-                <div class="card card--soft card--accent-left card--accent-primary">
-                    <h2 class="heading heading--md">
-                        <iconify-icon icon="fluent:handshake-20-filled" inline></iconify-icon>
-                        Kundeforhold
-                    </h2>
-                    <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Dedikeret account manager for hver kunde</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Telefon {{ facts.phoneHours }} og akut hjælp efter aftale</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Regelmæssige review møder og planlægning</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Transparent kommunikation og rapportering</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Fleksible løsninger der tilpasser sig ændringer</li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon>Langsigtet partnerskabstænkning</li>
-                    </ul>
-                </div>
-            </div>
-
         </div>
     </section>
 
-    <!-- Article Section -->
-    <section class="section" id="articles">
+    <!-- Services -->
+    <section class="section section--flush-top">
         <div class="container">
-            <div class="intro">
-                <h2 class="title">Seneste artikler</h2>
+            <div class="intro intro--spaced">
+                <h2 class="title">Det gør vi</h2>
             </div>
 
             <div class="grid grid--3">
-                {%- from "partials/article-cards.njk" import gridCard %}
-                {%- for article in collections.artikel | newestFirst | head(3) %}
-                {{ gridCard(article) }}
-                {%- endfor %}
+                <a href="/pages/facility/services/rengoering.html" class="card card--compact card--lift">
+                    <h3>Erhvervsrengøring</h3>
+                    <p>Kontorer, skoler, restauranter og eventlokaler</p>
+                </a>
+                <a href="/pages/facility/services/ejendomsservice.html" class="card card--compact card--lift">
+                    <h3>Ejendomsservice</h3>
+                    <p>Vedligeholdelse af trapper, opgange og elevatorer</p>
+                </a>
+                <a href="/pages/facility/services/handyman.html" class="card card--compact card--lift">
+                    <h3>Handyman services</h3>
+                    <p>Reparationer, vedligeholdelse og møbelmontering</p>
+                </a>
+                <a href="/pages/facility/services/produkter.html" class="card card--compact card--lift">
+                    <h3>Supplies & produkter</h3>
+                    <p>Hygiejneprodukter og office supplies</p>
+                </a>
+                <a href="/pages/facility/services/picoline.html" class="card card--compact card--lift">
+                    <h3>Piccoline ordning</h3>
+                    <p>Mindre administrative opgaver og specialopgaver</p>
+                </a>
+                <a href="/pages/facility/services/vinduespudsning.html" class="card card--compact card--lift">
+                    <h3>Vinduespolering</h3>
+                    <p>Vinduespolering indvendig og udvendig</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients and the business behind it -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid--2">
+                <div class="card card--accent-left card--accent-primary">
+                    <h2>Dem hjælper vi</h2>
+                    <p>Vi arbejder blandt andet i:</p>
+                    <ul class="checklist checklist--success">
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#kontorer">Kontorer</a></li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#kontorfaellesskaber">Kontorfællesskaber</a></li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#skoler">Skoler og institutioner</a></li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#restauranter">Restauranter og caféer</a></li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#eventlokationer">Eventlokationer</a></li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#ejendomme">Ejendomme</a></li>
+                    </ul>
+                </div>
+
+                <div class="card card--accent-left card--accent-primary">
+                    <h2>Det kan I regne med</h2>
+                    <ul class="checklist checklist--success">
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ facts.team | capitalize }} på en fast plan</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi gør rent {{ facts.cleaningHours }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Billeder og tider fra hvert besøg</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi ringer tilbage {{ facts.callback }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Et fast tilbud {{ facts.quoteTime }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vi har {{ facts.insurance }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="intro">
+                <h2 class="title">Det, vi ikke selv gør</h2>
+                <p class="body intro__text">Nogle opgaver kræver en specialist. Dem klarer vi via samarbejdspartnere, så I stadig har én kontakt. Det gælder {% for t in facts.viaPartner %}{{ t }}{% if loop.revindex == 2 %} og {% elif not loop.last %}, {% endif %}{% endfor %}.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2 class="cta__title">Vil I vide mere?</h2>
+                <p class="cta__text">Se, hvordan et besøg foregår fra plan til dokumentation, eller skriv til os om jeres lokaler.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Kontakt os</a>
+                    <a href="/pages/facility/saadan-arbejder-vi.html" class="btn btn--ghost btn--md">Sådan arbejder vi</a>
+                </div>
             </div>
         </div>
     </section>

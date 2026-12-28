@@ -29,9 +29,9 @@ En tidsrapport dokumenterer præcis hvad jeres facility leverandør har lavet, h
 
 ## Eksempel: DFMG tidsrapport breakdown
 
-Lad mig vise jer en konkret tidsrapport fra en af vores kunder:
+Sådan kan en tidsrapport se ud:
 
-### Paradehuset - uge 47, 2024
+### Et kontor på to etager, én uge
 
 - **Kontorer (2 etager):** 1t 15m (estimat: 1t 20m)
 - **Mødelokaler (3 rum):** 42m (estimat: 45m)
@@ -39,7 +39,7 @@ Lad mig vise jer en konkret tidsrapport fra en af vores kunder:
 - **Toiletter (4 rum):** 17m (estimat: 15m)
 - **Reception + gange:** 20m (estimat: 17m)
 
-**Total:** 2t 42m (estimat: 3t 2m = 20m under budget)
+**Total:** 3t 2m (estimat: 3t 2m = lige på estimatet)
 
 ### Hvad fortæller disse tal?
 
@@ -56,7 +56,7 @@ Lad mig vise jer en konkret tidsrapport fra en af vores kunder:
 
 ## De 5 nøgletal I skal fokusere på
 
-### 1. estimat vs. faktisk tid
+### 1. Estimat vs. faktisk tid
 
 **Hvad det betyder:**
 
@@ -68,7 +68,7 @@ Lad mig vise jer en konkret tidsrapport fra en af vores kunder:
 **DFMG standard:** Vi sammenligner altid estimat og faktisk tid, og større afvigelser forklares.
 {% endcallout %}
 
-### 2. trends over tid
+### 2. Trends over tid
 
 Se på de sidste 3-6 måneders data:
 
@@ -76,7 +76,7 @@ Se på de sidste 3-6 måneders data:
 - **Faldende tid:** Forbedret vedligeholdelse eller ændret brug
 - **Sæsonvariation:** Normal for de fleste virksomheder
 
-### 3. lokations-specifikke mønstre
+### 3. Lokations-specifikke mønstre
 
 Forskellige områder fortæller forskellige historier:
 
@@ -84,14 +84,14 @@ Forskellige områder fortæller forskellige historier:
 - **Toiletter under tid:** Godt vedligeholdt eller mindre brug
 - **Mødelokaler varierer meget:** Uregelmæssig brug
 
-### 4. medarbejder-konsistens
+### 4. Medarbejder-konsistens
 
 Sammenlign samme opgaver udført af forskellige medarbejdere:
 
 - **Store forskelle:** Træningsbehov eller kvalitetsproblemer
 - **Konsistente tider:** Gode processer og standarder
 
-### 5. afvigelser og forklaringer
+### 5. Afvigelser og forklaringer
 
 Den vigtigste information står ofte i småt:
 

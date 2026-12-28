@@ -24,7 +24,7 @@ Each service has its own page; the page is the source for what is included.
 
 Some work is done by partners, never by our own staff. The list is `viaPartner` in `_data/facts.json` (electrical, plumbing, tiling, security, access control, HACCP, ventilation cleaning, facade work at height). Copy must say "via samarbejdspartner" for these.
 
-Prices come only from the price calculator (`pages/facility/prisberegner.html`, rates in `js/prisberegner.js`). Copy never states a price, a discount or a "from" price.
+The site shows no prices for services (the product list on `services/produkter.html` is the exception), and no page links to the price calculator (`pages/facility/prisberegner.html`): send the reader to the contact page for a fixed quote. Copy never states a price, a discount or a "from" price.
 
 ## Approved facts
 
@@ -49,7 +49,7 @@ From the facility fact pass of 2026-10-18. They live in `_data/facts.json`; use 
 | Team | `facts.team` | "faste folk" as a rule; never "always the same people" |
 | Documentation | `facts.documentation` | photos and times via the client portal or an email report |
 | Supplies | `facts.supplies` | refilled at the visits as needed, and on request |
-| Driving licence for jobs | `facts.jobsNeedDrivingLicence` | false: jobs need no driving licence (car-free) |
+| Driving licence for jobs | `facts.jobsNeedDrivingLicence` | false: jobs need no driving licence |
 
 The facts added on 2026-12-01 come from Frederik; `facts.sources` says where each comes from.
 
@@ -69,6 +69,7 @@ Everything else, including any count of tasks, clients, employees or years, is n
 - Superlatives you can't prove: "bedst", "markedets førende", "revolutionerer", "verdensklasse", "garanteret".
 - Percentages and results without a source. The numbers left in case articles are not to be reused.
 - "24/7", "døgnet rundt", night work as a selling point.
+- "Bilfri", "vi kører ikke i bil", "CO2-neutral": we do drive cars (Frederik, 2026-12-28).
 - Any client name or logo, unless the task says the client agreed.
 - ASCII Danish ("rengoering", "oe", "aa") in visible text. It belongs only in file names and URLs.
 

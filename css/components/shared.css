@@ -30,10 +30,6 @@
 }
 
 /* Right-aligned, mirroring a column beside it */
-.intro--end {
-    text-align: right;
-}
-
 .intro__eyebrow {
     color: var(--success-text);
 }
@@ -53,6 +49,7 @@
 }
 
 .intro__title {
+    font-size: var(--heading-2);
     color: var(--charcoal);
 }
 
@@ -180,10 +177,6 @@
     display: flex;
     flex-direction: row;
     gap: var(--space-md);
-}
-
-.article-header__category {
-    margin-bottom: var(--space-md);
 }
 
 .chatbot__contact {

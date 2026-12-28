@@ -24,6 +24,11 @@
     margin: 0;
 }
 
+/* Text that follows a list keeps its distance */
+.checklist + p {
+    margin-top: var(--space-text);
+}
+
 /* Always left-aligned, also in a centred card: the tick and its text read
    as one line, not text centred away from its tick. */
 .checklist > li {
@@ -65,37 +70,8 @@
 .checklist--red > li > iconify-icon:first-child { color: var(--red); }
 
 /* Checklist text in grey, with room above and below */
-.checklist--muted > li {
-    color: var(--gray);
-}
-
 .checklist--spaced {
     margin: var(--space-lg) 0;
-}
-
-/* ── Tick list: each item ends in a drawn tick, or a cross for --no ── */
-.tick-list {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-lg) 0;
-}
-
-.tick-list__item {
-    padding: var(--space-2xs) 0;
-    color: var(--gray);
-}
-
-.tick-list__item::before {
-    content: '\2713';
-    float: right;
-    margin-left: var(--space-sm);
-    color: var(--success);
-    font-weight: var(--font-weight-bold);
-}
-
-.tick-list__item--no::before {
-    content: '\2717';
-    color: var(--red);
 }
 
 /* ── Article Body Lists ── */
@@ -139,33 +115,6 @@
 
 .toc-list a:hover {
     color: var(--charcoal);
-}
-
-/* ── Slide Feature List ── */
-.slide-feature-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-xs);
-    padding: var(--space-sm) var(--space-md);
-    background: var(--white-a80);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--white-a30);
-    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
-}
-
-.slide-feature-list li iconify-icon {
-    font-size: var(--text-2xl);
-    flex-shrink: 0;
-}
-
-.slide-feature-list li:last-child {
-    margin-bottom: 0;
-}
-
-.slide-feature-list li:hover {
-    transform: translateX(10px);
-    box-shadow: var(--shadow-md);
 }
 
 }

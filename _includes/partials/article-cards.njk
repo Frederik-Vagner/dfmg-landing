@@ -1,49 +1,24 @@
 {#- Article cards. Every value comes from the article's own front matter
     (see pages/facility/indblik/artikler/artikler.11tydata.js). -#}
 
-{#- Large card at the top of Nyheder; `slot` is the filter it shows for. -#}
-{% macro featuredCard(article, slot) %}
-{%- set a = article.data -%}
-<div class="card card--split" data-featured-category="{{ slot }}"{% if slot != "all" %} hidden{% endif %}>
-    <div class="card__image">
-        <div class="badge-inline badge-inline--caps badge-overlay badge-overlay--light">{{ a.category }}</div>
-        <img data-photo-skip src="{{ a.image }}" srcset="{{ a.image | srcset }}" sizes="(min-width: 769px) 500px, 92vw" width="{{ a.image | imgWidth }}" height="{{ a.image | imgHeight }}" alt="{{ a.imageAlt }}" class="cover-image" loading="lazy" decoding="async">
-    </div>
-    <div class="card__body">
-        <h2 class="card__title">{{ a.articleTitle }}</h2>
-        <p class="card__text">{{ a.excerpt }}</p>
-        <div class="card__meta">
-            <div class="card__time">
-                <iconify-icon icon="fluent:clock-20-filled" inline></iconify-icon>
-                {{ a.readTime }} min læsning
-            </div>
-            <a href="{{ article.url }}" class="btn btn--primary btn--md">
-                Læs artikel <iconify-icon icon="fluent:arrow-right-20-filled" inline></iconify-icon>
-            </a>
-        </div>
-    </div>
-</div>
-{% endmacro %}
-
-{#- Grid card (Nyheder "Alle Artikler", Indblik "Seneste Artikler"). -#}
+{#- Grid card (Nyheder). The title is the link; it covers the whole card (.card--media in css/cards.css). -#}
 {% macro gridCard(article, heading = "h3") %}
 {%- set a = article.data -%}
-<article class="card card--media" data-category="{{ a.categoryKey }}">
-    <div class="article-image article-image--{{ a.categoryKey }}">
+<article class="card card--compact card--media" data-category="{{ a.categoryKey }}">
+    <div class="article-image">
         <div class="badge-inline badge-inline--sm badge-overlay badge-overlay--light">{{ a.category }}</div>
-        <img data-photo-skip src="{{ a.image }}" srcset="{{ a.image | srcset }}" sizes="(min-width: 1201px) 380px, (min-width: 769px) 50vw, 92vw" width="{{ a.image | imgWidth }}" height="{{ a.image | imgHeight }}" alt="{{ a.imageAlt }}" class="cover-image" loading="lazy" decoding="async">
+        <img data-photo-skip src="{{ a.image }}" srcset="{{ a.image | srcset }}" sizes="(min-width: 1101px) 280px, (min-width: 769px) 50vw, 92vw" width="{{ a.image | imgWidth }}" height="{{ a.image | imgHeight }}" alt="{{ a.imageAlt }}" class="cover-image" loading="lazy" decoding="async">
     </div>
     <div class="article-content">
-        <{{ heading }} class="article-title">{{ a.articleTitle }}</{{ heading }}>
+        <span class="logo-mark" aria-hidden="true"></span>
+        <{{ heading }} class="article-title"><a href="{{ article.url }}">{{ a.articleTitle }}</a></{{ heading }}>
         <p class="article-excerpt">{{ a.excerpt }}</p>
         <div class="article-meta">
             <div class="read-time">
                 <iconify-icon icon="fluent:clock-20-filled" inline></iconify-icon>
                 {{ a.readTime }} min læsning
             </div>
-            <a href="{{ article.url }}" class="btn btn--primary btn--sm">
-                Læs artikel <iconify-icon icon="fluent:arrow-right-20-filled" inline></iconify-icon>
-            </a>
+            <iconify-icon icon="fluent:arrow-right-20-filled" inline></iconify-icon>
         </div>
     </div>
 </article>

@@ -28,18 +28,19 @@
 
 /* Article listing title (card context) */
 .article-title {
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
     line-height: var(--leading-snug);
-    margin: unset;
+    margin: 0 0 var(--space-2xs);
     color: var(--charcoal);
 }
 
+/* Reading time to the left, arrow to the right, at the foot of the card */
 .article-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: var(--space-sm);
+    margin-top: auto;
+    padding-top: var(--space-xs);
     border-top: 1px solid var(--bg-light);
 }
 
@@ -48,28 +49,7 @@
     align-items: center;
     gap: var(--space-2xs);
     color: var(--gray-light);
-    font-size: var(--text-sm);
-}
-
-/* Category-Specific Image Gradients */
-.article-image--sustainability {
-    background: var(--gradient-sustainability);
-}
-
-.article-image--innovation {
-    background: var(--gradient-innovation);
-}
-
-.article-image--insights {
-    background: var(--gradient-insights);
-}
-
-.article-image--tips {
-    background: var(--gradient-tips);
-}
-
-.article-image--cases {
-    background: var(--gradient-cases);
+    font-size: var(--text-xs);
 }
 
 /* Articles Grid */
@@ -85,82 +65,7 @@
    Used by: article pages, indblik
    ==================================== */
 
-/* Article Header
-   The band sits on the charcoal page background, so charcoal text here is
-   invisible — title, breadcrumb and date all rendered but unreadable. */
-.article-header {
-    padding: var(--space-2xl) 0 var(--space-lg);
-    position: relative;
-    overflow: hidden;
-    color: var(--white);
-}
-
-.article-header .breadcrumb a,
-.article-header .article-title,
-.article-header .article-meta {
-color: var(--white);
-}
-
-.article-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><pattern id="headerpattern" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="20" fill="url(%23headerpattern)"/></svg>') repeat;
-}
-
-.article-header__content {
-    position: relative;
-    z-index: var(--z-overlay);
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-    margin-top: var(--space-sm);
-}
-
-
-/* The article page's own title; cards use .article-title at their size. */
-.article-header .article-title {
-    font-size: var(--heading-1);
-}
-
-.article-title {
-    font-weight: var(--font-weight-bold);
-    margin-bottom: var(--space-sm);
-    margin-top: unset;
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
-}
-
-.article-meta {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-lg);
-    margin-bottom: var(--space-sm);
-    /* No opacity: at 0.9 the cards' read time (--gray-light) fell to 3.9:1. */
-}
-
-.meta-item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    font-size: var(--text-sm);
-}
-
-.meta-item:last-child {
-    display: none;
-}
-
 /* Main Content Layout */
-.article-content {
-    padding: var(--space-sm) 0 0;
-    background: var(--bg-muted);
-    min-height: 80vh;
-}
-
 .content-layout {
     display: grid;
     /* minmax(0, …) instead of a bare 1fr: a grid track's automatic minimum is
@@ -357,20 +262,12 @@ color: var(--white);
         overflow-wrap: break-word;
     }
 
-    .article-meta {
-        flex-direction: column;
-        gap: var(--space-sm);
-    }
-
     /* Scoped to the article card: .main-content is also the page section on
        the listing page, where the extra inset squeezed the card grid. */
     .content-layout .main-content {
         padding: var(--space-md);
         margin: 0 var(--space-xs);
     }
-
-    /* Three article cards per row leaves about one character per line at
-       390px. The grid had no mobile rule at all. */
 }
 
 }
