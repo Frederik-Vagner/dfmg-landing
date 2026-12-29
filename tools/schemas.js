@@ -21,7 +21,11 @@ const CASES_WITHOUT_SOURCES = [
 ];
 
 // The service pages an article can point to: the slugs in _data/services.json.
-const SERVICE_SLUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "_data/services.json"), "utf8")).map((s) => s.slug);
+// Read at each check, so a service added while the local site runs counts.
+const serviceSlugs = () => JSON.parse(fs.readFileSync(path.join(ROOT, "_data/services.json"), "utf8")).map((s) => s.slug);
+
+const serviceSlug = z.string().refine((slug) => serviceSlugs().includes(slug),
+    { error: () => `not a service; the services are ${serviceSlugs().join(", ")}` });
 
 const text = (min, max) => z.string().trim().min(min, `at least ${min} characters`).max(max, `at most ${max} characters`);
 const isoDate = z.date({ error: "an ISO date without quotes, like 2026-11-03" });
@@ -41,7 +45,7 @@ const articleFields = {
     excerpt: text(80, 220),
     // The service pages the article is about; it links to them, and they
     // show it (cases are not shown on service pages).
-    relatedServices: z.array(z.enum(SERVICE_SLUGS)).min(1).max(4).optional(),
+    relatedServices: z.array(serviceSlug).min(1).max(4).optional(),
 };
 
 const caseFields = {
@@ -157,7 +161,7 @@ const segment = z.strictObject({
     // Task lists from _data/cleaningPlan.json: `from` is a room's id there.
     plan: z.strictObject({ title: text(2, 60), text: text(10, 300), rooms: z.array(z.strictObject({ from: z.string(), name: text(2, 40) })).min(1) }).optional(),
     sections: z.array(z.strictObject({ title: text(2, 60), text: text(10, 300).optional(), cards: z.array(card).min(2).max(6) })).optional(),
-    services: z.array(z.enum(SERVICE_SLUGS)).max(3).optional(),
+    services: z.array(serviceSlug).max(3).optional(),
 });
 const PUBLISHED_NEEDS = ["slug", "term", "updated", "title", "description", "h1", "intro", "summary", "image", "imageAlt", "sections"];
 

@@ -25,7 +25,7 @@ layout: base.html
                     {%- if relatedServices %}
                     <div class="callout">
                         <p><strong>Læs mere om:</strong>
-                        {%- for s in services | pickServices(relatedServices) %} <a href="/pages/facility/services/{{ s.slug }}.html">{{ s.name }}</a>{{ "," if not loop.last else "" }}{%- endfor %}</p>
+                        {%- for s in services | pickServices(relatedServices) %} <a href="/pages/facility/services/{{ s.slug }}.html">{{ s.name[0] | lower }}{{ s.name.slice(1) }}</a>{{ "," if not loop.last else "" }}{%- endfor %}</p>
                     </div>
                     {%- endif %}
 

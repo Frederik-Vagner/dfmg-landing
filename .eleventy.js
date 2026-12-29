@@ -9,7 +9,7 @@ const { srcset, writeVariants } = require("./tools/responsive");
 const { danishDate, isoDate } = require("./tools/dates");
 const { validateJobsFile, validateSegmentsFile, liveJobs } = require("./tools/schemas");
 const { organisation } = require("./tools/jsonld");
-const { fill, faqFor, validateFaqFile } = require("./tools/faq");
+const { PLACES, fill, faqFor, validateFaqFile } = require("./tools/faq");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -114,7 +114,9 @@ module.exports = function (eleventyConfig) {
   // (tools/faq.js). {{ faq | faqFor("kontakt", facts, site) }} gives a place
   // its questions with the facts filled in.
   const readData = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, "_data", name + ".json"), "utf8"));
-  eleventyConfig.on("eleventy.before", () => validateFaqFile(readData("faq"), { facts: readData("facts"), site: readData("site") }));
+  // The places that show questions: the fixed ones and each customer page.
+  eleventyConfig.on("eleventy.before", () => validateFaqFile(readData("faq"), { facts: readData("facts"), site: readData("site") },
+    [...PLACES, ...readData("segments").filter((s) => s.published).map((s) => s.slug)]));
   // Customer types (_data/segments.json): checked before anything renders.
   // A published type links to its own page, the others to their card on the
   // Erhvervsrengøring page. Texts there write facts as {facts.area}, like
@@ -135,7 +137,11 @@ module.exports = function (eleventyConfig) {
   // Services (_data/services.json) and the articles about them: an article
   // names its services in `relatedServices`. A service page shows the three
   // newest; cases are left out, since their numbers stay in the case.
-  eleventyConfig.addFilter("pickServices", (services, slugs) => slugs.map((slug) => services.find((s) => s.slug === slug)));
+  eleventyConfig.addFilter("pickServices", (services, slugs) => slugs.map((slug) => {
+    const service = services.find((s) => s.slug === slug);
+    if (!service) throw new Error(`pickServices: no service "${slug}" in _data/services.json`);
+    return service;
+  }));
   eleventyConfig.addFilter("articlesForService", (articles, slug) => (articles || [])
     .filter((a) => (a.data.relatedServices || []).includes(slug) && a.data.categoryKey !== "cases")
     .sort((a, b) => b.date - a.date)

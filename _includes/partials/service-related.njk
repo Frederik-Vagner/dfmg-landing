@@ -21,7 +21,9 @@
 <section class="section">
     <div class="container">
         <div class="intro intro--spaced">
-            <h2 class="title">Andre løsninger</h2>
+            {#- The bundle page lists the services it is made of. -#}
+            {%- set current = (services | pickServices([page.fileSlug]))[0] %}
+            <h2 class="title">{{ "Løsningerne enkeltvis" if current.bundle else "Andre løsninger" }}</h2>
         </div>
         <div class="grid grid--3">
             {%- for other in services %}
