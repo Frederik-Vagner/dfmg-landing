@@ -21,7 +21,8 @@ const CASES_WITHOUT_SOURCES = [
 ];
 
 // The service pages an article can point to: the slugs in _data/services.json.
-const SERVICE_SLUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "_data/services.json"), "utf8")).map((s) => s.slug);
+// Read at each check, so a service added while the local site runs counts.
+const serviceSlugs = () => JSON.parse(fs.readFileSync(path.join(ROOT, "_data/services.json"), "utf8")).map((s) => s.slug);
 
 const text = (min, max) => z.string().trim().min(min, `at least ${min} characters`).max(max, `at most ${max} characters`);
 const isoDate = z.date({ error: "an ISO date without quotes, like 2026-11-03" });
@@ -41,7 +42,8 @@ const articleFields = {
     excerpt: text(80, 220),
     // The service pages the article is about; it links to them, and they
     // show it (cases are not shown on service pages).
-    relatedServices: z.array(z.enum(SERVICE_SLUGS)).min(1).max(4).optional(),
+    relatedServices: z.array(z.string().refine((slug) => serviceSlugs().includes(slug),
+        { error: () => `not a service; the services are ${serviceSlugs().join(", ")}` })).min(1).max(4).optional(),
 };
 
 const caseFields = {

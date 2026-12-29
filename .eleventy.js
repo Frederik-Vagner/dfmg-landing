@@ -124,7 +124,11 @@ module.exports = function (eleventyConfig) {
   // Services (_data/services.json) and the articles about them: an article
   // names its services in `relatedServices`. A service page shows the three
   // newest; cases are left out, since their numbers stay in the case.
-  eleventyConfig.addFilter("pickServices", (services, slugs) => slugs.map((slug) => services.find((s) => s.slug === slug)));
+  eleventyConfig.addFilter("pickServices", (services, slugs) => slugs.map((slug) => {
+    const service = services.find((s) => s.slug === slug);
+    if (!service) throw new Error(`pickServices: no service "${slug}" in _data/services.json`);
+    return service;
+  }));
   eleventyConfig.addFilter("articlesForService", (articles, slug) => (articles || [])
     .filter((a) => (a.data.relatedServices || []).includes(slug) && a.data.categoryKey !== "cases")
     .sort((a, b) => b.date - a.date)

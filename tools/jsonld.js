@@ -56,14 +56,16 @@ const service = (site, facts, entry, page) => ({
     areaServed: { "@type": "AdministrativeArea", name: facts.area },
 });
 
-// items: [{ question, answer }] as tools/faq.js returns them.
+// items: [{ question, answer }] as tools/faq.js returns them. A link in an
+// answer points to a page on this site ("/pages/…"); here it gets the full
+// address, since the data is read away from the page.
 const faqPage = (url, items) => ({
     "@type": "FAQPage",
     "@id": url + "#faq",
     mainEntity: items.map((item) => ({
         "@type": "Question",
         name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        acceptedAnswer: { "@type": "Answer", text: item.answer.replace(/href="\//g, `href="${new URL(url).origin}/`) },
     })),
 });
 
