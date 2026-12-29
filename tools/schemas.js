@@ -20,6 +20,9 @@ const CASES_WITHOUT_SOURCES = [
     "fra-5-leverandoerer-til-en-paalidelig-partner",
 ];
 
+// The service pages an article can point to: the slugs in _data/services.json.
+const SERVICE_SLUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "_data/services.json"), "utf8")).map((s) => s.slug);
+
 const text = (min, max) => z.string().trim().min(min, `at least ${min} characters`).max(max, `at most ${max} characters`);
 const isoDate = z.date({ error: "an ISO date without quotes, like 2026-11-03" });
 const localImage = z.string().regex(/^\/images\/[a-z0-9/._-]+$/, "a path under /images/, lowercase")
@@ -36,6 +39,9 @@ const articleFields = {
     image: localImage,
     imageAlt: text(1, 200),
     excerpt: text(80, 220),
+    // The service pages the article is about; it links to them, and they
+    // show it (cases are not shown on service pages).
+    relatedServices: z.array(z.enum(SERVICE_SLUGS)).min(1).max(4).optional(),
 };
 
 const caseFields = {

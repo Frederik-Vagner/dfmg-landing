@@ -7,6 +7,7 @@ readTime: 4
 image: /images/article/facadepolering.webp
 imageAlt: "Servicemedarbejder polerer glasfacaden på en kontorbygning med skraber"
 excerpt: "Hvordan systematisk facility management og data-drevne beslutninger skabte betydelige besparelser uden at kompromittere kvaliteten."
+relatedServices: [facility, rengoering]
 ---
 
 Navn: *[Anonymiseret for fortrolighed]*<br> Branche: Software development<br> Størrelse: 85 medarbejdere<br> Lokation: 1.200 m² i central København<br> Periode: Januar 2024 - oktober 2024

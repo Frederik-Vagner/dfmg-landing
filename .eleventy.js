@@ -8,6 +8,8 @@ const { imgWidth, imgHeight } = require("./tools/image-size");
 const { srcset, writeVariants } = require("./tools/responsive");
 const { danishDate, isoDate } = require("./tools/dates");
 const { validateJobsFile, liveJobs } = require("./tools/schemas");
+const { organisation } = require("./tools/jsonld");
+const { faqFor, validateFaqFile } = require("./tools/faq");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -108,6 +110,26 @@ module.exports = function (eleventyConfig) {
   const readJobs = () => JSON.parse(fs.readFileSync(path.join(__dirname, "_data/jobs.json"), "utf8"));
   eleventyConfig.on("eleventy.before", () => validateJobsFile(readJobs()));
   eleventyConfig.addGlobalData("liveJobs", () => liveJobs(readJobs()));
+  // Questions and answers: _data/faq.json is checked before anything renders
+  // (tools/faq.js). {{ faq | faqFor("kontakt", facts, site) }} gives a place
+  // its questions with the facts filled in.
+  const readData = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, "_data", name + ".json"), "utf8"));
+  eleventyConfig.on("eleventy.before", () => validateFaqFile(readData("faq"), { facts: readData("facts"), site: readData("site") }));
+  eleventyConfig.addFilter("faqFor", (faq, place, facts, site) => faqFor(faq, place, { facts, site }));
+
+  // The organisation as structured data, for pages with none of their own
+  // (base.html); the others build a graph with tools/jsonld.js.
+  eleventyConfig.addFilter("organisationLd", (site, facts) => ({ "@context": "https://schema.org", ...organisation(site, facts) }));
+
+  // Services (_data/services.json) and the articles about them: an article
+  // names its services in `relatedServices`. A service page shows the three
+  // newest; cases are left out, since their numbers stay in the case.
+  eleventyConfig.addFilter("pickServices", (services, slugs) => slugs.map((slug) => services.find((s) => s.slug === slug)));
+  eleventyConfig.addFilter("articlesForService", (articles, slug) => (articles || [])
+    .filter((a) => (a.data.relatedServices || []).includes(slug) && a.data.categoryKey !== "cases")
+    .sort((a, b) => b.date - a.date)
+    .slice(0, 3));
+
   eleventyConfig.addFilter("employmentLabel", (type) => ({ FULL_TIME: "Fuldtid", PART_TIME: "Deltid" })[type] || "Andet");
 
   // The area (_data/jobAreas.json) a job belongs to: the one with a jobIds

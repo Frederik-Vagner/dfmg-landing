@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "rengoering",
+    "name": "Erhvervsrengøring",
+    "type": "Erhvervsrengøring",
+    "short": "Daglig, ugentlig eller efter behov.",
+    "icon": "broom-20-filled"
+  },
+  {
+    "slug": "ejendomsservice",
+    "name": "Ejendomsservice",
+    "type": "Ejendomsservice",
+    "short": "Fællesarealer, opgange og udendørs områder.",
+    "icon": "building-20-filled"
+  },
+  {
+    "slug": "handyman",
+    "name": "Handyman service",
+    "type": "Handyman service",
+    "short": "Møbler, maling og små reparationer.",
+    "icon": "wrench-screwdriver-20-filled"
+  },
+  {
+    "slug": "vinduespudsning",
+    "name": "Vinduespolering",
+    "type": "Vinduespolering",
+    "short": "Vinduer indvendigt og udvendigt.",
+    "icon": "broom-sparkle-20-filled"
+  },
+  {
+    "slug": "produkter",
+    "name": "Supplies & produkter",
+    "type": "Levering af hygiejneprodukter og kontorartikler",
+    "short": "Hygiejneprodukter, kontorartikler og kaffe.",
+    "icon": "box-multiple-20-filled"
+  },
+  {
+    "slug": "picoline",
+    "name": "Piccoline-ordning",
+    "type": "Piccoline-ordning",
+    "short": "En fast hjælper til de små opgaver på kontoret.",
+    "icon": "clipboard-text-20-filled"
+  },
+  {
+    "slug": "facility",
+    "name": "Komplet facility service",
+    "type": "Facility service",
+    "short": "Rengøring, vinduer, ejendomsservice og små reparationer i én aftale.",
+    "icon": "handshake-20-filled",
+    "bundle": true
+  }
+]

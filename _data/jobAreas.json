@@ -199,44 +199,7 @@
       {
         "title": "Det kan du tilbyde",
         "text": "Kunderne kan nøjes med én service eller samle det hele i én aftale.",
-        "cards": [
-          {
-            "icon": "broom-20-filled",
-            "title": "Erhvervsrengøring",
-            "text": "Daglig, ugentlig eller efter behov.",
-            "service": "rengoering"
-          },
-          {
-            "icon": "building-20-filled",
-            "title": "Ejendomsservice",
-            "text": "Fællesarealer, opgange og udendørs områder.",
-            "service": "ejendomsservice"
-          },
-          {
-            "icon": "wrench-screwdriver-20-filled",
-            "title": "Handyman service",
-            "text": "Møbler, maling og små reparationer.",
-            "service": "handyman"
-          },
-          {
-            "icon": "broom-sparkle-20-filled",
-            "title": "Vinduespolering",
-            "text": "Vinduer indvendigt og udvendigt.",
-            "service": "vinduespudsning"
-          },
-          {
-            "icon": "box-multiple-20-filled",
-            "title": "Supplies & produkter",
-            "text": "Hygiejneprodukter, kontorartikler og kaffe.",
-            "service": "produkter"
-          },
-          {
-            "icon": "clipboard-text-20-filled",
-            "title": "Piccoline-ordning",
-            "text": "En fast hjælper til de små opgaver på kontoret.",
-            "service": "picoline"
-          }
-        ]
+        "services": true
       }
     ],
     "image": "/images/sustainability/kollegaer-planlaegning.webp",

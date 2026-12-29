@@ -2,6 +2,8 @@
 // with the JobPosting data Google reads. Google only reads it on a page for a single
 // job, not on the list in soeg-job.html. A job that closes (published: false or
 // past validThrough) loses its page at the next build.
+const { organisation } = require("../../../../tools/jsonld");
+
 const jobPosting = (job, data) => {
   const site = data.site;
   const url = `${site.url}/pages/facility/indblik/jobs/${job.id}.html`;
@@ -9,6 +11,7 @@ const jobPosting = (job, data) => {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      organisation(site, data.facts),
       {
         "@type": "JobPosting",
         title: job.title,

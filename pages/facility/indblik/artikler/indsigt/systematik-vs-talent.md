@@ -7,6 +7,7 @@ readTime: 6
 image: /images/article/vinduespolering-stang.webp
 imageAlt: "Vinduespolerer rengør en glasfacade med teleskopstang på en byplads"
 excerpt: "De fleste virksomheder tror at god facility service handler om at finde de rigtige medarbejdere. Men systematiske processer skaber langt mere pålidelig service end talent alene."
+relatedServices: [rengoering, facility]
 ---
 
 I over et årti har facility management-branchen været præget af "star player"-kulturen. Virksomheder satser på enkelte dygtige medarbejdere og håber på, at deres personlige standarder sikrer konsistent kvalitet. Men hvad sker der, når denne medarbejder bliver syg, skifter job eller bare har en dårlig dag?

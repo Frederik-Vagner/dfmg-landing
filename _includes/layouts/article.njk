@@ -20,6 +20,15 @@ layout: base.html
                         {{ content | safe }}
                     </div>
 
+                    {#- The service pages the article is about (front matter
+                        relatedServices; names from _data/services.json). -#}
+                    {%- if relatedServices %}
+                    <div class="callout">
+                        <p><strong>Læs mere om:</strong>
+                        {%- for s in services | pickServices(relatedServices) %} <a href="/pages/facility/services/{{ s.slug }}.html">{{ s.name }}</a>{{ "," if not loop.last else "" }}{%- endfor %}</p>
+                    </div>
+                    {%- endif %}
+
                     {% include "article-share.html" %}
                 </div>
 

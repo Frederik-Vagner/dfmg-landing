@@ -7,6 +7,7 @@ readTime: 4
 image: /images/article/skraldespand-papir.webp
 imageAlt: "Krøllede papirer på gulvet omkring en kontorskraldespand"
 excerpt: "Forstå hvorfor mange virksomheder mister fokus på deres oprindelige kunder, og hvordan I undgår at blive ofre for denne udvikling."
+relatedServices: [facility]
 ---
 
 Det starter altid så godt. I er en ny kunde hos en facility leverandør, og I føler jer som konger. Den dedikerede sælger ringer regelmæssigt, kvaliteten er i top, og enhver anmodning bliver håndteret øjeblikkeligt. I tænker: "Endelig har vi fundet den rigtige partner!"

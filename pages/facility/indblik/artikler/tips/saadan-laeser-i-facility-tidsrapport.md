@@ -7,6 +7,7 @@ readTime: 3
 image: /images/article/lommeregner-kvitteringer.webp
 imageAlt: "Hænder med en lommeregner over kvitteringer og opgørelser"
 excerpt: "Få maksimal værdi af jeres facility data. Forstå hvad tallene betyder, og hvordan I bruger dem til at optimere jeres omkostninger."
+relatedServices: [rengoering, handyman]
 ---
 
 Hver måned modtager I en tidsrapport fra jeres facility leverandør. Men ved I hvordan man læser den? De fleste virksomheder gemmer rapporten i en skuffe og betaler regningen. Det er spild af værdifuld information.

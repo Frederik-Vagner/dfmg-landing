@@ -8,6 +8,7 @@ readTime: 4
 image: /images/article/rodet-skrivebord.webp
 imageAlt: "Skrivebord begravet i post-its og krøllede papirer"
 excerpt: "Regneark, papirlister og sms'er kunne ikke svare på, om der blev gjort rent i går. Derfor byggede vi vores eget system. Her er historien, og hvad den betyder for jer."
+relatedServices: [rengoering]
 ---
 
 "Blev der gjort rent i mødelokalet i går? Vi har besøg om en time."

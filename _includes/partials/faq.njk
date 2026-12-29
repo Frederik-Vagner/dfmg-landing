@@ -1,0 +1,49 @@
+{#- Questions and answers from _data/faq.json, in the two shapes the facility
+    pages use. items comes from the faqFor filter:
+
+    {% from "partials/faq.njk" import faqCards %}
+    {{ faqCards(faq | faqFor("rengoering", facts, site)) }}
+
+    The chat bubble (partials/chatbot.html) has its own small markup. -#}
+
+{#- A section of cards, two per row (service pages). -#}
+{% macro faqCards(items, heading = "Det spørger kunder ofte om") %}
+<section class="section">
+    <div class="container">
+        <div class="intro intro--spaced">
+            <h2 class="title">{{ heading }}</h2>
+        </div>
+        <div class="grid grid--2">
+            {%- for item in items %}
+            <div class="card card--compact">
+                <h3>{{ item.question }}</h3>
+                <p>{{ item.answer | safe }}</p>
+            </div>
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+{% endmacro %}
+
+{#- Rows that open on click, in two columns (the contact page; js/kontakt.js
+    opens them, so the classes and data-action stay as they are). -#}
+{% macro faqAccordion(items) %}
+{%- set half = (items.length / 2) | round(0, "ceil") %}
+<div class="faq-accordion grid grid--2 grid--loose">
+    {%- for column in [items.slice(0, half), items.slice(half)] %}
+    <div>
+        {%- for item in column %}
+        <div class="faq-item">
+            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
+                <h3 class="heading heading--sm">{{ item.question }}</h3>
+                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
+            </div>
+            <div class="faq-answer">
+                <p>{{ item.answer | safe }}</p>
+            </div>
+        </div>
+        {%- endfor %}
+    </div>
+    {%- endfor %}
+</div>
+{% endmacro %}

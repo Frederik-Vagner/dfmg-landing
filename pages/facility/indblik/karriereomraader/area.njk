@@ -24,23 +24,30 @@ pagination:
                 <p class="body intro__text">{{ section.text }}</p>
             </div>
 
+            {%- if section.services %}
+            {#- The services, from the one list (_data/services.json). -#}
+            <div class="grid grid--3">
+                {%- for item in services %}
+                {%- if not item.bundle %}
+                <a href="/pages/facility/services/{{ item.slug }}.html" class="card card--compact card--lift">
+                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.short }}</p>
+                </a>
+                {%- endif %}
+                {%- endfor %}
+            </div>
+            {%- else %}
             <div class="grid {% if section.cards.length == 4 %}grid--4{% elif section.cards.length == 5 %}grid--3-over-2{% else %}grid--3{% endif %}">
                 {%- for item in section.cards %}
-                {%- if item.service %}
-                <a href="/pages/facility/services/{{ item.service }}.html" class="card card--compact card--lift">
-                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
-                    <h3>{{ item.title }}</h3>
-                    <p>{{ item.text }}</p>
-                </a>
-                {%- else %}
                 <div class="card card--compact">
                     <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
                     <h3>{{ item.title }}</h3>
                     <p>{{ item.text }}</p>
                 </div>
-                {%- endif %}
                 {%- endfor %}
             </div>
+            {%- endif %}
         </div>
     </section>
     {%- endfor %}

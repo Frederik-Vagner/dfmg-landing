@@ -7,6 +7,7 @@ readTime: 4
 image: /images/article/rengoeringsvogn-gang.webp
 imageAlt: "Rengøringsvogn med rent linned i en stille beboelsesgang"
 excerpt: "Kender I disse tegn? Så er det tid til at overveje om jeres nuværende facility partner virkelig leverer den værdi I fortjener."
+relatedServices: [facility, rengoering]
 ---
 
 Facility management er en investering, ikke bare en omkostning. Men alt for mange virksomheder accepterer mediocre service, fordi de tror "sådan er det bare" i branchen. Det er det ikke.

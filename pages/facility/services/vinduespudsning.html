@@ -5,6 +5,7 @@ description: "Vinduespolering indvendigt og udvendigt for virksomheder i Københ
 ---
 
 {%- from "partials/page-top.njk" import pageTop, pageSummary %}
+{%- from "partials/faq.njk" import faqCards %}
 {{ pageTop("Vinduespolering", "Vi pudser vinduer indvendigt og udvendigt for virksomheder og ejendomme i " + facts.area + ", én gang eller som fast aftale.") }}
 {{ pageSummary([
     "Vinduesflader indvendigt og udvendigt",
@@ -111,40 +112,9 @@ description: "Vinduespolering indvendigt og udvendigt for virksomheder i Københ
     </div>
 </section>
 
-<!-- Questions -->
-<section class="section">
-    <div class="container">
-        <div class="intro intro--spaced">
-            <h2 class="title">Det spørger kunder ofte om</h2>
-        </div>
-        <div class="grid grid--2">
-            <div class="card card--compact">
-                <h3>Hvordan får vi en pris?</h3>
-                <p>Vi giver et fast tilbud {{ facts.quoteTime }}. Tilbuddet kan ofte gives ud fra {{ facts.quoteBasis }}, så et møde er ikke altid nødvendigt.</p>
-            </div>
-            <div class="card card--compact">
-                <h3>Hvor hurtigt kan I komme?</h3>
-                <p>Typisk {{ facts.startTime }}, efter at I har sagt ja. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
-            </div>
-            <div class="card card--compact">
-                <h3>Hvem pudser vinduer i højden?</h3>
-                <p>Facadearbejde i højden udføres via samarbejdspartner. I har stadig én kontakt hos os.</p>
-            </div>
-            <div class="card card--compact">
-                <h3>Kan vinduerne komme med i rengøringsaftalen?</h3>
-                <p>Ja. Vinduespolering kan stå alene eller være en del af en <a href="/pages/facility/services/facility.html">samlet aftale</a> med rengøring og ejendomsservice.</p>
-            </div>
-            <div class="card card--compact">
-                <h3>Hvordan ved vi, at det er gjort?</h3>
-                <p>I får {{ facts.documentation }}.</p>
-            </div>
-            <div class="card card--compact">
-                <h3>Er I forsikret?</h3>
-                <p>Ja. Vi har {{ facts.insurance }}</p>
-            </div>
-        </div>
-    </div>
-</section>
+{{ faqCards(faq | faqFor("vinduespudsning", facts, site)) }}
+
+{% include "partials/service-related.njk" %}
 
 <!-- Contact CTA Section -->
 <section class="section">

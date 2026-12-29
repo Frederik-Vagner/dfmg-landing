@@ -10,6 +10,7 @@ pageCss:
 ---
 
 {%- from "partials/page-top.njk" import pageTop %}
+{%- from "partials/faq.njk" import faqCards %}
 {{ pageTop("Erhvervsrengøring i " + facts.area, "Kontorrengøring og rengøring af skoler, restauranter og ejendomme med " + facts.team + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
 
     <!-- Where we clean -->
@@ -286,32 +287,9 @@ pageCss:
         </div>
     </section>
 
-    <!-- Questions -->
-    <section class="section">
-        <div class="container">
-            <div class="intro intro--spaced">
-                <h2 class="title">Det spørger kunder ofte om</h2>
-            </div>
-            <div class="grid grid--2">
-                <div class="card card--compact">
-                    <h3>Hvor hurtigt kan I starte?</h3>
-                    <p>Typisk {{ facts.startTime }}, efter at I har sagt ja. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
-                </div>
-                <div class="card card--compact">
-                    <h3>Hvordan får vi en pris?</h3>
-                    <p>Vi giver et fast tilbud {{ facts.quoteTime }}. Tilbuddet kan ofte gives ud fra {{ facts.quoteBasis }}, så et møde er ikke altid nødvendigt.</p>
-                </div>
-                <div class="card card--compact">
-                    <h3>Hvem gør rent hos os?</h3>
-                    <p>{{ facts.team | capitalize }}, som kender jeres plan. {{ facts.criminalRecordCheck | capitalize }}.</p>
-                </div>
-                <div class="card card--compact">
-                    <h3>Er I forsikret?</h3>
-                    <p>Ja. Vi har {{ facts.insurance }}</p>
-                </div>
-            </div>
-        </div>
-    </section>
+{{ faqCards(faq | faqFor("rengoering", facts, site)) }}
+
+{% include "partials/service-related.njk" %}
 
     <!-- Contact CTA Section -->
     <section class="section">

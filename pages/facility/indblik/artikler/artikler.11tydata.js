@@ -21,6 +21,7 @@ const CATEGORIES = {
 const { isoDate } = require("../../../../tools/dates");
 const { imgWidth, imgHeight } = require("../../../../tools/image-size");
 const { validateArticle } = require("../../../../tools/schemas");
+const { organisation } = require("../../../../tools/jsonld");
 
 const folderOf = (data) => data.page.filePathStem.split("/").slice(-2, -1)[0];
 
@@ -83,6 +84,7 @@ module.exports = {
             return {
                 "@context": "https://schema.org",
                 "@graph": [
+                    organisation(data.site, data.facts),
                     {
                         "@type": "Article",
                         headline: data.articleTitle,
