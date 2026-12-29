@@ -7,8 +7,8 @@
     "slug": "kontorrengoering",
     "term": "kontorrengøring",
     "updated": "2026-12-29",
-    "title": "Kontorrengøring i København og omegn | DFMG",
-    "description": "Kontorrengøring med faste folk og en plan for hvert rum: kontorer, mødelokaler, køkken og toiletter. I får billeder og tider fra hvert besøg.",
+    "title": "Kontorrengøring i {facts.area} | DFMG",
+    "description": "Kontorrengøring med {facts.team} og en plan for hvert rum: kontorer, mødelokaler, køkken og toiletter. I får billeder og tider fra hvert besøg.",
     "h1": "Kontorrengøring i {facts.area}",
     "intro": "{facts.team|capitalize} gør rent på jeres kontor efter en plan for hvert rum. Vi gør rent {facts.cleaningHours} og giver et fast tilbud {facts.quoteTime}.",
     "summary": [
@@ -49,7 +49,7 @@
           },
           {
             "icon": "calendar-checkmark-20-filled",
-            "title": "På de tider, vi aftaler",
+            "title": "På de tider vi aftaler",
             "text": "Vi gør rent {facts.cleaningHours}, på de dage og tider vi aftaler med jer."
           },
           {
@@ -91,8 +91,8 @@
     "slug": "restaurantrengoering",
     "term": "restaurantrengøring",
     "updated": "2026-12-29",
-    "title": "Restaurantrengøring i København og omegn | DFMG",
-    "description": "Rengøring af restauranter og caféer i København og omegn: køkken, spiseområder og toiletter. HACCP og ventilationsrens via samarbejdspartner.",
+    "title": "Restaurantrengøring i {facts.area} | DFMG",
+    "description": "Rengøring af restauranter og caféer i {facts.area}: køkken, spiseområder og toiletter. HACCP-dokumentation og ventilationsrens via samarbejdspartner.",
     "h1": "Restaurantrengøring i {facts.area}",
     "intro": "Vi gør rent i køkken, spiseområder og toiletter på restauranter og caféer, på de tider vi aftaler med jer. I får et fast tilbud {facts.quoteTime}.",
     "summary": [
@@ -100,7 +100,7 @@
       "Spise- og serveringsområder",
       "Toiletter",
       "Fedtfjerning og dybderens",
-      "HACCP via samarbejdspartner",
+      "HACCP-dokumentation via samarbejdspartner",
       "Ventilationsrens via samarbejdspartner"
     ],
     "image": "/images/service/restaurant-koekken.webp",
@@ -108,7 +108,7 @@
     "sections": [
       {
         "title": "Hvem gør hvad",
-        "text": "Det meste gør vores egne folk. Det, der kræver en specialist, klarer en samarbejdspartner.",
+        "text": "Rengøringen klarer vi selv. Det, der kræver en specialist, klarer en samarbejdspartner.",
         "cards": [
           {
             "icon": "broom-20-filled",
@@ -118,7 +118,7 @@
           {
             "icon": "handshake-20-filled",
             "title": "Via samarbejdspartner",
-            "text": "HACCP og ventilationsrens udføres via samarbejdspartner. I har stadig én kontakt hos os."
+            "text": "HACCP-dokumentation og ventilationsrens sker via samarbejdspartner. I har stadig én kontakt hos os."
           }
         ]
       },
@@ -127,23 +127,23 @@
         "cards": [
           {
             "icon": "calendar-checkmark-20-filled",
-            "title": "På de tider, vi aftaler",
-            "text": "Vi gør rent {facts.cleaningHours}, på de dage og tider vi aftaler med jer."
+            "title": "På de tider vi aftaler",
+            "text": "Dage og tider aftaler vi med jer. Vi gør rent {facts.cleaningHours}."
           },
           {
             "icon": "people-20-filled",
             "title": "Faste folk",
-            "text": "I får {facts.team}, der lærer jeres lokaler at kende. Ved sygdom og ferie sætter vi en afløser ind, som arbejder efter den samme plan."
+            "text": "I får {facts.team}, som kender jeres køkken og jeres plan. Er en af dem syg eller på ferie, kommer en afløser, der arbejder efter den samme plan."
           },
           {
             "icon": "phone-20-filled",
-            "title": "Billeder før og efter",
-            "text": "Hvert besøg dokumenteres med billeder før og efter, så I kan se, hvad der er gjort."
+            "title": "Billeder og tider",
+            "text": "I får {facts.documentation}. Så kan I se, hvad der er gjort, uden selv at være der."
           },
           {
             "icon": "sparkle-20-filled",
             "title": "Dybdegående rengøring",
-            "text": "Hovedrengøring fra gulv til loft, for eksempel en gang om året eller efter en ombygning. Ventilationsrens via samarbejdspartner."
+            "text": "Hovedrengøring fra gulv til loft, for eksempel en gang om året eller efter en ombygning."
           }
         ]
       }

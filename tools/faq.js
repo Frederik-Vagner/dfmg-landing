@@ -32,6 +32,14 @@ function fill(text, ctx, where = "_data/faq.json", html = false) {
     return out;
 }
 
+// Every text in a piece of data (a type in _data/segments.json) filled in.
+function fillAll(value, ctx, where) {
+    if (typeof value === "string") return fill(value, ctx, where);
+    if (Array.isArray(value)) return value.map((v) => fillAll(v, ctx, where));
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillAll(v, ctx, where)]));
+    return value;
+}
+
 // The questions one place shows, in its order, with the facts filled in.
 function faqFor(faq, place, ctx) {
     const ids = faq.shownOn[place];
@@ -84,4 +92,4 @@ function validateFaqFile(json, ctx, places = PLACES) {
     if (problems.length) throw new Error("_data/faq.json:\n" + problems.join("\n"));
 }
 
-module.exports = { PLACES, fill, faqFor, validateFaqFile };
+module.exports = { PLACES, fill, fillAll, faqFor, validateFaqFile };

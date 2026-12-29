@@ -58,7 +58,7 @@
           ]
         },
         {
-          "task": "Afstøv inventar og overflader under 1,80m",
+          "task": "Afstøv inventar og overflader under 1,80 m",
           "count": "1",
           "days": [
             "-",
@@ -194,7 +194,7 @@
           ]
         },
         {
-          "task": "Afstøv inventar og overflader under 1,80m",
+          "task": "Afstøv inventar og overflader under 1,80 m",
           "count": "1",
           "days": [
             "-",
@@ -317,7 +317,7 @@
           ]
         },
         {
-          "task": "Aftør spiseborde/loungeborde",
+          "task": "Aftør spiseborde og loungeborde",
           "count": "3",
           "days": [
             "✓",
@@ -382,7 +382,7 @@
           ]
         },
         {
-          "task": "Aftør stole og lamper (<1,80m) og dørkarme",
+          "task": "Aftør dørkarme samt stole og lamper under 1,80 m",
           "count": "1",
           "days": [
             "-",
@@ -505,7 +505,7 @@
           ]
         },
         {
-          "task": "Aftør døre, karme og lamper (<1,80m)",
+          "task": "Aftør døre, karme og lamper under 1,80 m",
           "count": "1",
           "days": [
             "-",

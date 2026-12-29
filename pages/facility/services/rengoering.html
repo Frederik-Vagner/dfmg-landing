@@ -1,7 +1,7 @@
 ---
 layout: base.html
 title: "Erhvervsrengøring i København og omegn | DFMG"
-description: "Kontorrengøring og erhvervsrengøring med faste folk til kontorer, skoler og restauranter. Vi gør rent alle dage kl. 04–22. Fast tilbud inden for 24 timer."
+description: "Erhvervsrengøring med faste folk til kontorer, skoler, restauranter og ejendomme. Vi gør rent alle dage kl. 04–22. Fast tilbud inden for 24 timer."
 scripts:
   - /js/rengoering.js
   - /js/carousel.js
@@ -13,7 +13,7 @@ pageCss:
 {%- from "partials/faq.njk" import faqCards %}
 {#- A link to a customer type's own page, once it has one (_data/segments.json). -#}
 {%- macro more(segments, id) %}{% for s in segments %}{% if s.id == id and s.published %}<p><a href="{{ s | segmentHref }}">Læs mere om {{ s.term }}</a></p>{% endif %}{% endfor %}{% endmacro %}
-{{ pageTop("Erhvervsrengøring i " + facts.area, "Kontorrengøring og rengøring af skoler, restauranter og ejendomme med " + facts.team + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
+{{ pageTop("Erhvervsrengøring i " + facts.area, "Rengøring af kontorer, skoler, restauranter og ejendomme med " + facts.team + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
 
     <!-- Where we clean -->
     <section class="section section--flush-top">

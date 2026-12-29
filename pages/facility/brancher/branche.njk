@@ -13,8 +13,10 @@
 {%- from "partials/page-top.njk" import pageTop, pageSummary %}
 {%- from "partials/card-sections.njk" import cardSections %}
 {%- from "partials/faq.njk" import faqCards %}
-{{ pageTop(segment.h1 | fillFacts(facts, site), segment.intro | fillFacts(facts, site), "Få et fast tilbud", "/pages/facility/kontakt.html", "BRANCHER") }}
-{{ pageSummary(segment.summary, segment.image, segment.imageAlt, "Det gør vi rent", "", "branche-" + segment.id) }}
+{#- Every text of the type with its facts filled in ({facts.area}). -#}
+{%- set segment = segment | fillFacts(facts, site) %}
+{{ pageTop(segment.h1, segment.intro, "Få et fast tilbud", "/pages/facility/kontakt.html", "BRANCHER") }}
+{{ pageSummary(segment.summary, segment.image, segment.imageAlt, "Det tager vi os af", "", "branche-" + segment.id) }}
 
     {%- if segment.plan %}
     {#- Task lists per room, from the example plan (_data/cleaningPlan.json). -#}

@@ -36,7 +36,9 @@
                 <div class="card card--compact">
                     <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
                     <h3>{{ item.title }}</h3>
+                    {%- if item.text %}
                     <p>{{ item.text | fillFacts(facts, site) }}</p>
+                    {%- endif %}
                 </div>
                 {%- endfor %}
             </div>

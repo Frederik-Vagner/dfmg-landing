@@ -7,9 +7,9 @@ const { fillIcons } = require("./tools/icons");
 const { imgWidth, imgHeight } = require("./tools/image-size");
 const { srcset, writeVariants } = require("./tools/responsive");
 const { danishDate, isoDate } = require("./tools/dates");
-const { validateJobsFile, validateSegmentsFile, liveJobs } = require("./tools/schemas");
+const { validateJobsFile, validateSegmentsFile, validateCleaningPlanFile, liveJobs } = require("./tools/schemas");
 const { organisation } = require("./tools/jsonld");
-const { PLACES, fill, faqFor, validateFaqFile } = require("./tools/faq");
+const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -121,13 +121,17 @@ module.exports = function (eleventyConfig) {
   // A published type links to its own page, the others to their card on the
   // Erhvervsrengøring page. Texts there write facts as {facts.area}, like
   // faq.json; fillFacts fills them in.
-  eleventyConfig.on("eleventy.before", () => validateSegmentsFile(readData("segments"), {
-    fill, ctx: { facts: readData("facts"), site: readData("site") }, plan: readData("cleaningPlan"), faq: readData("faq"),
-  }));
+  eleventyConfig.on("eleventy.before", () => {
+    validateCleaningPlanFile(readData("cleaningPlan"));
+    validateSegmentsFile(readData("segments"), {
+      ctx: { facts: readData("facts"), site: readData("site") }, plan: readData("cleaningPlan"), faq: readData("faq"),
+    });
+  });
   eleventyConfig.addFilter("segmentHref", (s) => (s.published
     ? `/pages/facility/brancher/${s.slug}.html`
     : `/pages/facility/services/rengoering.html#${s.id}`));
-  eleventyConfig.addFilter("fillFacts", (text, facts, site) => fill(text, { facts, site }, "_data/segments.json"));
+  // A text, or every text in an object (a whole customer type).
+  eleventyConfig.addFilter("fillFacts", (value, facts, site) => fillAll(value, { facts, site }, "_data (segments.json or jobAreas.json)"));
   eleventyConfig.addFilter("faqFor", (faq, place, facts, site) => faqFor(faq, place, { facts, site }));
 
   // The organisation as structured data, for pages with none of their own
