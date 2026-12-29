@@ -1,0 +1,97 @@
+---js
+{
+  // One page per published customer type; the text is in _data/segments.json.
+  pagination: {
+    data: "segments",
+    size: 1,
+    alias: "segment",
+    addAllPagesToCollections: true, // else only the first is in the sitemap
+    before: function (list) { return list.filter(function (s) { return s.published; }); },
+  },
+}
+---
+{%- from "partials/page-top.njk" import pageTop, pageSummary %}
+{%- from "partials/card-sections.njk" import cardSections %}
+{%- from "partials/faq.njk" import faqCards %}
+{{ pageTop(segment.h1 | fillFacts(facts, site), segment.intro | fillFacts(facts, site), "Få et fast tilbud", "/pages/facility/kontakt.html", "BRANCHER") }}
+{{ pageSummary(segment.summary, segment.image, segment.imageAlt, "Det gør vi rent", "", "branche-" + segment.id) }}
+
+    {%- if segment.plan %}
+    {#- Task lists per room, from the example plan (_data/cleaningPlan.json). -#}
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">{{ segment.plan.title }}</h2>
+                <p class="body intro__text">{{ segment.plan.text }}</p>
+            </div>
+            <div class="grid grid--3">
+                {%- for room in segment.plan.rooms %}
+                <div class="card card--compact">
+                    <h3>{{ room.name }}</h3>
+                    <ul class="checklist checklist--success checklist--compact">
+                        {%- for source in cleaningPlan.rooms %}
+                        {%- if source.id == room.from %}
+                        {%- for t in source.tasks %}
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ t.task }}</li>
+                        {%- endfor %}
+                        {%- endif %}
+                        {%- endfor %}
+                    </ul>
+                </div>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+    {%- endif %}
+{{ cardSections(segment.sections, services, facts, site) }}
+{{ faqCards(faq | faqFor(segment.slug, facts, site)) }}
+
+    {%- if segment.services %}
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Det kan I også få</h2>
+            </div>
+            <div class="grid grid--3">
+                {%- for item in services | pickServices(segment.services) %}
+                <a href="/pages/facility/services/{{ item.slug }}.html" class="card card--compact card--lift">
+                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.short }}</p>
+                </a>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+    {%- endif %}
+
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Andre brancher</h2>
+            </div>
+            <div class="grid grid--3-over-2">
+                {%- for other in segments %}
+                {%- if other.id != segment.id %}
+                <a href="{{ other | segmentHref }}" class="card card--compact card--lift">
+                    <h3>{{ other.name }}</h3>
+                    <p>{{ other.short }}</p>
+                </a>
+                {%- endif %}
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2 class="cta__title">Få et fast tilbud på {{ segment.term }}</h2>
+                <p class="cta__text">Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}. Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Få et fast tilbud</a>
+                    <a href="/pages/facility/services/rengoering.html" class="btn btn--ghost btn--md">Se erhvervsrengøring</a>
+                </div>
+            </div>
+        </div>
+    </section>

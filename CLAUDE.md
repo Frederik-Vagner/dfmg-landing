@@ -33,7 +33,7 @@ You may edit:
 - `images/**`: add new files only
 - `tools/photo-candidates.json`
 
-Read only: `_data/site.json`, `_data/facts.json`, `_data/authors.json` and `_data/services.json`. A change to any of them is a separate PR that says so in its title, and Frederik makes it.
+Read only: `_data/site.json`, `_data/facts.json`, `_data/authors.json`, `_data/services.json`, `_data/segments.json` and `_data/cleaningPlan.json`. A change to any of them is a separate PR that says so in its title, and Frederik makes it.
 
 Never add a page. The only new files are articles, cases and images.
 
@@ -82,7 +82,7 @@ Never delete or rename images, pages or articles. A removal is a request in the 
 
 **Job:** `npm run new -- job "<id>"` adds an entry to `_data/jobs.json` with `published: false`. Fill in every field from the task, then set `published: true`. Each published job gets its own page with Google's job data, so `datePosted` and `employmentType` must be right. To close a job, set `published: false` (or `validThrough` to the last day); never delete it. The open decisions in the facility brief (driving licence, plumbing and electrical work) stay as they are.
 
-**Questions and answers:** `_data/faq.json` holds every question once. `items` is the question and its answer; `shownOn` lists which questions a place shows and in what order: `kontakt` (the contact page, which also gives them to search engines), `rengoering`, `vinduespudsning` and `chat` (the chat bubble). Write facts as `{facts.area}`, `{site.phoneDisplay}` or `{facts.team|capitalize}`, never typed out; the build fails on one that does not exist, on a question shown nowhere and on a `TODO`. Change the wording there, not in the pages.
+**Questions and answers:** `_data/faq.json` holds every question once. `items` is the question and its answer; `shownOn` lists which questions a place shows and in what order: `kontakt` (the contact page, which also gives them to search engines), `rengoering`, `vinduespudsning`, `chat` (the chat bubble) and the customer pages by their slug (`kontorrengoering`, `restaurantrengoering`). Write facts as `{facts.area}`, `{site.phoneDisplay}` or `{facts.team|capitalize}`, never typed out; the build fails on one that does not exist, on a question shown nowhere and on a `TODO`. Change the wording there, not in the pages.
 
 ## Images
 

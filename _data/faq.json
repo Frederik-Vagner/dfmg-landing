@@ -1,5 +1,5 @@
 {
-  "//": "Every question and answer on the facility side, written once. items: the question and its answer; shownOn: which questions a place shows, in that order (kontakt = the contact page, which also gives them to search engines as FAQPage; rengoering and vinduespudsning = the service pages; chat = the chat bubble). Facts are written {facts.area}, {site.phoneDisplay} or {facts.team|capitalize} and filled in from _data/facts.json and _data/site.json; the build fails on one that does not exist. Checked by tools/faq.js when the build starts.",
+  "//": "Every question and answer on the facility side, written once. items: the question and its answer; shownOn: which questions a place shows, in that order (kontakt = the contact page, which also gives them to search engines as FAQPage; rengoering and vinduespudsning = the service pages; kontorrengoering and restaurantrengoering = the customer pages, by their slug in _data/segments.json; chat = the chat bubble). Facts are written {facts.area}, {site.phoneDisplay} or {facts.team|capitalize} and filled in from _data/facts.json and _data/site.json; the build fails on one that does not exist. Checked by tools/faq.js when the build starts.",
   "items": {
     "omraader": {
       "question": "Hvilke områder dækker I?",
@@ -108,6 +108,22 @@
       "start",
       "kunder",
       "pris"
+    ],
+    "kontorrengoering": [
+      "pris",
+      "start",
+      "hvem",
+      "tider",
+      "rengoeringsmidler",
+      "forsikring"
+    ],
+    "restaurantrengoering": [
+      "pris",
+      "start",
+      "tider",
+      "hovedrengoering",
+      "miljoe",
+      "forsikring"
     ]
   }
 }

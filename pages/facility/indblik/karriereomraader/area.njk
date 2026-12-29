@@ -8,6 +8,7 @@ pagination:
 ---
 {%- from "partials/page-top.njk" import pageTop, pageSummary %}
 {%- from "partials/job-card.njk" import jobCard %}
+{%- from "partials/card-sections.njk" import cardSections %}
 {%- set openJobs = liveJobs | jobsInArea(area, jobAreas) %}
 {%- if openJobs.length %}
 {{ pageTop("Arbejd med " + (area.title | lower), area.text, "Se ledige job", "#ledige-job", "KARRIEREOMRÅDER") }}
@@ -16,41 +17,7 @@ pagination:
 {%- endif %}
 {{ pageSummary(area.tasks, area.image, area.imageAlt, "Det laver du", area.suits, "omraade-" + area.id) }}
 
-    {%- for section in area.sections %}
-    <section class="section">
-        <div class="container">
-            <div class="intro intro--spaced">
-                <h2 class="title">{{ section.title }}</h2>
-                <p class="body intro__text">{{ section.text }}</p>
-            </div>
-
-            {%- if section.services %}
-            {#- The services, from the one list (_data/services.json). -#}
-            <div class="grid grid--3">
-                {%- for item in services %}
-                {%- if not item.bundle %}
-                <a href="/pages/facility/services/{{ item.slug }}.html" class="card card--compact card--lift">
-                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
-                    <h3>{{ item.name }}</h3>
-                    <p>{{ item.short }}</p>
-                </a>
-                {%- endif %}
-                {%- endfor %}
-            </div>
-            {%- else %}
-            <div class="grid {% if section.cards.length == 4 %}grid--4{% elif section.cards.length == 5 %}grid--3-over-2{% else %}grid--3{% endif %}">
-                {%- for item in section.cards %}
-                <div class="card card--compact">
-                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
-                    <h3>{{ item.title }}</h3>
-                    <p>{{ item.text }}</p>
-                </div>
-                {%- endfor %}
-            </div>
-            {%- endif %}
-        </div>
-    </section>
-    {%- endfor %}
+{{ cardSections(area.sections, services, facts, site) }}
 
     <section class="section">
         <div class="container">

@@ -131,4 +131,52 @@ function validateJobsFile(json) {
 const liveJobs = (json, today = new Date().toISOString().slice(0, 10)) =>
     json.jobs.filter((j) => j.published && (!j.validThrough || j.validThrough >= today));
 
-module.exports = { validateArticle, validateJobsFile, liveJobs };
+// ------------------------------------------------------------ segments.json
+// The customer types (offices, restaurants …). Every type is in the menu; a
+// published one has a page of its own (pages/facility/brancher/branche.njk),
+// an unpublished one links to its card on the Erhvervsrengøring page.
+
+const card = z.strictObject({ icon: z.string().regex(/^[a-z0-9-]+$/), title: text(2, 60), text: text(10, 300) });
+const segment = z.strictObject({
+    // The anchor on services/rengoering.html (#kontorer) and the photo slot.
+    id: z.string().regex(/^[a-z]+$/),
+    name: text(2, 40),
+    short: text(5, 80),
+    published: z.boolean(),
+    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
+    // The search word, lower case: "kontorrengøring".
+    term: text(3, 40).optional(),
+    updated: isoDay.optional(),
+    title: text(1, 65).optional(),
+    description: text(70, 160).optional(),
+    h1: text(3, 80).optional(),
+    intro: text(20, 300).optional(),
+    summary: z.array(text(2, 80)).min(3).max(7).optional(),
+    image: localImage.optional(),
+    imageAlt: text(1, 200).optional(),
+    // Task lists from _data/cleaningPlan.json: `from` is a room's id there.
+    plan: z.strictObject({ title: text(2, 60), text: text(10, 300), rooms: z.array(z.strictObject({ from: z.string(), name: text(2, 40) })).min(1) }).optional(),
+    sections: z.array(z.strictObject({ title: text(2, 60), text: text(10, 300).optional(), cards: z.array(card).min(2).max(6) })).optional(),
+    services: z.array(z.enum(SERVICE_SLUGS)).max(3).optional(),
+});
+const PUBLISHED_NEEDS = ["slug", "term", "updated", "title", "description", "h1", "intro", "summary", "image", "imageAlt", "sections"];
+
+// fill: tools/faq.js (facts written as {facts.area}); plan and faq are the
+// parsed _data files a published type points into.
+function validateSegmentsFile(json, { fill, ctx, plan, faq }) {
+    const result = z.array(segment).safeParse(json);
+    if (!result.success) throw new Error("_data/segments.json:\n" + z.prettifyError(result.error));
+    const problems = [];
+    for (const s of json.filter((x) => x.published)) {
+        for (const k of PUBLISHED_NEEDS) if (s[k] === undefined) problems.push(`✖ ${s.id}: a published type needs "${k}"`);
+        for (const room of (s.plan || { rooms: [] }).rooms) {
+            if (!plan.rooms.some((r) => r.id === room.from)) problems.push(`✖ ${s.id}: _data/cleaningPlan.json has no room "${room.from}"`);
+        }
+        if (s.slug && !faq.shownOn[s.slug]) problems.push(`✖ ${s.id}: _data/faq.json has no shownOn.${s.slug}`);
+        const texts = [s.h1, s.intro, ...(s.sections || []).flatMap((x) => [x.text, ...x.cards.map((c) => c.text)])].filter(Boolean);
+        for (const t of texts) try { fill(t, ctx, "_data/segments.json"); } catch (e) { problems.push("✖ " + e.message); }
+    }
+    if (problems.length) throw new Error("_data/segments.json:\n" + problems.join("\n"));
+}
+
+module.exports = { validateArticle, validateJobsFile, validateSegmentsFile, liveJobs };

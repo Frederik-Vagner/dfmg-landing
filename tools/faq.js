@@ -9,16 +9,17 @@ const { z } = require("zod");
 
 const TOKEN = /\{(facts|site)\.([\w.]+)(\|capitalize)?\}/g;
 
-// "Vi dækker {facts.area}." -> "Vi dækker København og omegn."
-function fill(text, ctx) {
+// "Vi dækker {facts.area}." -> "Vi dækker København og omegn." `where`
+// names the file in the error (other data files use the same tokens).
+function fill(text, ctx, where = "_data/faq.json") {
     const out = text.replace(TOKEN, (token, root, key, capitalize) => {
         const value = key.split(".").reduce((o, k) => (o == null ? undefined : o[k]), ctx[root]);
         const usable = typeof value === "string" || typeof value === "number" || Array.isArray(value);
-        if (!usable) throw new Error(`_data/faq.json: ${token} is not a value in _data/${root}.json`);
+        if (!usable) throw new Error(`${where}: ${token} is not a value in _data/${root}.json`);
         const s = Array.isArray(value) ? value.join(", ") : String(value);
         return capitalize ? s.charAt(0).toUpperCase() + s.slice(1) : s;
     });
-    if (/\{\{|\{\s*(facts|site)\b/.test(out)) throw new Error(`_data/faq.json: write facts as {facts.area}, not as "${out.match(/\{[^}]*\}?/)[0]}"`);
+    if (/\{\{|\{\s*(facts|site)\b/.test(out)) throw new Error(`${where}: write facts as {facts.area}, not as "${out.match(/\{[^}]*\}?/)[0]}"`);
     return out;
 }
 

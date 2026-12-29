@@ -7,9 +7,9 @@ const { fillIcons } = require("./tools/icons");
 const { imgWidth, imgHeight } = require("./tools/image-size");
 const { srcset, writeVariants } = require("./tools/responsive");
 const { danishDate, isoDate } = require("./tools/dates");
-const { validateJobsFile, liveJobs } = require("./tools/schemas");
+const { validateJobsFile, validateSegmentsFile, liveJobs } = require("./tools/schemas");
 const { organisation } = require("./tools/jsonld");
-const { faqFor, validateFaqFile } = require("./tools/faq");
+const { fill, faqFor, validateFaqFile } = require("./tools/faq");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -115,6 +115,17 @@ module.exports = function (eleventyConfig) {
   // its questions with the facts filled in.
   const readData = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, "_data", name + ".json"), "utf8"));
   eleventyConfig.on("eleventy.before", () => validateFaqFile(readData("faq"), { facts: readData("facts"), site: readData("site") }));
+  // Customer types (_data/segments.json): checked before anything renders.
+  // A published type links to its own page, the others to their card on the
+  // Erhvervsrengøring page. Texts there write facts as {facts.area}, like
+  // faq.json; fillFacts fills them in.
+  eleventyConfig.on("eleventy.before", () => validateSegmentsFile(readData("segments"), {
+    fill, ctx: { facts: readData("facts"), site: readData("site") }, plan: readData("cleaningPlan"), faq: readData("faq"),
+  }));
+  eleventyConfig.addFilter("segmentHref", (s) => (s.published
+    ? `/pages/facility/brancher/${s.slug}.html`
+    : `/pages/facility/services/rengoering.html#${s.id}`));
+  eleventyConfig.addFilter("fillFacts", (text, facts, site) => fill(text, { facts, site }, "_data/segments.json"));
   eleventyConfig.addFilter("faqFor", (faq, place, facts, site) => faqFor(faq, place, { facts, site }));
 
   // The organisation as structured data, for pages with none of their own
