@@ -1,4 +1,6 @@
-<header class="header">
+{#- Marks a menu item that opens a dropdown; css/header.css turns it when open. -#}
+{%- set chevron %}<svg class="nav__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>{% endset -%}
+<header class="header header--light">
     <div class="header__inner">
         <!-- Logo -->
         <a href="/" class="logo">
@@ -6,46 +8,101 @@
             <span>DFMG</span>
         </a>
         
-        <!-- Desktop Navigation with dropdowns -->
+        <!-- Desktop menu. The top items only open their dropdown (js/components.js);
+             the pages are links inside it. -->
         <nav class="nav">
             <div class="nav__item">
-                <a href="/pages/facility/services/services.html">Services</a>
-                <div class="dropdown">
-                    <a href="/pages/facility/services/rengoering.html"><strong>Erhvervsrengøring</strong><small>Kontorer, skoler, restauranter og eventlokaler</small></a>
-                    <a href="/pages/facility/services/ejendomsservice.html"><strong>Ejendomsservice</strong><small>Vedligeholdelse af trapper, opgange og elevatorer</small></a>
-                    <a href="/pages/facility/services/handyman.html"><strong>Handyman services</strong><small>Reparationer, vedligeholdelse og møbelmontering</small></a>
-                    <a href="/pages/facility/services/produkter.html"><strong>Supplies & produkter</strong><small>Hygiejneprodukter og office supplies</small></a>
-                    <a href="/pages/facility/services/picoline.html"><strong>Piccoline ordning</strong><small>Mindre administrative opgaver og specialopgaver</small></a>
-                    <a href="/pages/facility/services/vinduespudsning.html"><strong>Vinduespolering</strong><small>Professionel vinduespolering indvendig og udvendig</small></a>
+                <button type="button" class="nav__trigger" aria-expanded="false">Vores løsninger{{ chevron | safe }}</button>
+                <!-- Tabs: js/components.js switches them on click and arrow keys -->
+                <div class="dropdown dropdown--tabs">
+                    <div class="menu-tabs" role="tablist" aria-label="Vores løsninger">
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-services" aria-controls="menu-panel-services" aria-selected="true">Vores løsninger</button>
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-delivery" aria-controls="menu-panel-delivery" aria-selected="false" tabindex="-1">Sådan leverer vi</button>
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-sectors" aria-controls="menu-panel-sectors" aria-selected="false" tabindex="-1">Brancher</button>
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-services" aria-labelledby="menu-tab-services">
+                        <a href="/pages/facility/services/rengoering.html"><strong>Erhvervsrengøring</strong><small>Kontorer, skoler, restauranter og eventlokaler</small></a>
+                        <a href="/pages/facility/services/ejendomsservice.html"><strong>Ejendomsservice</strong><small>Vedligeholdelse af trapper, opgange og elevatorer</small></a>
+                        <a href="/pages/facility/services/handyman.html"><strong>Pedel- og håndværkerservice</strong><small>Reparationer, vedligeholdelse og møbelmontering</small></a>
+                        <a href="/pages/facility/services/produkter.html"><strong>Supplies & produkter</strong><small>Hygiejneprodukter og office supplies</small></a>
+                        <a href="/pages/facility/services/picoline.html"><strong>Piccoline ordning</strong><small>Mindre administrative opgaver og specialopgaver</small></a>
+                        <a href="/pages/facility/services/vinduespudsning.html"><strong>Vinduespudsning</strong><small>Professionel vinduespolering indvendig og udvendig</small></a>
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-delivery" aria-labelledby="menu-tab-delivery" hidden>
+                        <a href="/pages/facility/saadan-arbejder-vi.html"><strong>Sådan arbejder vi</strong><small>En fast plan, billeder før og efter og én kontakt, der svarer</small></a>
+                        <a href="/pages/facility/services/facility.html"><strong>Samlet aftale</strong><small>Rengøring, vinduer, ejendomsservice og små reparationer i én aftale</small></a>
+                        <a href="/pages/facility/services/facility.html#enkelte-services"><strong>Enkelte services</strong><small>Start med det, I har brug for nu, og byg på senere</small></a>
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-sectors" aria-labelledby="menu-tab-sectors" hidden>
+                        <a href="/pages/facility/services/rengoering.html#kontorer"><strong>Kontorer</strong><small>Kontorlokaler, mødelokaler, køkken og toiletter</small></a>
+                        <a href="/pages/facility/services/rengoering.html#kontorfaellesskaber"><strong>Kontorfællesskaber</strong><small>Delte arbejdsområder, mødelokaler og lounge</small></a>
+                        <a href="/pages/facility/services/rengoering.html#skoler"><strong>Skoler & institutioner</strong><small>Klasselokaler, kantiner og fællesområder</small></a>
+                        <a href="/pages/facility/services/rengoering.html#restauranter"><strong>Restauranter & caféer</strong><small>Køkkener, spiseområder og toiletter</small></a>
+                        <a href="/pages/facility/services/rengoering.html#eventlokationer"><strong>Eventlokationer</strong><small>Rengøring før og efter arrangementer</small></a>
+                        <a href="/pages/facility/services/rengoering.html#ejendomme"><strong>Ejendomme</strong><small>Fællesarealer, opgange og elevatorer</small></a>
+                    </div>
                 </div>
             </div>
             
             <div class="nav__item">
-                <a href="/pages/facility/saadan-arbejder-vi.html">Sådan arbejder vi</a>
+                <button type="button" class="nav__trigger" aria-expanded="false">Karriere hos DFMG{{ chevron | safe }}</button>
+                <div class="dropdown dropdown--tabs">
+                    <div class="menu-tabs" role="tablist" aria-label="Karriere hos DFMG">
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-join" aria-controls="menu-panel-join" aria-selected="true">Bliv en del af DFMG</button>
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-areas" aria-controls="menu-panel-areas" aria-selected="false" tabindex="-1">Karriereområder</button>
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-jobs" aria-controls="menu-panel-jobs" aria-selected="false" tabindex="-1">Ledige job</button>
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-join" aria-labelledby="menu-tab-join">
+                        <a href="/pages/facility/indblik/hvorfor-dfmg.html"><strong>Hvorfor arbejde hos DFMG?</strong><small>Løn, vilkår og hverdag</small></a>
+                        <a href="/pages/facility/indblik/hvorfor-dfmg.html#mennesker"><strong>Mennesker først</strong><small>Sådan støtter vi dem, der arbejder her</small></a>
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-areas" aria-labelledby="menu-tab-areas" hidden>
+                        {%- for area in jobAreas %}
+                        <a href="/pages/facility/indblik/karriereomraader/{{ area.id }}.html"><strong>{{ area.title }}</strong><small>{{ area.short }}</small></a>
+                        {%- endfor %}
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-jobs" aria-labelledby="menu-tab-jobs" hidden>
+                        <a href="/pages/facility/indblik/soeg-job.html"><strong>Søg job her</strong><small>Se alle ledige job, og send din ansøgning</small></a>
+                    </div>
+                </div>
             </div>
 
             <div class="nav__item">
-                <a href="/pages/facility/sustainability/sustainability.html">Bæredygtighed</a>
+                <button type="button" class="nav__trigger" aria-expanded="false">ESG{{ chevron | safe }}</button>
                 <div class="dropdown">
-                    <a href="/pages/facility/sustainability/klima.html"><strong>Miljø & klima</strong><small>Grøn omstilling, CO2-reduktion og miljøvenlige produkter</small></a>
-                    <a href="/pages/facility/sustainability/social.html"><strong>Social bæredygtighed</strong><small>Inklusion, lokalsamfund engagement og medarbejdervelfærd</small></a>
+                    <a href="/pages/facility/sustainability/klima.html"><strong>Miljø & klima</strong><small>Svanemærkede produkter, sortering og genbrug</small></a>
+                    <a href="/pages/facility/sustainability/social.html"><strong>Social bæredygtighed</strong><small>Udvikling, relationer og fair arbejdsvilkår</small></a>
                     <a href="/pages/facility/sustainability/governance.html"><strong>Governance</strong><small>Etiske værdier, transparens og ansvarlig virksomhedsledelse</small></a>
                 </div>
             </div>
             
             <div class="nav__item">
-                <a href="/pages/facility/indblik/indblik.html">Indblik</a>
+                <button type="button" class="nav__trigger" aria-expanded="false">Nyheder{{ chevron | safe }}</button>
                 <div class="dropdown">
-                    <a href="/pages/facility/indblik/om.html"><strong>Om DFMG</strong><small>Vores værdier og langsigtede mål</small></a>
-                    <a href="/pages/facility/indblik/nyheder.html"><strong>Nyheder & artikler</strong><small>Indsigt, bæredygtighed, innovation og branchenyheder</small></a>
+                    <a href="/pages/facility/indblik/nyheder.html"><strong>Nyheder</strong><small>Artikler og gode råd om rengøring og facility</small></a>
                 </div>
             </div>
 
             <div class="nav__item">
-                <a href="/pages/facility/kontakt.html">Kontakt</a>
+                <button type="button" class="nav__trigger" aria-expanded="false">Om DFMG{{ chevron | safe }}</button>
+                <div class="dropdown dropdown--tabs">
+                    <div class="menu-tabs" role="tablist" aria-label="Om DFMG">
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-about" aria-controls="menu-panel-about" aria-selected="true">Om DFMG</button>
+                        <button type="button" class="menu-tabs__tab" role="tab" id="menu-tab-organisation" aria-controls="menu-panel-organisation" aria-selected="false" tabindex="-1">Organisation</button>
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-about" aria-labelledby="menu-tab-about">
+                        <a href="/pages/facility/indblik/hvem-er-vi.html"><strong>Hvem er vi</strong><small>Hvorfor vi startede, og hvad vi tror på</small></a>
+                        <a href="/pages/facility/indblik/indblik.html"><strong>Vores forretning</strong><small>Hvad vi gør, for hvem, og hvad I kan regne med</small></a>
+                    </div>
+                    <div class="dropdown__panel" role="tabpanel" id="menu-panel-organisation" aria-labelledby="menu-tab-organisation" hidden>
+                        <a href="/pages/facility/indblik/om.html#ledelse"><strong>Ledelse</strong><small>Hvem der har ansvaret</small></a>
+                        <a href="/pages/facility/indblik/om.html#medarbejdere"><strong>Medarbejdere</strong><small>Holdet, I møder i hverdagen</small></a>
+                        <a href="/pages/facility/saadan-arbejder-vi.html#samarbejdspartnere"><strong>Samarbejdspartnere</strong><small>Opgaver, vi løser via partnere, med én kontakt til jer</small></a>
+                    </div>
+                </div>
             </div>
-            <a href="tel:{{ site.phone }}" class="nav__phone">{{ site.phoneDisplay }}</a>
-            <a href="/pages/facility/prisberegner.html" class="nav__cta">Prisberegner</a>
+
+            <a href="/pages/facility/kontakt.html" class="nav__cta">Kontakt os</a>
         </nav>
         
         <!-- Mobile menu: js/components.js toggles it and closes it on Escape -->
@@ -55,33 +112,60 @@
 
         <nav class="mobile-nav" id="mobile-nav" aria-label="Mobilnavigation">
             <div class="mobile-nav__group">
-                <div class="mobile-nav__label">Services</div>
-                <a href="/pages/facility/services/services.html">Alle services</a>
+                <div class="mobile-nav__label">Vores løsninger</div>
                 <a href="/pages/facility/services/rengoering.html">Erhvervsrengøring</a>
                 <a href="/pages/facility/services/ejendomsservice.html">Ejendomsservice</a>
-                <a href="/pages/facility/services/handyman.html">Handyman</a>
+                <a href="/pages/facility/services/handyman.html">Pedel- og håndværkerservice</a>
                 <a href="/pages/facility/services/produkter.html">Supplies & produkter</a>
                 <a href="/pages/facility/services/picoline.html">Piccoline ordning</a>
-                <a href="/pages/facility/services/vinduespudsning.html">Vinduespolering</a>
+                <a href="/pages/facility/services/vinduespudsning.html">Vinduespudsning</a>
             </div>
             <div class="mobile-nav__group">
-                <div class="mobile-nav__label">Bæredygtighed</div>
-                <a href="/pages/facility/sustainability/sustainability.html">Oversigt</a>
+                <div class="mobile-nav__label">Sådan leverer vi</div>
+                <a href="/pages/facility/saadan-arbejder-vi.html">Sådan arbejder vi</a>
+                <a href="/pages/facility/services/facility.html">Samlet aftale</a>
+                <a href="/pages/facility/services/facility.html#enkelte-services">Enkelte services</a>
+            </div>
+            <div class="mobile-nav__group">
+                <div class="mobile-nav__label">Brancher</div>
+                <a href="/pages/facility/services/rengoering.html#kontorer">Kontorer</a>
+                <a href="/pages/facility/services/rengoering.html#kontorfaellesskaber">Kontorfællesskaber</a>
+                <a href="/pages/facility/services/rengoering.html#skoler">Skoler & institutioner</a>
+                <a href="/pages/facility/services/rengoering.html#restauranter">Restauranter & caféer</a>
+                <a href="/pages/facility/services/rengoering.html#eventlokationer">Eventlokationer</a>
+                <a href="/pages/facility/services/rengoering.html#ejendomme">Ejendomme</a>
+            </div>
+            <div class="mobile-nav__group">
+                <div class="mobile-nav__label">Karriere hos DFMG</div>
+                <a href="/pages/facility/indblik/soeg-job.html">Søg job her</a>
+                {%- for area in jobAreas %}
+                <a href="/pages/facility/indblik/karriereomraader/{{ area.id }}.html">{{ area.title }}</a>
+                {%- endfor %}
+                <a href="/pages/facility/indblik/hvorfor-dfmg.html">Hvorfor arbejde hos DFMG?</a>
+                <a href="/pages/facility/indblik/hvorfor-dfmg.html#mennesker">Mennesker først</a>
+            </div>
+            <div class="mobile-nav__group">
+                <div class="mobile-nav__label">ESG</div>
                 <a href="/pages/facility/sustainability/klima.html">Miljø & klima</a>
                 <a href="/pages/facility/sustainability/social.html">Social bæredygtighed</a>
                 <a href="/pages/facility/sustainability/governance.html">Governance</a>
             </div>
             <div class="mobile-nav__group">
-                <div class="mobile-nav__label">Indblik</div>
-                <a href="/pages/facility/indblik/indblik.html">Oversigt</a>
-                <a href="/pages/facility/indblik/om.html">Om DFMG</a>
-                <a href="/pages/facility/indblik/nyheder.html">Nyheder & artikler</a>
+                <a href="/pages/facility/indblik/nyheder.html">Nyheder</a>
             </div>
             <div class="mobile-nav__group">
-                <a href="/pages/facility/saadan-arbejder-vi.html">Sådan arbejder vi</a>
-                <a href="/pages/facility/kontakt.html" class="mobile-nav__highlight">Kontakt</a>
-                <a href="/pages/facility/prisberegner.html" class="mobile-nav__highlight">Prisberegner</a>
-                <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+                <div class="mobile-nav__label">Om DFMG</div>
+                <a href="/pages/facility/indblik/hvem-er-vi.html">Hvem er vi</a>
+                <a href="/pages/facility/indblik/indblik.html">Vores forretning</a>
+            </div>
+            <div class="mobile-nav__group">
+                <div class="mobile-nav__label">Organisation</div>
+                <a href="/pages/facility/indblik/om.html#ledelse">Ledelse</a>
+                <a href="/pages/facility/indblik/om.html#medarbejdere">Medarbejdere</a>
+                <a href="/pages/facility/saadan-arbejder-vi.html#samarbejdspartnere">Samarbejdspartnere</a>
+            </div>
+            <div class="mobile-nav__group">
+                <a href="/pages/facility/kontakt.html" class="mobile-nav__highlight">Kontakt os</a>
             </div>
         </nav>
     </div>

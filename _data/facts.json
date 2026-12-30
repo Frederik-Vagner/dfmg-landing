@@ -30,7 +30,7 @@
   "criminalRecordCheck": "alle medarbejdere tjekkes med straffeattest, før de starter",
   "ecoLabel": "næsten alle vores produkter er svanemærkede",
   "siteVisitAlways": false,
-  "quoteBasis": "prisberegneren og en samtale",
+  "quoteBasis": "en snak i telefonen",
   "team": "faste folk",
   "documentation": "billeder og tider fra hvert besøg via kundeportalen eller en rapport på e-mail, som I foretrækker",
   "supplies": "hygiejneprodukter fyldes op ved besøgene efter behov og på bestilling",
@@ -41,10 +41,10 @@
     "criminalRecordCheck": "Frederik, 2026-12-01: every employee is checked before starting",
     "ecoLabel": "Frederik, 2026-12-01: \"næsten alle\", never \"alle\"",
     "siteVisitAlways": "Frederik, 2026-12-01: a site visit is not always needed; never promise one",
-    "quoteBasis": "Frederik, 2026-12-01: a fixed quote can be given from the calculator and a call (quoteTime unchanged)",
+    "quoteBasis": "Frederik, 2026-12-01: a fixed quote can be given from a call (quoteTime unchanged). 2026-12-28: the site no longer sends people to the calculator",
     "team": "Frederik, 2026-12-01: \"faste folk\" as a rule; never \"always the same people\"",
     "documentation": "Frederik, 2026-12-01: photos and times via the client portal or an email report, as the client prefers",
     "supplies": "Frederik, 2026-12-01: part of the agreement; refilled at the visits as needed, and on request",
-    "jobsNeedDrivingLicence": "Frederik, 2026-12-01: no driving licence needed (car-free)"
+    "jobsNeedDrivingLicence": "Frederik, 2026-12-01: no driving licence needed"
   }
 }

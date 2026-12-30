@@ -1,83 +1,46 @@
 ---
 layout: base.html
-title: "Få et fast tilbud på rengøring | DFMG"
-description: "Send en forespørgsel eller ring hverdage 8–16. Vi ringer tilbage samme dag og giver et fast tilbud inden for 24 timer."
+title: "Få et fast tilbud på rengøring: kontakt DFMG"
+description: "Skriv til os, eller ring hverdage 8–16. Vi ringer tilbage samme dag og giver et fast tilbud inden for 24 timer."
 scripts:
   - /js/kontakt.js
 ---
 
-    <!-- Main Content -->
-        <!-- Contact Form Section -->
+    <!-- Page heading -->
         <section class="section first">
             <div class="container">
-                <div class="row row--wide row--top">
-                    <div>
-                        <h1>Få et fast tilbud</h1>
-                        <p>Fortæl os om jeres lokaler og behov. Tilbuddet er gratis og uforpligtende.</p>
+                <h1>Kontakt DFMG</h1>
+                <p>Skriv eller ring, så hjælper vi jer videre. Vi tager telefonen {{ facts.phoneHours }} og ringer tilbage {{ facts.callback }}.</p>
+            </div>
+        </section>
 
-                        <h2 class="heading heading--md">Det sker der nu</h2>
-                        <ol class="checklist checklist--success checklist--muted checklist--spaced">
-                            <li><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon> Vi ringer tilbage {{ facts.callback }} ({{ facts.phoneHours }}) og spørger ind til det, vi mangler.</li>
-                            <li><iconify-icon icon="fluent:document-20-filled" inline></iconify-icon> I får et fast tilbud {{ facts.quoteTime }}. Det kan ofte gives ud fra {{ facts.quoteBasis }}, så et møde er ikke altid nødvendigt.</li>
-                            <li><iconify-icon icon="fluent:calendar-20-filled" inline></iconify-icon> Siger I ja, starter vi typisk om {{ facts.startTime }}.</li>
-                        </ol>
-
-                        <p>Vil I hellere ringe? Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
-                        <div class="cluster">
-                            <a href="tel:{{ site.phone }}" class="btn btn--secondary btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Ring til os</a>
-                            <a href="/pages/facility/prisberegner.html" class="btn btn--ghost btn--md">Beregn pris først</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-form">
-                        <h2 class="intro">Send en forespørgsel</h2>
-                        <form action="{{ site.formEndpoint if isProduction else '#preview' }}" method="POST">
-                        <!-- Hidden fields for Formspree -->
-                        <input type="hidden" name="_subject" value="Ny henvendelse fra DFMG hjemmeside">
-                        <input type="hidden" name="_next" value="https://dfmg.dk/pages/facility/tak.html">
-                            <div class="form-group">
-                                <div class="custom-dropdown">
-                                    <div class="dropdown-selected" data-action="toggle-dropdown" role="button" tabindex="0" aria-expanded="false">
-                                        <span id="selected-text">Hvilke services drejer det sig om?</span>
-                                        <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                                    </div>
-                                    <div class="dropdown-options" id="dropdown-options" hidden>
-                                        <label><input type="checkbox" name="services[]" value="erhvervsrengoring"> Erhvervsrengøring</label>
-                                        <label><input type="checkbox" name="services[]" value="ejendomsservice"> Ejendomsservice</label>
-                                        <label><input type="checkbox" name="services[]" value="handyman"> Handyman services</label>
-                                        <label><input type="checkbox" name="services[]" value="supplies"> Supplies & produkter</label>
-                                        <label><input type="checkbox" name="services[]" value="piccoline"> Piccoline-ordning</label>
-                                        <label><input type="checkbox" name="services[]" value="vinduespolering"> Vinduespolering</label>
-                                        <label><input type="checkbox" name="services[]" value="facility-management"> Komplet facility service</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label class="form-label" for="kontakt-company">Virksomhed</label>
-                                    <input type="text" id="kontakt-company" name="company" placeholder="Jeres virksomhed" class="form-input" autocomplete="organization" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="kontakt-name">Navn</label>
-                                    <input type="text" id="kontakt-name" name="name" placeholder="Dit navn" class="form-input" autocomplete="name" required>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="kontakt-email">E-mail</label>
-                                <input type="email" id="kontakt-email" name="email" placeholder="Din e-mail" class="form-input" autocomplete="email" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="kontakt-phone">Telefonnummer</label>
-                                <input type="tel" id="kontakt-phone" name="phone" placeholder="12 34 56 78" class="form-input" autocomplete="tel" pattern="[0-9 \(\)\+\-]{7,20}" title="Telefonnummer, fx 12 34 56 78" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="kontakt-message">Jeres behov</label>
-                                <textarea id="kontakt-message" name="message" placeholder="Hvilke lokaler, hvor mange m² og hvor ofte?" class="form-textarea" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn--success btn--md btn--full">Send forespørgsel</button>
-                        </form>
-                    </div>
+        <!-- Company details -->
+        <section class="section section--flush-top">
+            <div class="container">
+                <div class="intro intro--start">
+                    <div class="subtitle subtitle--bold intro__eyebrow intro__eyebrow--primary">ADRESSE</div>
+                    <h2 class="heading heading--lg heading--bold">{{ site.legalName }}</h2>
                 </div>
+                <address class="contact-info">
+                    {{ site.address | replace(", ", "<br>") | safe }}<br>
+                    Tlf. <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a><br>
+                    <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+                    <a href="{{ site.cvrUrl }}" target="_blank" rel="noopener">CVR {{ site.cvr }}</a>
+                </address>
+            </div>
+        </section>
+
+        <!-- Direct lines: each opens an email with its subject filled in -->
+        <section class="section section--flush-top">
+            <div class="container">
+                <h2 class="heading heading--lg heading--bold">Skriv direkte til os</h2>
+                <ul class="contact-links">
+                    <li><a href="mailto:{{ site.email }}?subject=Tilbud">Tilbud og salg</a></li>
+                    <li><a href="mailto:{{ site.financeEmail }}?subject=Bogholderi">Bogholderi</a></li>
+                    <li><a href="mailto:{{ site.financeEmail }}?subject=Løn">Løn (for medarbejdere)</a></li>
+                    <li><a href="mailto:{{ site.email }}?subject=Karriere (job)">Karriere (job)</a></li>
+                    <li><a href="mailto:{{ site.email }}?subject=Leverandør og samarbejde">Leverandører og samarbejde</a></li>
+                </ul>
             </div>
         </section>
 
@@ -85,7 +48,7 @@ scripts:
         <section class="section">
             <div class="container">
                 <div class="intro">
-                    <h2 class="heading heading--lg">Ofte stillede spørgsmål</h2>
+                    <h2 class="heading heading--lg heading--bold">Ofte stillede spørgsmål</h2>
                 </div>
 
                 <div class="faq-accordion grid grid--2 grid--loose">
@@ -199,58 +162,6 @@ scripts:
                             <div class="faq-answer">
                                 <p>I får én fast kontaktperson fra start. I kan altid ringe på {{ site.phoneDisplay }}, {{ facts.phoneHours }}, og vi ringer tilbage {{ facts.callback }}.</p>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Career Section -->
-        <section class="section">
-            <div class="container">
-                <div class="intro">
-                    <h3>Karriere</h3>
-                    <p class="body">Søger du job hos DFMG? Bliv en del af et professionelt facility service team</p>
-                </div>
-
-                <div class="row row--wide row--top">
-                    <div>
-                        <h3>Søger du job?</h3>
-                        <p>Hvis du er interesseret i et job hos DFMG, kan du kontakte os direkte eller se vores ledige stillinger for at finde den rigtige mulighed.</p>
-
-                        <ul class="checklist checklist--success checklist--muted checklist--spaced">
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Konkurrencedygtige løn- og ansættelsesvilkår</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Mulighed for faglig og personlig udvikling</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Stærkt fællesskab og teamwork</li>
-                            <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fleksible arbejdstider</li>
-                        </ul>
-
-                        <div class="cluster">
-                            <a href="mailto:{{ site.email }}?subject=Uopfordret ansøgning" class="btn btn--primary btn--md">
-                                Kontakt os
-                            </a>
-                            <a href="/pages/facility/indblik/jobs.html" class="btn btn--secondary btn--md">
-                                Se ledige stillinger
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="intro intro--end">
-                        <h3>Partnerskab & samarbejde</h3>
-                        <p>Vi søger samarbejdspartnere til at udvide vores servicetilbud og løse større facility management projekter sammen.</p>
-
-                        <ul class="tick-list">
-                            <li class="tick-list__item">VVS-installatører</li>
-                            <li class="tick-list__item">Elektriker-firmaer</li>
-                            <li class="tick-list__item">Professionel vinduespolering</li>
-                            <li class="tick-list__item">Logistik og transport</li>
-                            <li class="tick-list__item tick-list__item--no">Erhvervsrengøring</li>
-                        </ul>
-
-                        <div>
-                            <a href="mailto:{{ site.email }}?subject=Partnerskab og samarbejde" class="btn btn--primary btn--md">
-                                Kontakt os
-                            </a>
                         </div>
                     </div>
                 </div>

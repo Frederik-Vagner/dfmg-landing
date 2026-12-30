@@ -1,0 +1,107 @@
+---
+layout: base.html
+title: "Hvorfor arbejde hos DFMG? Løn, vilkår og hverdag | DFMG"
+description: "Hvad kan du regne med som en del af holdet hos DFMG? Læs om åbenhed om løn, faste planer, oplæring, og hvad du skal vide, før du søger."
+---
+
+    <!-- Hero -->
+    <section class="section first">
+        <div class="container">
+            <div class="intro">
+                <div class="subtitle intro__eyebrow">KARRIERE HOS DFMG</div>
+                <h1 class="title">Hvorfor arbejde hos DFMG?</h1>
+                <p class="body intro__text">Du får en fast plan, kolleger, der hjælper, og en ledelse, du kan tale direkte med.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conditions -->
+    <section class="section section--flush-top">
+        <div class="container">
+            {% include "partials/work-conditions.njk" %}
+        </div>
+    </section>
+
+    <!-- People first (the menu links here) -->
+    <section class="section" id="mennesker">
+        <div class="container">
+            <div class="row row--center row--loose">
+                <div>
+                    <h2 class="title">Mennesker først</h2>
+                    <p>Hos os er du et menneske, ikke et nummer. Vi har forskellige baggrunde, og vi ser på, hvad du kan, og hvad du gerne vil lære.</p>
+                    <p>Du bliver sat ind i vores produkter og procedurer og ved, hvad der skal gøres på hvert besøg. Så kan du bruge kræfterne på at gøre det godt i stedet for at gætte.</p>
+                </div>
+                <div class="portrait-frame">
+                    <img class="cover-image" src="/images/sustainability/rengoeringshold-stue.webp" width="{{ "/images/sustainability/rengoeringshold-stue.webp" | imgWidth }}" height="{{ "/images/sustainability/rengoeringshold-stue.webp" | imgHeight }}" alt="Tre kolleger i røde overalls med støvsugere og mopper i en lys stue" loading="lazy" decoding="async" data-photo-slot="hvorfor-mennesker">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth -->
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Hvad vil du videre til?</h2>
+                <p class="body intro__text">Vi spørger, og vi hjælper, hvor vi kan</p>
+            </div>
+
+            <div class="grid grid--3">
+                <div class="card card--compact">
+                    <iconify-icon icon="fluent:people-20-filled" inline class="card__icon"></iconify-icon>
+                    <h3>Plads til studiet</h3>
+                    <p>Vil du læse ved siden af arbejdet, støtter vi dig i det.</p>
+                </div>
+                <div class="card card--compact">
+                    <iconify-icon icon="fluent:data-trending-20-filled" inline class="card__icon"></iconify-icon>
+                    <h3>Nye opgaver</h3>
+                    <p>Facility service er mere end rengøring. Er der noget andet, du gerne vil prøve, så sig til.</p>
+                </div>
+                <div class="card card--compact">
+                    <iconify-icon icon="fluent:rocket-20-filled" inline class="card__icon"></iconify-icon>
+                    <h3>Din egen virksomhed</h3>
+                    <p>Drømmer du om at starte for dig selv en dag, hjælper vi gerne med at komme i gang.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before applying -->
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">Godt at vide, før du søger</h2>
+            </div>
+
+            <div class="row">
+                <div class="card card--compact card--accent-left card--accent-primary">
+                    <h3>Hvor og hvornår</h3>
+                    <p>Vi arbejder i {{ facts.area }} og gør rent {{ facts.cleaningHours }}. I opslaget kan du se, om jobbet er fuldtid eller deltid.</p>
+                </div>
+
+                <div class="card card--compact card--accent-left card--accent-primary">
+                    <h3>Straffeattest</h3>
+                    <p>{{ facts.criminalRecordCheck | capitalize }}.</p>
+                </div>
+
+                <div class="card card--compact card--accent-left card--accent-primary">
+                    <h3>Sådan søger du</h3>
+                    <p>Vælg et job, og send din ansøgning på mail. Er der ikke et opslag, der passer til dig, kan du søge uopfordret.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2 class="cta__title">Vil du være en del af holdet?</h2>
+                <p class="cta__text">Se, hvad du kan arbejde med, eller gå direkte til de ledige job.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/indblik/soeg-job.html" class="btn btn--success btn--md">Søg job her</a>
+                    <a href="/pages/facility/indblik/karriereomraader.html" class="btn btn--ghost btn--md">Karriereområder</a>
+                </div>
+            </div>
+        </div>
+    </section>

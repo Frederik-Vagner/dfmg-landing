@@ -1,155 +1,84 @@
 ---
 layout: base.html
-title: "Om DFMG: facility service i København | DFMG"
-description: "DFMG er en facility service-virksomhed i København og omegn, grundlagt i 2024. Mød folkene bag, og læs hvordan vi arbejder."
+title: "Vores organisation: medarbejdere og ledelse | DFMG"
+description: "Mød holdet bag DFMG: medarbejderne, der løser opgaverne hos jer, og ledelsen, der har ansvaret for facility service i København og omegn."
 ---
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="section first">
         <div class="container">
-            <div class="row">
+            <div class="intro">
+                <div class="subtitle intro__eyebrow">OM DFMG</div>
+                <h1 class="title">Vores organisation</h1>
+                <p class="body intro__text">DFMG er et hold, der løser opgaverne sammen: medarbejderne ude hos jer, ledelsen bag dem og samarbejdspartnere til det, der kræver en specialist.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employees -->
+    <section class="section section--flush-top" id="medarbejdere">
+        <div class="container">
+            <div class="row row--center row--loose">
                 <div>
-                    <div class="subtitle">OM DFMG</div>
-                    <h1 class="title">Hvem står bag DFMG</h1>
-                    <div class="body body--muted">Hej, jeg hedder Frederik Vagner Pedersen og jeg er den administrerende direktør og grundlægger af DFMG. Jeg startede DFMG for at levere rengøring og facility service, der bliver gjort på samme måde hver gang, og hvor I altid ved, hvem I skal ringe til.</div>
-                    <div class="body body--muted">Derfor kombinerer DFMG faste rutiner med personlig opmærksomhed.</div>
+                    <h2 class="title">Medarbejdere</h2>
+                    <p>Det er medarbejderne, I møder i hverdagen. De har klare retningslinjer og ved, hvad der skal gøres på hvert besøg, så de kan bruge kræfterne på god service i stedet for at gætte.</p>
+                    <ul class="checklist checklist--success">
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ facts.team | capitalize }} på jeres opgave</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ facts.criminalRecordCheck | capitalize }}</li>
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Alle bliver sat ind i vores produkter og procedurer</li>
+                    </ul>
                 </div>
-                <div class="portrait-frame">
-                    <img src="/images/people/frederik.webp" width="1760" height="1800" alt="Frederik Vagner Pedersen, grundlægger og administrerende direktør i DFMG" class="cover-image" loading="lazy" decoding="async">
+                <div>
+                    <div class="photos-grid">
+                        <div class="photo">
+                            <img src="/images/people/diya.webp" alt="Diya - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/frederik.webp" alt="Frederik - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/raman.webp" alt="Raman - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/vishwas3.webp" alt="Vishwas - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo">
+                            <img src="/images/people/Anjal.webp" alt="Anjal - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                        <div class="photo photo--bottom">
+                            <img src="/images/people/pabitra2.webp" alt="Pabitra - DFMG teammedlem" width="640" height="640" loading="lazy" decoding="async">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Personal Story -->
-    <section class="section">
+    <!-- Management -->
+    <section class="section" id="ledelse">
         <div class="container">
             <div class="intro">
-                <h2 class="title">Hvorfor jeg startede DFMG</h2>
-                <div class="body intro__text intro__text--spaced">Fra frustration over ustabil kvalitet til en virksomhed, der gør det samme hver gang</div>
+                <h2 class="title">Ledelse</h2>
+                <p class="body intro__text intro__text--spaced">Ledelsen planlægger arbejdet, følger op på kvaliteten og har ansvaret for aftalen med jer.</p>
             </div>
 
-            <div class="row">
-                <div class="card card--accent-left card--accent-primary">
-                    <h3 class="heading heading--sm">Problemer overalt</h3>
-                    <p>Jeg så hvordan traditionelle facility virksomheder skuffede deres kunder gang på gang. Manglende kommunikation, ustabil kvalitet, og kunder der følte sig glemt efter et par år.</p>
-                    <p>Problemet var sjældent personerne. Det var manglende rutiner.</p>
-                </div>
-
-                <div class="card card--accent-left card--accent-primary">
-                    <h3 class="heading heading--sm">Faste rutiner</h3>
-                    <p>Derfor planlægger vi hvert besøg på forhånd, giver medarbejderne en fast rækkefølge at arbejde i og dokumenterer hvert besøg med billeder og tider.</p>
-                    <p>Det giver mig overskud til at koncentrere mig om relationer og kvalitet.</p>
-                </div>
-
-                <div class="card card--accent-left card--accent-primary">
-                    <h3 class="heading heading--sm">Mennesker først</h3>
-                    <p>DFMG blev grundlagt på princippet om, at service handler om mennesker. Rutinerne er der for at gøre os bedre, ikke for at erstatte den menneskelige kontakt.</p>
-                    <p>Det er derfor I altid taler med mig personligt, og mine medarbejdere behandles som mennesker, ikke numre.</p>
-                </div>
+            <div class="card card--compact card--center card--accent-top card--accent-primary">
+                <h3>Frederik Vagner Pedersen</h3>
+                <p>Administrerende direktør</p>
             </div>
         </div>
     </section>
 
-    <!-- Team Philosophy -->
+    <!-- CTA -->
     <section class="section">
         <div class="container">
-            <div class="row card card--primary">
-                <div>
-                    <h3>Teamet bag kvaliteten</h3>
-                    <p>Mine medarbejdere er ikke bare rengøringspersonale. De er professionelle serviceteknikere.</p>
-                    <p>De har klare retningslinjer og ved, hvad der skal gøres på hvert besøg, så de kan bruge kræfterne på at levere god service i stedet for at gætte.</p>
+            <div class="cta">
+                <h2 class="cta__title">Lad os tage en snak</h2>
+                <p class="cta__text">Fortæl os om jeres lokaler og jeres behov, eller se de ledige job, hvis du vil være en del af holdet.</p>
+                <div class="cluster cluster--center">
+                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Kontakt os</a>
+                    <a href="/pages/facility/indblik/soeg-job.html" class="btn btn--ghost btn--md">Søg job her</a>
                 </div>
-                {# Talrækken fjernet: tallene var ikke målt. Sæt den ind igen med dokumenterede tal. #}
-            </div>
-        </div>
-    </section>
-
-    <!-- Values -->
-    <section class="section">
-        <div class="container">
-            <div class="intro">
-                <h2 class="title">Hvad vi tror på</h2>
-                <div class="body intro__text intro__text--spaced">De principper der styrer alt vi gør</div>
-            </div>
-
-            <div class="row">
-                <div class="card card--compact card--center card--accent-top card--accent-success">
-                    <div>
-                        <iconify-icon icon="fluent:handshake-20-filled" inline></iconify-icon>
-                    </div>
-                    <h3 class="heading heading--sm">Personlige relationer</h3>
-                    <p>I er ikke bare en kontrakt. I er en partner vi bygger et langsigtet forhold med baseret på tillid og gensidig respekt.</p>
-                </div>
-
-                <div class="card card--compact card--center card--accent-top card--accent-success">
-                    <div>
-                        <iconify-icon icon="fluent:data-trending-20-filled" inline></iconify-icon>
-                    </div>
-                    <h3 class="heading heading--sm">Data-drevet kvalitet</h3>
-                    <p>Vi træffer beslutninger baseret på faktiske data, ikke følelser eller gætværk. Det giver bedre service og fair priser.</p>
-                </div>
-
-                <div class="card card--compact card--center card--accent-top card--accent-success">
-                    <div>
-                        <iconify-icon icon="fluent:eye-20-filled" inline></iconify-icon>
-                    </div>
-                    <h3 class="heading heading--sm">Fuldstændig transparens</h3>
-                    <p>Ingen hemmeligheder. I kan se præcis hvad vi laver, hvornår vi laver det, og hvorfor det koster det det gør.</p>
-                </div>
-
-                <div class="card card--compact card--center card--accent-top card--accent-success">
-                    <div>
-                        <iconify-icon icon="fluent:settings-20-filled" inline></iconify-icon>
-                    </div>
-                    <h3 class="heading heading--sm">Systematisk excellence</h3>
-                    <p>Vi overlader intet til tilfældigheder. Systematik og processer sikrer, at I får samme høje kvalitet hver gang.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Philosophy -->
-    <section class="section">
-        <div class="container">
-            <div class="row">
-                <div>
-                    <h2 class="title">Service handler om mennesker</h2>
-                    <div class="body body--muted">Service handler ikke kun om opgaven - det handler om oplevelsen. Det menneskelige smil, samtalen, forståelsen. Det kan ingen robot levere.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Innovation -->
-    <section class="section">
-        <div class="container">
-            <div class="intro">
-                <h2 class="title">Hvad det betyder i praksis</h2>
-                <div class="body intro__text intro__text--spaced">For jer som kunde og for vores medarbejdere</div>
-            </div>
-
-            <div class="row">
-                <div class="card card--accent-left card--accent-primary">
-                    <h3 class="heading heading--sm">For vores kunder</h3>
-                    <p>Vi ringer tilbage {{ facts.callback }}. Hvert besøg dokumenteres med billeder og tider, kvaliteten er den samme hver gang, og I får et fast tilbud, før vi starter.</p>
-                </div>
-
-                <div class="card card--accent-left card--accent-primary">
-                    <h3 class="heading heading--sm">For vores medarbejdere</h3>
-                    <p>Klare retningslinjer, en fast plan og et arbejdsmiljø, hvor deres indsats bliver set og anerkendt.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Personal CTA -->
-    <section class="section">
-        <div class="container">
-            <div class="intro card card--primary">
-                <h3>Lad os tage en snak</h3>
-                <p>Jeg tager alle møder personligt, fordi jeg tror på at lære jer at kende før vi begynder at arbejde sammen. Ingen salgspres, ingen standardpitch - bare en ærlig samtale om jeres behov.</p>
-                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Book et møde med mig</a>
             </div>
         </div>
     </section>

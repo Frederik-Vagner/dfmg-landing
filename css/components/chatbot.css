@@ -30,9 +30,11 @@
     border-radius: var(--radius-circle);
 }
 
+/* --bottom-bar is the height of a page's own bar at the bottom of the screen
+   (.filter-section in forms.css); the widget floats above it. */
 .chatbot {
     position: fixed;
-    bottom: 30px;
+    bottom: calc(30px + var(--bottom-bar, 0px));
     right: 30px;
     z-index: var(--z-chat);
     font-family: 'Montserrat', 'Montserrat Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -61,10 +63,11 @@
 
 .chatbot__popup {
     position: fixed;
-    bottom: 100px;
+    bottom: calc(100px + var(--bottom-bar, 0px));
     right: 30px;
     width: 380px;
     height: 520px;
+    max-height: calc(100dvh - 100px - var(--header-clearance) - var(--bottom-bar, 0px)); /* stays below the header */
     max-width: 90vw;
     background: var(--white);
     border: var(--border-lighter);
@@ -296,7 +299,7 @@
 /* Chat Preview */
 .chat-preview {
     position: fixed;
-    bottom: 95px;
+    bottom: calc(95px + var(--bottom-bar, 0px));
     right: 85px;
     z-index: var(--z-chat-preview);
     opacity: 0;
@@ -354,13 +357,13 @@
     .chatbot__popup {
         width: 320px;
         height: 480px;
-        bottom: 100px;
+        bottom: calc(100px + var(--bottom-bar, 0px));
         right: 20px;
     }
     
     .chat-preview {
         right: 75px;
-        bottom: 85px;
+        bottom: calc(85px + var(--bottom-bar, 0px));
     }
     
     .chat-preview__message {

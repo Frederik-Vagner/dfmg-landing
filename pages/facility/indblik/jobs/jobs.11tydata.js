@@ -1,6 +1,6 @@
 // Data for job.njk: one page per open job (liveJobs, from _data/jobs.json),
 // with the JobPosting data Google reads. Google only reads it on a page for a single
-// job, not on the list in jobs.html. A job that closes (published: false or
+// job, not on the list in soeg-job.html. A job that closes (published: false or
 // past validThrough) loses its page at the next build.
 const jobPosting = (job, data) => {
   const site = data.site;
@@ -35,7 +35,7 @@ const jobPosting = (job, data) => {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Forside", item: site.url + "/" },
-          { "@type": "ListItem", position: 2, name: "Ledige stillinger", item: site.url + "/pages/facility/indblik/jobs.html" },
+          { "@type": "ListItem", position: 2, name: "Ledige stillinger", item: site.url + "/pages/facility/indblik/soeg-job.html" },
           { "@type": "ListItem", position: 3, name: job.title },
         ],
       },

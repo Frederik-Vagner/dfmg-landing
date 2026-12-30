@@ -102,7 +102,6 @@
     --bg-gradient-success: linear-gradient(135deg, var(--success), #16a34a, #15803d);
     --bg-gradient-white: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
     --bg-gradient-charcoal: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-dark) 100%);
-    --bg-gradient-sky: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 50%, white 100%);
     --bg-gradient-red: linear-gradient(135deg, var(--red), #dc2626, #b91c1c);
 
     /* Category Gradients (articles, related content, section accents) */
@@ -110,7 +109,6 @@
     --gradient-innovation: linear-gradient(135deg, var(--primary), #1d4ed8);
     --gradient-insights: linear-gradient(135deg, var(--governance), #7c3aed);
     --gradient-tips: linear-gradient(135deg, var(--amber), #d97706);
-    --gradient-cases: linear-gradient(135deg, var(--red), #dc2626);
     --gradient-cyan: linear-gradient(135deg, var(--cyan), #0891b2);
 
     /* Typography: one scale. Every font-size in the CSS is one of these
@@ -118,9 +116,9 @@
     --text-2xs: 0.625rem;   /* 10px  only the dense mock-ups of our own screens */
     --text-xs: 0.75rem;     /* 12px  badges, labels, fine print */
     --text-sm: 0.875rem;    /* 14px  meta, captions, footer, tables */
-    --text-base: 1rem;      /* 16px  body text, lists, buttons */
+    --text-base: 1rem;      /* 16px  body text, lists, buttons, small card titles */
     --text-lg: 1.125rem;    /* 18px  lead and intro text */
-    --text-xl: 1.25rem;     /* 20px  card titles */
+    --text-xl: 1.25rem;     /* 20px  large card titles */
     --text-2xl: 1.5rem;     /* 24px  h3, sub-sections */
     --text-3xl: 2rem;       /* 32px  large numbers and icons */
     --text-4xl: 2.5rem;     /* 40px  large icons */
@@ -151,7 +149,6 @@
     /* Layout & Spacing */
     --container-width-narrow: 800px;
     --container-width-normal: 1200px;
-    --container-width-wide: 1600px;
 
     /* Spacing: one scale on a 4px rhythm. Every padding, margin and gap in
        the CSS is one of these (or 0, auto, a percentage, an em value, or a
@@ -199,8 +196,13 @@
     --card-bg: var(--white);
     --card-radius: var(--radius-normal);
     --card-shadow: var(--shadow-lg);
+    /* Two sizes: the room inside and the title go together. .card is the large
+       one (full or half width); .card--compact the small one, for cards three
+       or four in a row and for dense lists. */
     --card-padding: var(--space-lg);
+    --card-title: var(--text-xl);
     --card-padding-compact: var(--space-md);
+    --card-title-compact: var(--text-base);
 
     /* Overlays */
     --overlay-dark: rgba(0, 0, 0, 0.4);
@@ -277,12 +279,11 @@
     /* Breakpoints. Media queries cannot read custom properties, so these are
        the values to type, and tools/check-css.js refuses any other:
          768px   phone: (max-width: 768px); the next layout starts at 769px
-                 (min-width: 769px), so no width gets both. Also in
-                 js/sustainability-slider.js.
+                 (min-width: 769px), so no width gets both.
          860px   narrow desktop header (769px-860px)
          1024px  tablet
          1100px  four-up step and card rows become two by two
-         1200px  three-up job and slide rows become two-up
+         1200px  three-up job rows become two-up
          1440px  widest slide content steps down */
 
     /* Stacking order. One list, lowest first, so a new layer is placed by
@@ -296,9 +297,8 @@
     /* Across the page: */
     --z-dropdown: 100;      /* nav dropdowns, the kontakt service picker */
     --z-chat-preview: 900;  /* the chat teaser bubble, under the chat itself */
-    --z-sticky: 1000;       /* sticky filter bar, slide navigation */
+    --z-sticky: 1000;       /* sticky filter bar */
     --z-chat: 1000;         /* support widget (ties with sticky; it comes later in the page) */
-    --z-floater: 9000;      /* floating "Prisberegner" button */
     --z-header: 10000;      /* the fixed header and its mobile menu */
     --z-toast: 10050;       /* notifications: they appear top right, where the
                                header is, so they must sit above it */

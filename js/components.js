@@ -22,7 +22,10 @@ if (window.DFMG && window.DFMG.preview) {
 
 function initComponents() {
     initMobileMenu();
+    initMenuTriggers();
+    initMenuTabs();
     initClickableKeyboard();
+    initCurrentYear();
 
     // The chatbot markup is only present on facility pages.
     if (document.getElementById('chatbotButton')) {
@@ -68,8 +71,84 @@ function initMobileMenu() {
     });
 }
 
-// Some controls are <div>s with click handlers (FAQ rows, tabs, the kontakt
-// service picker). They carry role="button" and tabindex="0" in the markup;
+// The copyright year in the footer is the year of the build. Without a new
+// build after New Year it would be last year's, so set it here as well.
+function initCurrentYear() {
+    document.querySelectorAll('[data-current-year]').forEach(el => {
+        el.textContent = String(new Date().getFullYear());
+    });
+}
+
+// The top items of the facility menu are buttons that open their dropdown on
+// a click, a tap, Enter or Space. A second click closes it, and so do Escape, a
+// click elsewhere, a link in the dropdown, and the focus leaving it.
+function initMenuTriggers() {
+    const triggers = Array.from(document.querySelectorAll('.nav__trigger'));
+    if (!triggers.length) return;
+
+    function setOpen(trigger, open) {
+        trigger.parentElement.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+    }
+    const closeAll = (except) => triggers.forEach(t => { if (t !== except) setOpen(t, false); });
+
+    triggers.forEach(trigger => {
+        const item = trigger.parentElement;
+        trigger.addEventListener('click', () => {
+            closeAll(trigger);
+            setOpen(trigger, trigger.getAttribute('aria-expanded') !== 'true');
+        });
+        // A link can go to a place on the same page, so close the menu here.
+        item.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(trigger, false); });
+        item.addEventListener('focusout', (e) => {
+            if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(trigger, false);
+        });
+    });
+
+    // On the document: Safari does not move the focus to a button you click.
+    document.addEventListener('keydown', (e) => {
+        const open = triggers.find(t => t.getAttribute('aria-expanded') === 'true');
+        if (e.key !== 'Escape' || !open) return;
+        setOpen(open, false);
+        open.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!triggers.some(t => t.parentElement.contains(e.target))) closeAll();
+    });
+}
+
+// Tabs inside a dropdown of the desktop menu (facility header).
+// They switch on click, Enter and the arrow keys.
+function initMenuTabs() {
+    document.querySelectorAll('.menu-tabs').forEach(list => {
+        const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+
+        function select(tab) {
+            tabs.forEach(t => {
+                const on = t === tab;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+            });
+        }
+
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => select(tab));
+            tab.addEventListener('keydown', (e) => {
+                const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                if (!step) return;
+                e.preventDefault();
+                const next = tabs[(i + step + tabs.length) % tabs.length];
+                select(next);
+                next.focus();
+            });
+        });
+    });
+}
+
+// Some controls are <div>s with click handlers (FAQ rows, tabs).
+// They carry role="button" and tabindex="0" in the markup;
 // this makes Enter and Space press them like a real button, and keeps
 // aria-expanded in step with the open/active class the click handler sets.
 function initClickableKeyboard() {

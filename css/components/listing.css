@@ -1,0 +1,75 @@
+/* ========================================
+   LISTING
+   A search row, the number of results and one card per result.
+   Used by: soeg-job.html, and the job cards on the career area pages
+   ======================================== */
+
+
+@layer components {
+
+/* The text field takes the room the two menus leave. */
+.listing-search {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.listing-search :is(input, select) {
+    height: 48px;
+    background: var(--white);
+    color: var(--charcoal);
+}
+
+.listing-count {
+    margin: var(--space-lg) 0;
+    text-align: center;
+    color: var(--gray-light);
+}
+
+.listing-count strong {
+    display: block;
+    font-size: var(--heading-1);
+    line-height: var(--leading-tight);
+    color: var(--charcoal);
+}
+
+.listing-empty {
+    text-align: center;
+}
+
+a.listing {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+}
+
+a.listing[hidden] {
+    display: none;
+}
+
+.listing__area {
+    margin-bottom: var(--space-2xs);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--primary-text);
+}
+
+.listing__date {
+    margin-top: auto;
+    padding-top: var(--space-md);
+    font-size: var(--text-sm);
+    text-align: end;
+    color: var(--gray-light);
+}
+
+@media (min-width: 769px) {
+    .listing-search {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+}
+
+}

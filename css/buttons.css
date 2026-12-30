@@ -130,15 +130,6 @@
     display: block;
 }
 
-/* ── Floater (fixed-position CTA) ── */
-.floater {
-    position: fixed;
-    bottom: var(--space-md);
-    left: var(--space-md);
-    z-index: var(--z-floater);
-    box-shadow: var(--shadow-lg);
-}
-
 /* ── Share Buttons ── */
 .share-buttons {
     display: flex;

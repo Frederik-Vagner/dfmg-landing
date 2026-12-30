@@ -11,7 +11,7 @@ excerpt: "Lær hvordan detaljeret dokumentation og kunde-specifikke instrukser e
 
 Forestil jer at have en ny medarbejder der aldrig har været på jeres lokation før. På 20 minutter skal denne person levere samme kvalitet som jeres erfarne, faste medarbejder. Umuligt? Ikke med Location Guides.
 
-Hos DFMG er Location Guides vores hemmelige våben til at sikre konsistent kvalitet, uanset hvilken medarbejder der udfører arbejdet. Lad mig vise jer hvordan det fungerer.
+Hos DFMG er Location Guides vores hemmelige våben til at sikre konsistent kvalitet, uanset hvilken medarbejder der udfører arbejdet. Sådan fungerer det.
 
 ## Hvad er en Location Guide?
 
@@ -48,13 +48,13 @@ Hvad sker der når den erfarne medarbejder bliver syg, skifter job eller bare ha
 
 ## Sådan skaber vi Location Guides
 
-### Fase 1: deep dive walkthrough
+### Fase 1: vi lærer stedet at kende
 
-Før vi påbegynder service på en ny lokation, gennemfører jeg personligt en detaljeret walkthrough:
+Før vi starter på en ny lokation, samler vi det, medarbejderne skal vide. Når der er brug for det, går vi stedet igennem sammen med jer:
 
-- **60-90 minutter** sammen med jeres facilities ansvarlige
-- **Lokale for lokale** gennemgang af alle områder
-- **Hundredvis af billeder** der dokumenterer status og særlige forhold
+- **Jeres ønsker**, og hvem vi skal tale med
+- **Lokale for lokale:** hvad der skal gøres, og i hvilken rækkefølge
+- **Billeder** der dokumenterer status og særlige forhold
 - **Noter til alt** der er anderledes eller særligt
 
 ### Fase 2: edge case discovery

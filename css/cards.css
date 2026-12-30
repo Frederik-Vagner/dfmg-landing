@@ -7,6 +7,7 @@
 /* Base card: one look everywhere. A component adds layout and content
    styles; its look comes from these tokens and the modifiers below. */
 .card {
+    --card-title-size: var(--card-title);
     position: relative;
     /* A card is a light surface: dark text even inside a dark section. */
     color: var(--charcoal);
@@ -16,8 +17,9 @@
     box-shadow: var(--card-shadow);
 }
 
-/* Smaller cards in dense grids */
+/* The small card: three or four in a row, or a dense list */
 .card--compact {
+    --card-title-size: var(--card-title-compact);
     padding: var(--card-padding-compact);
 }
 
@@ -96,14 +98,9 @@
     border: 1px solid var(--border-on-dark);
 }
 
-/* Coloured cards: the brand gradient with white text */
+/* A coloured card: the brand gradient with white text */
 .card--primary {
     background: var(--bg-gradient-primary);
-    color: var(--white);
-}
-
-.card--success {
-    background: var(--bg-gradient-success);
     color: var(--white);
 }
 
@@ -149,8 +146,7 @@
 .card--glass,
 .card--glass p,
 .card--glass .checklist > li,
-.card--primary p,
-.card--success p {
+.card--primary p {
     color: inherit;
 }
 
@@ -158,9 +154,28 @@
     margin-bottom: 0;
 }
 
-/* A heading in a card is a card title: one step below a section's h3.
-   :where() keeps this at h3's own weight, so a card's title class wins. */
-:where(.card) h3 {
+/* An h2 or h3 in a card is its title: the card's size sets the title's size,
+   whatever the heading level. On the facility pages a title has no size class
+   of its own (tools/check-css.js, cardScheme). The platform pages still use
+   .heading--sm and .card__title; :where() lets those win. */
+:where(.card) :is(h2, h3) {
+    font-size: var(--card-title-size);
+}
+
+/* An icon in a card's title stands beside it. Only titles without a class:
+   the platform's .card__title and .heading titles set their own. */
+.card :is(h2, h3):not([class]):has(> iconify-icon) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+}
+
+.card--center :is(h2, h3):not([class]):has(> iconify-icon) {
+    justify-content: center;
+}
+
+.card :is(h2, h3):not([class]) > iconify-icon {
+    flex: none;
     font-size: var(--text-xl);
 }
 
@@ -180,75 +195,44 @@
 
 /* Card variant modifiers */
 
-/* Overlay card variant (for carousel items) */
-.card--overlay {
-    padding: 0;
-    width: 386px;
-    flex-shrink: 0;
-    height: 520px;
+/* Media card variant: photo, logo, title, text, and a foot that lines up across
+   the row. The title's link covers the whole card. */
+.card--media {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    position: relative;
+    padding: 0;
     overflow: hidden;
-    cursor: pointer;
+}
+
+.card--media .article-title a {
+    color: inherit;
     text-decoration: none;
 }
 
-.card--overlay img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: var(--z-bg);
-}
-
-.card--overlay::after {
+.card--media .article-title a::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--overlay-dark);
-    z-index: var(--z-overlay);
+    inset: 0;
+    border-radius: var(--card-radius);
 }
 
-.card--overlay h3,
-.card--overlay p {
-    position: relative;
-    z-index: var(--z-content);
-    margin-bottom: var(--space-2xs);
-    padding: 0 var(--space-md);
-    top: 2rem;
-    text-align: left;
-    color: var(--white);
+.card--media:hover .article-title a {
+    text-decoration: underline;
 }
 
-.card--overlay h3 {
-    margin-bottom: var(--space-xs);
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-medium);
-    min-height: 1.8rem;
+/* The focus ring goes round the card, inside its clipped edge */
+.card--media .article-title a:focus-visible {
+    outline: none;
 }
 
-.card--overlay p {
-    margin: 0 0 var(--space-md) 0;
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-    min-height: 2.66rem;
-}
-
-/* Media card variant */
-.card--media {
-    padding: 0;
-    overflow: hidden;
+.card--media .article-title a:focus-visible::after {
+    outline: 3px solid var(--primary);
+    outline-offset: -3px;
 }
 
 .card--media .article-image {
-    height: 220px;
+    flex-shrink: 0;
+    height: 160px;
     position: relative;
     overflow: hidden;
 }
@@ -260,16 +244,27 @@
 }
 
 .card--media .article-content {
-    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-sm);
     background: none;
     min-height: unset;
 }
 
+/* The small company logo between the photo and the title */
+.card--media .logo-mark {
+    --logo-mark-height: var(--space-md);
+    align-self: flex-start;
+    margin-bottom: var(--space-xs);
+    color: var(--brand-logo);
+}
+
 .card--media .article-excerpt {
     color: var(--gray-light);
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-    margin-bottom: var(--space-md);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    margin-bottom: var(--space-sm);
     padding: 0;
     background: none;
     border-left: none;
@@ -284,7 +279,6 @@
 
 /* Accent card variant (animated top border on hover) */
 .card--hover-line {
-    min-width: 320px;
     position: relative;
     overflow: hidden;
     cursor: pointer;
@@ -305,104 +299,10 @@
     left: 0;
 }
 
-/* Split card variant */
-/* The featured article: one per filter; js/nyheder.js shows the one for the
-   active filter with the hidden attribute (only "all" shows before that). */
-.card--split {
-    padding: 0;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 200px;
-}
-
-.card--split .card__image {
-    background: linear-gradient(135deg, var(--primary), var(--success));
-    position: relative;
-    overflow: hidden;
-}
-
-.card--split .card__body {
-    padding: var(--space-sm);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.card--split .card__meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xl);
-    color: var(--gray-light);
-    font-size: var(--text-sm);
-    justify-content: center;
-    border-top: 1px solid var(--bg-light);
-    padding-top: var(--space-sm);
-}
-
-.card--split .card__time {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    color: var(--gray-light);
-    font-size: var(--text-lg);
-}
-
-.card--split .card__title {
-    font-size: var(--text-2xl);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--leading-tight);
-    margin-bottom: var(--space-xs);
-}
-
-.card--split .card__text {
-    color: var(--gray-light);
-    font-size: var(--text-base);
-    line-height: var(--leading-normal);
-    margin-bottom: var(--space-md);
-}
-
 /* Sidebar card */
-.card--sidebar {
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    padding: var(--space-md);
-    box-shadow: var(--shadow-sm);
-    border: var(--border-light);
-}
-
-.card--sidebar h3 {
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-bold);
-    margin-bottom: var(--space-sm);
-    display: flex;
-    align-items: center;
-    gap: var(--space-2xs);
-}
-
-.card--sidebar h3 iconify-icon {
-    font-size: var(--text-lg);
-}
-
 .card--sidebar ul li {
     margin-bottom: var(--space-2xs);
     line-height: var(--leading-snug);
-}
-
-/* Card content (used inside card--gallery etc.) */
-.card__content {
-    padding: var(--space-md);
-}
-
-.card__content :is(h2, h3, h4) {
-    margin-bottom: var(--space-2xs);
-    font-weight: var(--font-weight-semibold);
-    color: var(--charcoal);
-}
-
-.card__content p {
-    color: var(--gray-light);
-    font-size: var(--text-sm);
 }
 
 /* ── Feature card (icon + title + desc) ── */
@@ -612,28 +512,8 @@ a.card {
     background: linear-gradient(135deg, var(--green-50), var(--emerald-50));
 }
 
-/* ── Quote ── */
-/* A quotation on a glass card: italic, light, a soft blur behind it */
-.card--quote {
-    margin: var(--space-sm) 0;
-    font-style: italic;
-    font-weight: var(--font-weight-light);
-    backdrop-filter: blur(10px);
-    border-color: var(--white-a15);
-}
-
 /* ── Responsive ── */
 @media (max-width: 768px) {
-    .card--hover-line {
-        min-width: 100%;
-    }
-
-    /* Carousel cards keep a fixed pixel width so the track can measure them,
-       but that width is wider than a phone screen, so the card is cut off at
-       the right edge. Cap it at the viewport minus the container gutters. */
-    .card--overlay {
-        width: min(386px, calc(100vw - 40px));
-    }
 
     .card--wide {
         width: min(570px, calc(100vw - 40px));
@@ -653,10 +533,6 @@ a.card {
         padding: var(--space-md);
     }
 
-    .card--split {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
 }
 
 }

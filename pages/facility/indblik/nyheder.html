@@ -1,68 +1,54 @@
 ---
 layout: base.html
-title: "Artikler om rengøring og facility service | DFMG"
+title: "Nyheder om rengøring og facility service | DFMG"
 description: "Råd og indsigt om erhvervsrengøring, facility service og bæredygtighed fra folkene bag DFMG."
 scripts:
   - /js/nyheder.js
-# The article shown at the top for each filter (file name in artikler/).
-featured:
-  all: systematik-vs-talent
-  insights: oejeblikkelige-svar-vs-jeg-vender-tilbage
-  tips: 5-tegn-paa-at-skifte-leverandoer
-  sustainability: 100-procent-bilfri-facility-service
-  innovation: mennesker-vs-robotter-facility-management
-  cases: case-20-procent-omkostningsreduktion-tech-virksomhed
 ---
-{%- from "partials/article-cards.njk" import featuredCard, gridCard %}
+{%- from "partials/article-cards.njk" import gridCard %}
 
     <!-- Page Header -->
     <section class="section first">
         <div class="container">
             <div class="intro">
-                <h1 class="title">Indblik & artikler</h1>
+                <h1 class="title">Nyheder</h1>
                 <div class="body intro__text">Få værdifulde insights om facility management, systematiske processer og de trends der former branchen</div>
             </div>
         </div>
     </section>
 
-    <!-- Filter Section -->
+    <!-- Filters and search: a bar fixed to the bottom of the screen (js/nyheder.js) -->
     <section class="filter-section">
         <div class="container">
             <div class="filter-container">
-                <div class="filter-tabs">
-                    <button type="button" class="tab-button active" data-filter="all" aria-pressed="true">Alle</button>
-                    <button type="button" class="tab-button" data-filter="insights" aria-pressed="false">Indsigt</button>
-                    <button type="button" class="tab-button" data-filter="tips" aria-pressed="false">Tips & tricks</button>
-                    <button type="button" class="tab-button" data-filter="sustainability" aria-pressed="false">Bæredygtighed</button>
-                    <button type="button" class="tab-button" data-filter="innovation" aria-pressed="false">Innovation</button>
-                    <button type="button" class="tab-button" data-filter="cases" aria-pressed="false">Case study</button>
-                </div>
                 <div class="search-bar">
                     <iconify-icon icon="fluent:search-20-filled" inline></iconify-icon>
                     <label class="sr-only" for="searchInput">Søg i artikler</label>
-                    <input type="search" placeholder="Søg i artikler..." id="searchInput">
+                    <input type="search" placeholder="Søg i artikler" id="searchInput">
+                </div>
+                <div class="filter-tabs">
+                    <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">Alle</button>
+                    {%- for key, label in { insights: "Indsigt", tips: "Tips & tricks", sustainability: "Bæredygtighed", innovation: "Innovation", cases: "Case study" } %}
+                    {%- set used = false %}
+                    {%- for article in collections.artikel %}{% if article.data.categoryKey == key %}{% set used = true %}{% endif %}{% endfor %}
+                    {%- if used %}
+                    <button type="button" class="filter-pill" data-filter="{{ key }}" aria-pressed="false">{{ label }}</button>
+                    {%- endif %}
+                    {%- endfor %}
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Main Content -->
-    <section class="main-content">
+    <section class="section section--flush-top">
         <div class="container">
-            <!-- Featured Article -->
-            <div class="featured-section">
-                {%- for slot, slug in featured %}
-                {{ featuredCard(collections.artikel | articleBySlug(slug), slot) }}
-                {%- endfor %}
-            </div>
-
             <!-- Articles Grid -->
             <div>
-                <h2>Alle artikler</h2>
-                <div class="grid grid--3 grid--loose articles-grid" id="articlesGrid">
+                <div class="grid grid--4 articles-grid" id="articlesGrid">
 
                     {%- for article in collections.artikel | newestFirst %}
-                    {{ gridCard(article) }}
+                    {{ gridCard(article, "h2") }}
                     {%- endfor %}
 
                 </div>

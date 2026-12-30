@@ -1,33 +1,18 @@
-<!-- Article Header -->
-<section class="article-header">
+<!-- Article Header: the same top as every other page -->
+<section class="section first">
     <div class="container">
-        <div class="article-header__content">
-            <div class="breadcrumb">
-                <a href="/">Forside</a>
-                <span>›</span>
-                <a href="/pages/facility/indblik/nyheder.html">Indblik</a>
-                <span>›</span>
-                <span>Artikel</span>
-            </div>
-            <div class="badge-inline badge-inline--dark article-header__category">{{ category }}</div>
-            <h1 class="article-title">{{ articleTitle }}</h1>
+        <div class="breadcrumb">
+            <a href="/">Forside</a>
+            <span>›</span>
+            <a href="/pages/facility/indblik/nyheder.html">Nyheder</a>
+            <span>›</span>
+            <span>Artikel</span>
+        </div>
 
-            <div class="article-meta">
-                <div class="meta-item">
-                    <iconify-icon icon="fluent:calendar-20-filled" inline></iconify-icon>
-                    <time datetime="{{ page.date | isoDate }}">{{ page.date | danishDate }}</time>
-                </div>
-                {%- if authorIsPerson %}
-                <div class="meta-item">
-                    <iconify-icon icon="fluent:person-20-filled" inline></iconify-icon>
-                    {{ authorName }}
-                </div>
-                {%- endif %}
-                <div class="meta-item">
-                    <iconify-icon icon="fluent:clock-20-filled" inline></iconify-icon>
-                    {{ readTime }} min læsning
-                </div>
-            </div>
+        <div class="intro">
+            <div class="subtitle intro__eyebrow">{{ category }}</div>
+            <h1 class="title">{{ articleTitle }}</h1>
+            <p class="body intro__text"><time datetime="{{ page.date | isoDate }}">{{ page.date | danishDate }}</time>{% if authorIsPerson %} · {{ authorName }}{% endif %} · {{ readTime }} min læsning</p>
         </div>
     </div>
 </section>

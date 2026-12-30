@@ -211,3 +211,50 @@
   from = "/pages/facility/indblik/teknologi.html"
   to = "/pages/facility/saadan-arbejder-vi.html"
   status = 301
+
+# The ESG overview page repeated its three sub-pages and was removed (Dec 2026,
+# Frederik's decision). Old links and indexed URLs go to the first of them.
+[[redirects]]
+  from = "/pages/facility/sustainability/sustainability"
+  to = "/pages/facility/sustainability/klima.html"
+  status = 301
+
+[[redirects]]
+  from = "/pages/facility/sustainability/sustainability.html"
+  to = "/pages/facility/sustainability/klima.html"
+  status = 301
+
+# The career page was split up (December 2026, Frederik's decision): why work
+# here, the career areas and the open jobs. Old links go to the open jobs.
+[[redirects]]
+  from = "/pages/facility/indblik/jobs"
+  to = "/pages/facility/indblik/soeg-job.html"
+  status = 301
+
+[[redirects]]
+  from = "/pages/facility/indblik/jobs.html"
+  to = "/pages/facility/indblik/soeg-job.html"
+  status = 301
+
+# The services overview was removed (December 2026, Frederik's decision): its
+# photo columns moved to the front page.
+[[redirects]]
+  from = "/pages/facility/services/services"
+  to = "/#loesninger"
+  status = 301
+
+[[redirects]]
+  from = "/pages/facility/services/services.html"
+  to = "/#loesninger"
+  status = 301
+
+# The article about car-free service was removed (December 2026): it is not true.
+[[redirects]]
+  from = "/pages/facility/indblik/artikler/baeredygtighed/100-procent-bilfri-facility-service"
+  to = "/pages/facility/sustainability/klima.html"
+  status = 301
+
+[[redirects]]
+  from = "/pages/facility/indblik/artikler/baeredygtighed/100-procent-bilfri-facility-service.html"
+  to = "/pages/facility/sustainability/klima.html"
+  status = 301

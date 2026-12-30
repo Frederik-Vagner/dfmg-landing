@@ -1,0 +1,47 @@
+{#- The top of a service page and of a career area page, the same on all of
+    them: a name, one paragraph and one button, then a list beside a photo.
+
+    {% from "partials/page-top.njk" import pageTop, pageSummary %}
+    {{ pageTop("Ejendomsservice", "…") }}
+    {{ pageSummary(["Fællesarealer", "…"], "/images/service/janitor.webp", "Mand vasker en trappe") }}
+
+    A page with a component of its own below the top (cards, a carousel) puts
+    that in the place of pageSummary. -#}
+
+{% macro pageTop(name, text, button = "Få et fast tilbud", href = "/pages/facility/kontakt.html", eyebrow = "VORES LØSNINGER") %}
+<section class="section first">
+    <div class="container">
+        <div class="intro">
+            <div class="subtitle intro__eyebrow">{{ eyebrow }}</div>
+            <h1 class="title">{{ name }}</h1>
+            <p class="body intro__text">{{ text }}</p>
+            <div class="cluster cluster--center">
+                <a href="{{ href }}" class="btn btn--success btn--md">{{ button }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endmacro %}
+
+{% macro pageSummary(items, image, alt, heading = "Det tager vi os af", note = "", slot = "") %}
+<section class="section section--flush-top">
+    <div class="container">
+        <div class="row row--center row--loose">
+            <div>
+                <h2 class="title">{{ heading }}</h2>
+                <ul class="checklist checklist--success">
+                    {%- for item in items %}
+                    <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> {{ item }}</li>
+                    {%- endfor %}
+                </ul>
+                {%- if note %}
+                <p><strong>Passer det til dig?</strong> {{ note }}</p>
+                {%- endif %}
+            </div>
+            <div class="portrait-frame">
+                <img class="cover-image" src="{{ image }}" width="{{ image | imgWidth }}" height="{{ image | imgHeight }}" alt="{{ alt }}" fetchpriority="high" decoding="async"{% if slot %} data-photo-slot="{{ slot }}"{% endif %}>
+            </div>
+        </div>
+    </div>
+</section>
+{% endmacro %}

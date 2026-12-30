@@ -17,12 +17,6 @@
     padding: var(--container-padding);
 }
 
-.container-wide {
-    max-width: var(--container-width-wide);
-    margin: 0 auto;
-    padding: var(--container-padding);
-}
-
 /* Sections */
 .section {
     padding: var(--section-padding);
@@ -31,12 +25,16 @@
 
 /* Section Background Variants */
 .section--light    { background: var(--bg-light); }
-.section--sky      { background: var(--bg-gradient-sky); }
 .section--primary  { background: var(--bg-gradient-primary); color: var(--white); }
 .section--charcoal { background: var(--bg-gradient-charcoal); color: var(--white); }
 
-/* A section that runs straight on from the one above or below it */
-.section--flush-top { padding-top: 0; }
+/* A section that runs straight on from the one above it. flow-root keeps the
+   first element's own margin inside: without padding it would slip out of the
+   section and show the page's dark background as a strip. */
+.section--flush-top {
+    display: flow-root;
+    padding-top: 0;
+}
 
 /* ── Hero: a page's first section, at least a screen high, content centred ──
    A minimum, not a fixed height: content taller than the screen used to be
@@ -75,47 +73,9 @@
 }
 
 
-/* ── Section with a diagonal charcoal slab on its right half ── */
-.section--slab {
-    position: relative;
-    overflow: hidden;
-}
-
-.section--slab::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background: var(--bg-gradient-charcoal);
-    transform: skewX(-15deg);
-    /* Skewing from the bottom keeps the slab right of the midline all the way
-       down, so it never reaches the text column on the left. */
-    transform-origin: bottom right;
-    z-index: var(--z-bg);
-}
-
-/* Below 1024px the text column is wider than the light half: no slab. */
-@media (max-width: 1024px) {
-    .section--slab::before {
-        content: none;
-    }
-}
-
-.section--slab > .container {
-    position: relative;
-    z-index: var(--z-overlay);
-}
-
-/* A readable line length: on a slab section it keeps the text on the light side */
+/* A readable line length */
 .measure {
     max-width: 640px;
-}
-
-/* ── Section fading from the light surface to white ── */
-.section--fade {
-    background: linear-gradient(135deg, var(--bg-surface) 0%, var(--white) 100%);
 }
 
 /* ── Hero on a photo: the image, a tint over it, the text above both ── */
@@ -149,30 +109,18 @@
     top: -2.5rem;
 }
 
-/* ── Call to action: a coloured panel with a title, text and buttons ──
-   Charcoal by default, its text in the left two thirds (the empty right third
-   is decoration). --center centres everything on the brand blue or green. */
+/* ── Call to action: the box that closes a page ──
+   One design: a centred title, one paragraph (or numbered steps) and a row of
+   buttons, the green one first. Charcoal; --primary is the platform's blue. */
 .cta {
-    position: relative;
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--space-lg);
-    min-height: 300px;
     padding: var(--space-xl);
-    overflow: hidden;
     border-radius: var(--radius-normal);
     background: var(--bg-gradient-charcoal);
+    text-align: center;
     color: var(--white);
 }
 
-.cta--center {
-    display: block;
-    min-height: 0;
-    text-align: center;
-}
-
 .cta--primary { background: var(--bg-gradient-primary); }
-.cta--success { background: var(--bg-gradient-success); }
 
 .cta__title {
     margin-bottom: var(--space-sm);
@@ -181,16 +129,11 @@
 }
 
 .cta__text {
-    margin-bottom: var(--space-lg);
+    max-width: 600px;
+    margin: 0 auto var(--space-lg);
     font-size: var(--text-lg);
     font-weight: var(--font-weight-light);
     color: var(--text-on-dark);
-}
-
-.cta--center .cta__text {
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 /* The path in numbered steps (Book a demo → Bring your week → paid pilot). */
@@ -226,11 +169,8 @@
     font-weight: var(--font-weight-bold);
 }
 
-/* On a phone the right third squeezed the text into a column a few words
-   wide and the buttons onto three lines each. */
 @media (max-width: 768px) {
     .cta {
-        grid-template-columns: minmax(0, 1fr);
         padding: var(--space-lg);
     }
 }
@@ -354,17 +294,9 @@
    size is its min-content width — without this it refuses to shrink to a
    phone screen and a single long word pushes the whole column off the edge. */
 .section--half > .container,
-.section--half > .container-narrow,
-.section--half > .container-wide {
+.section--half > .container-narrow {
     min-width: 0;
     width: 100%;
-}
-
-/* ── Featured Section ── */
-.featured-section {
-    margin-bottom: var(--space-xl);
-    max-width: 1000px;
-    margin: auto;
 }
 
 /* ── Back-to Section ── */

@@ -28,6 +28,10 @@
 //   headings    in the built pages, a heading may not skip a level (h2 then
 //               h4) and each page has one h1; a heading's size comes from a
 //               class (.heading--sm …), so the level can follow the outline.
+//   cards       on the facility pages, a card's size sets its title's size
+//               (css/cards.css): .card is the large card, .card--compact the
+//               small one. So a title in a card has no size class of its own,
+//               and a card in a grid of three or four is the small one.
 //   page names  classes named after a page instead of the UI element they
 //               are (.job-perk__emoji instead of .display-icon): a class
 //               with a word that is a page's file name under pages/ counts.
@@ -136,9 +140,44 @@ function pageNamedClasses(sourceCss) {
 
 // BEM structure in one built page: elements outside their block and
 // modifiers without their base class. Returns "kind: class" strings.
+const HEADING_SIZE = /^(heading(--\w+)?|title(--\w+)?)$/;
+const DENSE_GRID = ["grid--3", "grid--4", "grid--3-over-2"];
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 function bemProblems(html) {
     const problems = [];
+    walkTags(html, (name, classes, stack) => {
+        const around = new Set(stack.flatMap((e) => e.classes));
+        for (const c of classes) {
+            const base = c.split("--")[0];
+            if (c.includes("--") && !classes.includes(base)) problems.push(`modifier without its base: ${c}`);
+            if (base.includes("__")) {
+                const block = base.split("__")[0];
+                const inBlock = (x) => x === block || x.startsWith(block + "--");
+                if (!classes.some(inBlock) && ![...around].some(inBlock)) problems.push(`element outside its block: ${c}`);
+            }
+        }
+    });
+    return problems;
+}
+
+// The card scheme in one built facility page (see "cards" above).
+function cardProblems(html) {
+    const problems = [];
+    walkTags(html, (name, classes, stack) => {
+        const inCard = [...stack].reverse().find((e) => e.classes.includes("card"));
+        if (/^h[1-6]$/.test(name) && inCard && classes.some((c) => HEADING_SIZE.test(c))) {
+            problems.push(`${name}.${classes.join(".")} sets its own size in a card`);
+        }
+        const parent = stack[stack.length - 1];
+        if (classes.includes("card") && !classes.includes("card--compact") && parent && DENSE_GRID.some((g) => parent.classes.includes(g))) {
+            problems.push(`a large card in ${parent.classes.join(".")}; use card--compact`);
+        }
+    });
+    return problems;
+}
+
+// Calls visit(tag, classes, openAncestors) for every opening tag of a page.
+function walkTags(html, visit) {
     const stack = [];
     html = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<!--[\s\S]*?-->/g, "");
     for (const m of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*)>/g)) {
@@ -151,19 +190,9 @@ function bemProblems(html) {
         }
         const cm = attrs.match(/\sclass\s*=\s*(?:"([^"]*)"|'([^']*)')/);
         const classes = cm ? (cm[1] ?? cm[2]).split(/\s+/).filter(Boolean) : [];
-        const around = new Set(stack.flatMap((e) => e.classes));
-        for (const c of classes) {
-            const base = c.split("--")[0];
-            if (c.includes("--") && !classes.includes(base)) problems.push(`modifier without its base: ${c}`);
-            if (base.includes("__")) {
-                const block = base.split("__")[0];
-                const inBlock = (x) => x === block || x.startsWith(block + "--");
-                if (!classes.some(inBlock) && ![...around].some(inBlock)) problems.push(`element outside its block: ${c}`);
-            }
-        }
+        visit(name, classes, stack);
         if (!VOID.has(name) && !attrs.trim().endsWith("/")) stack.push({ tag: name, classes });
     }
-    return problems;
 }
 
 // Heading outline of one built page: skipped levels and a missing or extra
@@ -261,6 +290,13 @@ function check() {
     const headings = [];
     for (const p of pages) for (const h of headingProblems(p.html)) headings.push(`${rel(p.file).replace(/^_site\//, "")}: ${h}`);
 
+    // --- Card scheme of the built facility pages.
+    const cards = [];
+    for (const p of pages) {
+        const where = rel(p.file).replace(/^_site\//, "");
+        if (!where.startsWith("pages/software/")) for (const c of cardProblems(p.html)) cards.push(`${where}: ${c}`);
+    }
+
     const undefinedClasses = [...used.keys()].filter((c) => !defined.has(c) && !jsWords.has(c)).sort();
     const unusedClasses = [...defined].filter((c) => !used.has(c) && !jsWords.has(c)).sort();
 
@@ -292,6 +328,8 @@ function check() {
         bemStructure: bem.size,
         // Skipped heading levels and pages without exactly one h1.
         headingOutline: headings.length,
+        // Card titles with a size of their own, large cards in dense grids.
+        cardScheme: cards.length,
         inlineStyles: templateTexts.reduce((n, { t }) => n + (t.match(/\sstyle\s*=\s*["']/g) || []).length, 0),
         important: sourceCss.reduce((n, { css }) => n + (css.match(/!important/g) || []).length, 0),
         hardcodedColours: sourceCss
@@ -300,7 +338,7 @@ function check() {
         fontSizeLiterals: sourceCss
             .filter(({ f }) => !f.endsWith(path.join("css", "tokens.css")))
             .reduce((n, { css }) => n + [...css.matchAll(/font-size\s*:\s*([^;}]+)/g)]
-                .filter((m) => !/^var\(--(text-|heading-|icon-)/.test(m[1].trim()) && !/^[\d.]+em$/.test(m[1].trim())).length, 0),
+                .filter((m) => !/^var\(--(text-|heading-|icon-|card-title)/.test(m[1].trim()) && !/^[\d.]+em$/.test(m[1].trim())).length, 0),
         spacingLiterals: sourceCss
             .filter(({ f }) => !f.endsWith(path.join("css", "tokens.css")))
             .reduce((n, { css }) => n + [...css.matchAll(/(?:^|[;{\s])(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z-]+)?\s*:\s*([^;}]+)/g)]
@@ -329,7 +367,7 @@ function check() {
         selectorsInTwoFiles: selectorsInSeveralFiles(sourceCss.filter(({ f }) => f.startsWith(path.join(ROOT, "css")))),
     };
 
-    return { undefinedClasses, unusedClasses, unlayered, counts, used, pageNamed, bem, headings };
+    return { undefinedClasses, unusedClasses, unlayered, counts, used, pageNamed, bem, headings, cards };
 }
 
 function main() {
@@ -377,6 +415,7 @@ function main() {
         if (was !== undefined && v > was) {
             errors.push(`${k} went up from ${was} to ${v}` + (k === "pageNamedClasses" ? ` (${result.pageNamed.join(", ")}); name the class after the element, e.g. .card, .row, .display-icon` : "")
                 + (k === "headingOutline" ? `: ${result.headings.join("; ")}` : "")
+                + (k === "cardScheme" ? `: ${result.cards.slice(0, 12).join("; ")}` : "")
                 + (k === "bemStructure" ? `: ${[...result.bem].map(([b, f]) => `${b} (${[...f][0]})`).join("; ")}` : ""));
         }
         if (was !== undefined && v < was) stale.push(`${k} went down from ${was} to ${v}`);

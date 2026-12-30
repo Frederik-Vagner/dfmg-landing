@@ -4,41 +4,16 @@ title: "Ejendomsservice og trappevask i København | DFMG"
 description: "Opgange, fællesarealer, udendørs områder og vedligehold for ejendomme i København og omegn, gjort efter en fast plan."
 ---
 
-<!-- Hero Section -->
-<section class="section first section--charcoal">
-    <div class="container">
-        <div class="row row--center">
-            <div>
-                <h1 class="title">Ejendomsservice</h1>
-                <p class="body">Professionel vedligeholdelse og pleje af ejendomme, fællesarealer og udendørs områder. Vi sikrer at jeres ejendom altid fremstår velholdt og indbydende.</p>
-
-                {# Talrækken fjernet: tallene var ikke målt. Sæt den ind igen med dokumenterede tal. #}
-
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/prisberegner.html" class="btn btn--success btn--md">
-                        <iconify-icon icon="fluent:calculator-20-filled" inline></iconify-icon>
-                        Få tilbud
-                    </a>
-                    <a href="#services" class="btn btn--ghost btn--md">
-                        <iconify-icon icon="fluent:arrow-down-20-filled" inline></iconify-icon>
-                        Se services
-                    </a>
-                </div>
-            </div>
-
-            <div>
-                <div class="grid grid--2 grid--tight">
-                    <div class="card card--success card--compact">Tag & Tagrender</div>
-                    <div class="card card--success card--compact">Fællesarealer</div>
-                    <div class="card card--success card--compact">Trappeopgange</div>
-                    <div class="card card--success card--compact">Elevatorer</div>
-                    <div class="card card--success card--compact">Indgange & Lobby</div>
-                    <div class="card card--success card--compact">Udendørs områder</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+{%- from "partials/page-top.njk" import pageTop, pageSummary %}
+{{ pageTop("Ejendomsservice", "Professionel vedligeholdelse og pleje af ejendomme, fællesarealer og udendørs områder. Vi sikrer, at jeres ejendom altid fremstår velholdt og indbydende.") }}
+{{ pageSummary([
+    "Fællesarealer",
+    "Trappeopgange",
+    "Indgange og lobby",
+    "Elevatorer",
+    "Tag og tagrender",
+    "Udendørs områder"
+], "/images/service/janitor.webp", "Mand med gule handsker vasker en trappe") }}
 
 <!-- Services Overview Section -->
 <section class="section" id="services">
@@ -50,12 +25,9 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
         </div>
 
         <div class="grid grid--3">
-            <div class="card card--soft card--accent-top card--accent-success card--center">
-            <div class="cluster cluster--center">
-                <iconify-icon icon="fluent:building-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Fællesarealer & opgange</h3>
-                </div>
-                <p>erhvervsrengøring og vedligeholdelse af alle fællesarealer inkl. trappeopgange, gange og receptionsområder.</p>
+            <div class="card card--compact card--soft card--accent-top card--accent-success card--center">
+                <h3><iconify-icon icon="fluent:building-20-filled" inline class="card__icon"></iconify-icon> Fællesarealer & opgange</h3>
+                <p>Erhvervsrengøring og vedligeholdelse af alle fællesarealer inkl. trappeopgange, gange og receptionsområder.</p>
                 <ul class="checklist checklist--success">
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Daglig eller ugentlig rengøring</li>
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Gulvbehandling og polering</li>
@@ -65,11 +37,8 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
                 </ul>
             </div>
 
-            <div class="card card--soft card--accent-top card--accent-success card--center">
-                <div class="cluster cluster--center">
-                    <iconify-icon icon="fluent:door-arrow-right-20-filled" inline class="card__icon"></iconify-icon>
-                    <h3 class="heading heading--sm">Elevatorer & tekniske rum</h3>
-                </div>
+            <div class="card card--compact card--soft card--accent-top card--accent-success card--center">
+                <h3><iconify-icon icon="fluent:door-arrow-right-20-filled" inline class="card__icon"></iconify-icon> Elevatorer & tekniske rum</h3>
                 <p>Specialiseret rengøring og vedligeholdelse af elevatorer, maskinrum og andre tekniske faciliteter.</p>
                 <ul class="checklist checklist--success">
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Elevator rengøring og polering</li>
@@ -80,11 +49,8 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
                 </ul>
             </div>
 
-            <div class="card card--soft card--accent-top card--accent-success card--center">
-            <div class="cluster cluster--center">
-                <iconify-icon icon="fluent:tree-evergreen-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Udendørs områder</h3>
-                </div>
+            <div class="card card--compact card--soft card--accent-top card--accent-success card--center">
+                <h3><iconify-icon icon="fluent:tree-evergreen-20-filled" inline class="card__icon"></iconify-icon> Udendørs områder</h3>
                 <p>Pleje af grønne områder, parkeringspladser, indgange og andre udendørs faciliteter omkring ejendommen.</p>
                 <ul class="checklist checklist--success">
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Græsslåning og hækkeklipning</li>
@@ -95,12 +61,9 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
                 </ul>
             </div>
 
-            <div class="card card--soft card--accent-top card--accent-success card--center">
-            <div class="cluster cluster--center">
-                <iconify-icon icon="fluent:wrench-screwdriver-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Vedligeholdelse & reparationer</h3>
-                </div>
-                <p>Handyman services og mindre reparationer der holder ejendommen i perfekt stand året rundt.</p>
+            <div class="card card--compact card--soft card--accent-top card--accent-success card--center">
+                <h3><iconify-icon icon="fluent:wrench-screwdriver-20-filled" inline class="card__icon"></iconify-icon> Vedligeholdelse & reparationer</h3>
+                <p>Pedel- og håndværkerservice og mindre reparationer der holder ejendommen i perfekt stand året rundt.</p>
                 <ul class="checklist checklist--success">
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Maling og spartling</li>
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> VVS og el via samarbejdspartner</li>
@@ -110,12 +73,9 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
                 </ul>
             </div>
 
-            <div class="card card--soft card--accent-top card--accent-success card--center">
-            <div class="cluster cluster--center">
-                <iconify-icon icon="fluent:broom-sparkle-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Facade & vinduespolering</h3>
-                </div>
-                <p>erhvervsrengøring af facade, vinduer og eksterne overflader der sikrer et flot førstehåndsindtryk.</p>
+            <div class="card card--compact card--soft card--accent-top card--accent-success card--center">
+                <h3><iconify-icon icon="fluent:broom-sparkle-20-filled" inline class="card__icon"></iconify-icon> Facade & vinduespolering</h3>
+                <p>Erhvervsrengøring af facade, vinduer og eksterne overflader der sikrer et flot førstehåndsindtryk.</p>
                 <ul class="checklist checklist--success">
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Facadearbejde i højden via samarbejdspartner</li>
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vinduespolering indvendig og udvendig</li>
@@ -125,11 +85,8 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
                 </ul>
             </div>
 
-            <div class="card card--soft card--accent-top card--accent-success card--center">
-            <div class="cluster cluster--center">
-                <iconify-icon icon="fluent:shield-20-filled" inline class="card__icon"></iconify-icon>
-                <h3 class="heading heading--sm">Sikkerhed & overvågning</h3>
-                </div>
+            <div class="card card--compact card--soft card--accent-top card--accent-success card--center">
+                <h3><iconify-icon icon="fluent:shield-20-filled" inline class="card__icon"></iconify-icon> Sikkerhed & overvågning</h3>
                 <p>Sikkerhedstjenester via samarbejdspartner, der giver beboere og ejere tryghed og ro i sindet.</p>
                 <ul class="checklist checklist--success">
                     <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vagt og patruljetjeneste via samarbejdspartner</li>
@@ -153,37 +110,37 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
         </div>
 
         <div class="grid grid--3">
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <div class="stat stat--success">1</div>
-                <h3>Ejendomsanalyse</h3>
-                <p>Vi starter med en grundig gennemgang af ejendommen for at identificere alle vedligeholdelsesbehov og prioritere opgaverne efter vigtighed</p>
+                <h3>Overblik</h3>
+                <p>Vi starter med at få overblik over ejendommen og aftaler med jer, hvad der er vigtigst</p>
             </div>
 
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <div class="stat stat--success">2</div>
                 <h3>Skræddersyet plan</h3>
-                <p>Baseret på analysen udarbejder vi en detaljeret vedligeholdelsesplan der passer til jeres budget og specifikke krav</p>
+                <p>Ud fra det udarbejder vi en detaljeret vedligeholdelsesplan der passer til jeres budget og specifikke krav</p>
             </div>
 
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <div class="stat stat--success">3</div>
                 <h3>Dedikeret team</h3>
                 <p>Vi tildeler et fast team af erfarne medarbejdere til jeres ejendom, så I altid har de samme professionelle ansigter</p>
             </div>
 
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <div class="stat stat--success">4</div>
                 <h3>Løbende udførelse</h3>
                 <p>Vores team udfører alle planlagte opgaver efter tidsplanen og reagerer hurtigt på akutte behov og reparationer</p>
             </div>
 
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <div class="stat stat--success">5</div>
                 <h3>Kvalitetskontrol</h3>
                 <p>Regelmæssige inspektioner og kvalitetscheck sikrer at alle opgaver udføres til perfektion og lever op til vores høje standarder</p>
             </div>
 
-            <div class="card card--soft card--center">
+            <div class="card card--compact card--soft card--center">
                 <div class="stat stat--success">6</div>
                 <h3>Dokumentation af hver runde</h3>
                 <p>Billeder før og efter, og hvornår medarbejderen kom og gik, fra hver runde i ejendommen</p>
@@ -203,39 +160,39 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
             </div>
 
             <div class="grid grid--3">
-                <div class="card card--center">
+                <div class="card card--compact card--center">
                     <iconify-icon icon="fluent:clock-20-filled" inline class="card__icon"></iconify-icon>
-                    <h3 class="heading heading--sm">Akut hjælp efter aftale</h3>
+                    <h3>Akut hjælp efter aftale</h3>
                     <p>Opstår der uventede problemer, aftaler vi en løsning med jer. Vi gør rent {{ facts.cleaningHours }}.</p>
                 </div>
 
-                <div class="card card--center">
+                <div class="card card--compact card--center">
                     <iconify-icon icon="fluent:leaf-one-20-filled" inline class="card__icon"></iconify-icon>
-                    <h3 class="heading heading--sm">Miljøvenlige løsninger</h3>
+                    <h3>Miljøvenlige løsninger</h3>
                     <p>Vi bruger miljøcertificerede produkter og bæredygtige metoder der beskytter både miljøet og beboernes sundhed</p>
                 </div>
 
-                <div class="card card--center">
+                <div class="card card--compact card--center">
                     <iconify-icon icon="fluent:phone-20-filled" inline class="card__icon"></iconify-icon>
-                    <h3 class="heading heading--sm">Fast plan for hver ejendom</h3>
+                    <h3>Fast plan for hver ejendom</h3>
                     <p>Hver runde er planlagt på forhånd, med opgaverne i den rækkefølge, de udføres i ejendommen</p>
                 </div>
 
-                <div class="card card--center">
+                <div class="card card--compact card--center">
                     <iconify-icon icon="fluent:ribbon-star-20-filled" inline class="card__icon"></iconify-icon>
-                    <h3 class="heading heading--sm">Fagopgaver via samarbejdspartner</h3>
+                    <h3>Fagopgaver via samarbejdspartner</h3>
                     <p>VVS, el, fliser og andre fagopgaver udføres via samarbejdspartner, og vi koordinerer arbejdet for jer</p>
                 </div>
 
-                <div class="card card--center">
+                <div class="card card--compact card--center">
                     <iconify-icon icon="fluent:data-trending-20-filled" inline class="card__icon"></iconify-icon>
-                    <h3 class="heading heading--sm">Værdioptimering</h3>
+                    <h3>Værdioptimering</h3>
                     <p>Proaktiv vedligeholdelse der forlænger levetiden på jeres ejendom og opretholder eller øger ejendomsværdien</p>
                 </div>
 
-                <div class="card card--center">
+                <div class="card card--compact card--center">
                     <iconify-icon icon="fluent:handshake-20-filled" inline class="card__icon"></iconify-icon>
-                    <h3 class="heading heading--sm">Troværdig partner</h3>
+                    <h3>Troværdig partner</h3>
                     <p>Fast kontaktperson, dokumenteret arbejde og faste aftaler — I ved altid hvem der kommer, hvad der er lavet, og hvad det koster</p>
                 </div>
             </div>
@@ -256,7 +213,7 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
             <div class="row row--center">
                 <div>
                     <div class="badge">Strategisk Partnership</div>
-                    <h3 class="title">Total facility management</h3>
+                    <h3>Total facility management</h3>
                     <p class="body">Et samarbejde omfatter alt fra daglig rengøring af fællesarealer til større vedligeholdelsesopgaver. Faste teams og digital rapportering betyder, at I altid kan se hvad der er lavet, hvornår og af hvem.</p>
 
                     {# Talrække fjernet: tallene var ikke målt. Sæt den ind igen med dokumenterede tal. #}
@@ -264,10 +221,10 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
 
                 <div>
                     <div class="stack stack--loose">
-                        <div class="card card--glass card--compact card--center"><h3 class="heading heading--sm">Preventiv vedligeholdelse</h3><p>Faste eftersyn efter en aftalt plan</p></div>
-                        <div class="card card--glass card--compact card--center"><h3 class="heading heading--sm">Digital rapportering</h3><p>Se hvad der er lavet, hvornår og af hvem</p></div>
-                        <div class="card card--glass card--compact card--center"><h3 class="heading heading--sm">Faste teams</h3><p>De samme medarbejdere på jeres ejendom</p></div>
-                        <div class="card card--glass card--compact card--center"><h3 class="heading heading--sm">Kvalitetssikring</h3><p>Regelmæssige inspektioner og kvalitetscheck</p></div>
+                        <div class="card card--glass card--compact card--center"><h3>Preventiv vedligeholdelse</h3><p>Faste eftersyn efter en aftalt plan</p></div>
+                        <div class="card card--glass card--compact card--center"><h3>Digital rapportering</h3><p>Se hvad der er lavet, hvornår og af hvem</p></div>
+                        <div class="card card--glass card--compact card--center"><h3>Faste teams</h3><p>De samme medarbejdere på jeres ejendom</p></div>
+                        <div class="card card--glass card--compact card--center"><h3>Kvalitetssikring</h3><p>Regelmæssige inspektioner og kvalitetscheck</p></div>
                     </div>
                 </div>
             </div>
@@ -279,18 +236,11 @@ description: "Opgange, fællesarealer, udendørs områder og vedligehold for eje
 <section class="section">
     <div class="container">
         <div class="cta">
-            <div>
-                <h2>Drift og vedligehold af ejendomme – nemt og sikkert</h2>
-                <p>Vi sørger for at jeres ejendom fungerer optimalt – fra trapperengøring til tekniske installationer.</p>
-                <p>Tillidspartner for <strong>ejendomme og ejendomsadministration i {{ facts.area }}</strong>.</p>
-                <div class="cluster">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">
-                        <iconify-icon icon="fluent:calendar-checkmark-20-filled" inline></iconify-icon>Book en gratis gennemgang
-                    </a>
-                    <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md">
-                        <iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os
-                    </a>
-                </div>
+            <h2 class="cta__title">Drift og vedligehold af ejendomme – nemt og sikkert</h2>
+            <p class="cta__text">Vi sørger for at jeres ejendom fungerer optimalt – fra trapperengøring til tekniske installationer.</p>
+            <div class="cluster cluster--center">
+                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et fast tilbud</a>
+                <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os</a>
             </div>
         </div>
     </div>
