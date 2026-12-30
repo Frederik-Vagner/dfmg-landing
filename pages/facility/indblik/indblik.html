@@ -59,12 +59,9 @@ description: "DFMG gør rent og holder bygninger ved lige for virksomheder i Kø
                     <h2>Dem hjælper vi</h2>
                     <p>Vi arbejder blandt andet i:</p>
                     <ul class="checklist checklist--success">
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#kontorer">Kontorer</a></li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#kontorfaellesskaber">Kontorfællesskaber</a></li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#skoler">Skoler og institutioner</a></li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#restauranter">Restauranter og caféer</a></li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#eventlokationer">Eventlokationer</a></li>
-                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="/pages/facility/services/rengoering.html#ejendomme">Ejendomme</a></li>
+                        {%- for s in segments %}
+                        <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> <a href="{{ s | segmentHref }}">{{ s.name | replace(" & ", " og ") }}</a></li>
+                        {%- endfor %}
                     </ul>
                 </div>
 

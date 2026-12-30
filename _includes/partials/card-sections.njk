@@ -1,0 +1,49 @@
+{#- Sections of small cards from data: a title, a line of text and cards with
+    an icon. Used by the career area pages (_data/jobAreas.json) and the
+    customer pages (_data/segments.json). A section with `services: true`
+    shows the services (_data/services.json) in place of cards of its own.
+    Texts may write facts as {facts.area}.
+
+    {% from "partials/card-sections.njk" import cardSections %}
+    {{ cardSections(area.sections, services, facts, site) }} -#}
+{% macro cardSections(sections, services, facts, site) %}
+    {%- for section in sections %}
+    <section class="section">
+        <div class="container">
+            <div class="intro intro--spaced">
+                <h2 class="title">{{ section.title }}</h2>
+                {%- if section.text %}
+                <p class="body intro__text">{{ section.text | fillFacts(facts, site) }}</p>
+                {%- endif %}
+            </div>
+
+            {%- if section.services %}
+            <div class="grid grid--3">
+                {%- for item in services %}
+                {%- if not item.bundle %}
+                <a href="/pages/facility/services/{{ item.slug }}.html" class="card card--compact card--lift">
+                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.short }}</p>
+                </a>
+                {%- endif %}
+                {%- endfor %}
+            </div>
+            {%- else %}
+            {%- set n = section.cards.length %}
+            <div class="grid {% if n == 2 %}grid--2{% elif n == 4 %}grid--4{% elif n == 5 %}grid--3-over-2{% else %}grid--3{% endif %}">
+                {%- for item in section.cards %}
+                <div class="card card--compact">
+                    <iconify-icon icon="fluent:{{ item.icon }}" inline class="card__icon"></iconify-icon>
+                    <h3>{{ item.title }}</h3>
+                    {%- if item.text %}
+                    <p>{{ item.text | fillFacts(facts, site) }}</p>
+                    {%- endif %}
+                </div>
+                {%- endfor %}
+            </div>
+            {%- endif %}
+        </div>
+    </section>
+    {%- endfor %}
+{% endmacro %}

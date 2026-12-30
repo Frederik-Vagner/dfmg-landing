@@ -1,7 +1,7 @@
 ---
 layout: base.html
 title: "Erhvervsrengøring i København og omegn | DFMG"
-description: "Kontorrengøring og erhvervsrengøring med faste folk til kontorer, skoler og restauranter. Vi gør rent alle dage kl. 04–22. Fast tilbud inden for 24 timer."
+description: "Rengøringsfirma med faste folk: erhvervsrengøring til kontorer, skoler og restauranter. Vi gør rent alle dage kl. 04–22. Fast tilbud inden for 24 timer."
 scripts:
   - /js/rengoering.js
   - /js/carousel.js
@@ -11,7 +11,9 @@ pageCss:
 
 {%- from "partials/page-top.njk" import pageTop %}
 {%- from "partials/faq.njk" import faqCards %}
-{{ pageTop("Erhvervsrengøring i " + facts.area, "Kontorrengøring og rengøring af skoler, restauranter og ejendomme med " + facts.team + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
+{#- A link to a customer type's own page, once it has one (_data/segments.json). -#}
+{%- macro more(segments, id) %}{% for s in segments %}{% if s.id == id and s.published %}<p><a href="{{ s | segmentHref }}">Læs mere om {{ s.term }}</a></p>{% endif %}{% endfor %}{% endmacro %}
+{{ pageTop("Erhvervsrengøring i " + facts.area, "Rengøring af kontorer, skoler, restauranter og ejendomme med " + facts.team + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
 
     <!-- Where we clean -->
     <section class="section section--flush-top">
@@ -53,6 +55,7 @@ pageCss:
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Ventilationsrensning via samarbejdspartner</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fødevaresikkerhed</li>
                             </ul>
+                            {{ more(segments, "restauranter") }}
                         </div>
                     </div>
 
@@ -75,6 +78,7 @@ pageCss:
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Udendørs områder</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Vinduespudsning</li>
                                                             </ul>
+                            {{ more(segments, "ejendomme") }}
                         </div>
                     </div>
 
@@ -98,6 +102,7 @@ pageCss:
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Reception og lounge</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fleksible tidsplaner</li>
                             </ul>
+                            {{ more(segments, "kontorfaellesskaber") }}
                         </div>
                     </div>
 
@@ -122,6 +127,7 @@ pageCss:
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Akut rengøring efter aftale</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Fleksible starttider</li>
                             </ul>
+                            {{ more(segments, "eventlokationer") }}
                         </div>
                     </div>
 
@@ -147,6 +153,7 @@ pageCss:
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Miljøvenlige produkter</li>
                                 <li><iconify-icon icon="fluent:checkmark-20-filled" inline></iconify-icon> Rengøring efter skoletid</li>
                             </ul>
+                            {{ more(segments, "skoler") }}
                         </div>
                     </div>
                 </div>
@@ -197,14 +204,16 @@ pageCss:
                     <p>{{ facts.criminalRecordCheck | capitalize }}.</p>
                     <h3>En plan for hvert rum</h3>
                     <p>I får en plan, der viser, hvad der gøres i hvert rum, og hvilke dage. Så er der ikke noget at gætte på.</p>
+                    {{ more(segments, "kontorer") }}
                 </div>
 
                 <div class="card">
+                    {#- The rooms and their tasks: _data/cleaningPlan.json (js/rengoering.js reads the JSON). -#}
+                    <script type="application/json" id="cleaning-plan">{{ cleaningPlan.rooms | dump | safe }}</script>
                     <div class="tab-navigation">
-                        <button class="tab-button active" data-tab="kontor">KONTOR</button>
-                        <button class="tab-button" data-tab="moedelokaler">MØDELOKALER</button>
-                        <button class="tab-button" data-tab="koekken">KØKKEN</button>
-                        <button class="tab-button" data-tab="toilet">TOILET</button>
+                        {%- for room in cleaningPlan.rooms %}
+                        <button class="tab-button{% if loop.first %} active{% endif %}" data-tab="{{ room.id }}">{{ room.name | upper }}</button>
+                        {%- endfor %}
                     </div>
                     <div class="schedule-table">
                         <div class="schedule-row">

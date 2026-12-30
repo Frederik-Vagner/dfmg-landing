@@ -1,0 +1,169 @@
+[
+  {
+    "id": "kontorer",
+    "name": "Kontorer",
+    "short": "Kontorlokaler, mødelokaler, køkken og toiletter",
+    "published": true,
+    "slug": "kontorrengoering",
+    "term": "kontorrengøring",
+    "updated": "2026-12-29",
+    "title": "Kontorrengøring i {facts.area} | DFMG",
+    "description": "Kontorrengøring med {facts.team} og en plan for hvert rum: kontorer, mødelokaler, køkken og toiletter. I får billeder og tider fra hvert besøg.",
+    "h1": "Kontorrengøring i {facts.area}",
+    "intro": "{facts.team|capitalize} gør rent på jeres kontor efter en plan for hvert rum. Vi gør rent {facts.cleaningHours} og giver et fast tilbud {facts.quoteTime}.",
+    "summary": [
+      "Kontorlokaler og arbejdspladser",
+      "Mødelokaler",
+      "Køkken og spiseområde",
+      "Toiletter",
+      "Affald, papir og sæbe"
+    ],
+    "image": "/images/service/cleaning.webp",
+    "imageAlt": "Kvinde tørrer et træbord af med en klud",
+    "plan": {
+      "title": "Det gør vi i hvert rum",
+      "text": "Et eksempel på en plan for et kontor. Jeres egen plan aftaler vi med jer: hvad der gøres i hvert rum, og hvilke dage.",
+      "rooms": [
+        {
+          "from": "kontor",
+          "name": "Kontorer og mødelokaler"
+        },
+        {
+          "from": "koekken",
+          "name": "Køkken"
+        },
+        {
+          "from": "toilet",
+          "name": "Toiletter"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Sådan foregår det",
+        "cards": [
+          {
+            "icon": "people-20-filled",
+            "title": "Faste folk",
+            "text": "I får {facts.team}, der lærer jeres lokaler at kende. Ved sygdom og ferie sætter vi en afløser ind, som arbejder efter den samme plan."
+          },
+          {
+            "icon": "calendar-checkmark-20-filled",
+            "title": "På de tider vi aftaler",
+            "text": "Vi gør rent {facts.cleaningHours}, på de dage og tider vi aftaler med jer."
+          },
+          {
+            "icon": "phone-20-filled",
+            "title": "Billeder og tider",
+            "text": "I får {facts.documentation}."
+          },
+          {
+            "icon": "box-multiple-20-filled",
+            "title": "Produkter fyldes op",
+            "text": "{facts.supplies|capitalize}. {facts.ecoLabel|capitalize}."
+          }
+        ]
+      }
+    ],
+    "services": [
+      "picoline",
+      "produkter",
+      "vinduespudsning"
+    ]
+  },
+  {
+    "id": "kontorfaellesskaber",
+    "name": "Kontorfællesskaber",
+    "short": "Delte arbejdsområder, mødelokaler og lounge",
+    "published": false
+  },
+  {
+    "id": "skoler",
+    "name": "Skoler & institutioner",
+    "short": "Klasselokaler, kantiner og fællesområder",
+    "published": false
+  },
+  {
+    "id": "restauranter",
+    "name": "Restauranter & caféer",
+    "short": "Køkkener, spiseområder og toiletter",
+    "published": false,
+    "slug": "restaurantrengoering",
+    "term": "restaurantrengøring",
+    "updated": "2026-12-29",
+    "title": "Restaurantrengøring i {facts.area} | DFMG",
+    "description": "Rengøring af restauranter og caféer i {facts.area}: køkken, spiseområder og toiletter. HACCP-dokumentation og ventilationsrens via samarbejdspartner.",
+    "h1": "Restaurantrengøring i {facts.area}",
+    "intro": "Vi gør rent i køkken, spiseområder og toiletter på restauranter og caféer, på de tider vi aftaler med jer. I får et fast tilbud {facts.quoteTime}.",
+    "summary": [
+      "Køkkener",
+      "Spise- og serveringsområder",
+      "Toiletter",
+      "Fedtfjerning og dybderens",
+      "HACCP-dokumentation via samarbejdspartner",
+      "Ventilationsrens via samarbejdspartner"
+    ],
+    "image": "/images/service/restaurant-koekken.webp",
+    "imageAlt": "Industrikøkken i rustfrit stål med opvaskestation",
+    "sections": [
+      {
+        "title": "Hvem gør hvad",
+        "text": "Rengøringen klarer vi selv. Det, der kræver en specialist, klarer en samarbejdspartner.",
+        "cards": [
+          {
+            "icon": "broom-20-filled",
+            "title": "Det gør vi selv",
+            "text": "Køkkener, spise- og serveringsområder og toiletter. Vi tager også fedtfjerning og dybderens i køkkenet."
+          },
+          {
+            "icon": "handshake-20-filled",
+            "title": "Via samarbejdspartner",
+            "text": "HACCP-dokumentation og ventilationsrens sker via samarbejdspartner. I har stadig én kontakt hos os."
+          }
+        ]
+      },
+      {
+        "title": "Sådan foregår det",
+        "cards": [
+          {
+            "icon": "calendar-checkmark-20-filled",
+            "title": "På de tider vi aftaler",
+            "text": "Dage og tider aftaler vi med jer. Vi gør rent {facts.cleaningHours}."
+          },
+          {
+            "icon": "people-20-filled",
+            "title": "Faste folk",
+            "text": "I får {facts.team}, som kender jeres køkken og jeres plan. Er en af dem syg eller på ferie, kommer en afløser, der arbejder efter den samme plan."
+          },
+          {
+            "icon": "phone-20-filled",
+            "title": "Billeder og tider",
+            "text": "I får {facts.documentation}. Så kan I se, hvad der er gjort, uden selv at være der."
+          },
+          {
+            "icon": "sparkle-20-filled",
+            "title": "Dybdegående rengøring",
+            "text": "Hovedrengøring fra gulv til loft, for eksempel en gang om året eller efter en ombygning."
+          }
+        ]
+      }
+    ],
+    "services": [
+      "produkter",
+      "handyman",
+      "vinduespudsning"
+    ]
+  },
+  {
+    "id": "eventlokationer",
+    "name": "Eventlokationer",
+    "short": "Rengøring før og efter arrangementer",
+    "published": false
+  },
+  {
+    "id": "ejendomme",
+    "name": "Ejendomme",
+    "short": "Fællesarealer, opgange og elevatorer",
+    "published": false
+  }
+]

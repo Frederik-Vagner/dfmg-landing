@@ -34,12 +34,10 @@
                         <a href="/pages/facility/services/facility.html#enkelte-services"><strong>Enkelte services</strong><small>Start med det, I har brug for nu, og byg på senere</small></a>
                     </div>
                     <div class="dropdown__panel" role="tabpanel" id="menu-panel-sectors" aria-labelledby="menu-tab-sectors" hidden>
-                        <a href="/pages/facility/services/rengoering.html#kontorer"><strong>Kontorer</strong><small>Kontorlokaler, mødelokaler, køkken og toiletter</small></a>
-                        <a href="/pages/facility/services/rengoering.html#kontorfaellesskaber"><strong>Kontorfællesskaber</strong><small>Delte arbejdsområder, mødelokaler og lounge</small></a>
-                        <a href="/pages/facility/services/rengoering.html#skoler"><strong>Skoler & institutioner</strong><small>Klasselokaler, kantiner og fællesområder</small></a>
-                        <a href="/pages/facility/services/rengoering.html#restauranter"><strong>Restauranter & caféer</strong><small>Køkkener, spiseområder og toiletter</small></a>
-                        <a href="/pages/facility/services/rengoering.html#eventlokationer"><strong>Eventlokationer</strong><small>Rengøring før og efter arrangementer</small></a>
-                        <a href="/pages/facility/services/rengoering.html#ejendomme"><strong>Ejendomme</strong><small>Fællesarealer, opgange og elevatorer</small></a>
+                        {#- The customer types (_data/segments.json): its own page when it has one. -#}
+                        {%- for s in segments %}
+                        <a href="{{ s | segmentHref }}"><strong>{{ s.name }}</strong><small>{{ s.short }}</small></a>
+                        {%- endfor %}
                     </div>
                 </div>
             </div>
@@ -128,12 +126,9 @@
             </div>
             <div class="mobile-nav__group">
                 <div class="mobile-nav__label">Brancher</div>
-                <a href="/pages/facility/services/rengoering.html#kontorer">Kontorer</a>
-                <a href="/pages/facility/services/rengoering.html#kontorfaellesskaber">Kontorfællesskaber</a>
-                <a href="/pages/facility/services/rengoering.html#skoler">Skoler & institutioner</a>
-                <a href="/pages/facility/services/rengoering.html#restauranter">Restauranter & caféer</a>
-                <a href="/pages/facility/services/rengoering.html#eventlokationer">Eventlokationer</a>
-                <a href="/pages/facility/services/rengoering.html#ejendomme">Ejendomme</a>
+                {%- for s in segments %}
+                <a href="{{ s | segmentHref }}">{{ s.name }}</a>
+                {%- endfor %}
             </div>
             <div class="mobile-nav__group">
                 <div class="mobile-nav__label">Karriere hos DFMG</div>

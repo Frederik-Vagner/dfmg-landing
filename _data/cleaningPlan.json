@@ -1,0 +1,549 @@
+{
+  "//": "The example plan on the Erhvervsrengøring page (one tab per room; js/rengoering.js builds the table from it) and the task lists on the office page. count and days are the example's own: how often, and Monday to Sunday.",
+  "rooms": [
+    {
+      "id": "kontor",
+      "name": "Kontor",
+      "tasks": [
+        {
+          "task": "Tøm affaldsbeholdere og udskift poser",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Sæt stole på plads",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Ryd alle borde for glas, kopper, tallerkner og bestik",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Aftør borde",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Afstøv inventar og overflader under 1,80 m",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Rengør indvendige glas og døre (omkring dørhåndtag)",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Aftør alle siddepladser",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Støvsug og vask gulvoverflader",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Kontrollér hjørner og fjern spindelvæv",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Støvsug og vedligehold tæpper og sofaer",
+          "count": "1 x måned",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "U1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moedelokaler",
+      "name": "Mødelokaler",
+      "tasks": [
+        {
+          "task": "Tøm affaldsbeholdere og udskift poser",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Sæt stole på plads",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Ryd alle borde for glas, kopper, tallerkner og bestik",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Aftør borde",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Afstøv inventar og overflader under 1,80 m",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Rengør indvendige glas og døre (omkring dørhåndtag)",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Aftør alle siddepladser",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Støvsug og vask gulvoverflader",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Kontrollér hjørner og fjern spindelvæv",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Støvsug og vedligehold tæpper og sofaer",
+          "count": "1 x måned",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "U1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "koekken",
+      "name": "Køkken",
+      "tasks": [
+        {
+          "task": "Tøm affaldsbeholdere og udskift poser",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Aftør bordplader og skabslåger",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Rengør og desinficér vask (afkalkning ved behov)",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Aftør spiseborde og loungeborde",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Støvsug og vask gulvoverflader",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Håndtér opvaskemaskine (tøm, fyld, start ved behov)",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Aftør affaldsbeholdere",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Rengør opvaskemaskinens filter",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Aftør dørkarme samt stole og lamper under 1,80 m",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Rengør og vedligehold kaffeudstyr",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toilet",
+      "name": "Toilet",
+      "tasks": [
+        {
+          "task": "Tøm affaldsbeholdere og udskift poser",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Støvsug og vask gulvoverflader",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Rengør og desinficér håndvask, armatur, toiletskål og toiletbørste",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Rengør spejle",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Aftør papir- og sæbebeholdere",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Genopfyld papir og sæbe (hvis nødvendigt)",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Rengør indvendige glas og døre (omkring dørhåndtag)",
+          "count": "3",
+          "days": [
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "✓",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "task": "Aftør døre, karme og lamper under 1,80 m",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Støv gulvpaneler",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        },
+        {
+          "task": "Kontrollér loft og hjørner for spindelvæv",
+          "count": "1",
+          "days": [
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "✓"
+          ]
+        }
+      ]
+    }
+  ]
+}
