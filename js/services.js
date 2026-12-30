@@ -40,7 +40,7 @@ const serviceDetails = {
             },
             {
                 name: "Udendørs områder",
-                items: ["Græsslåning", "Ukrudtsbekæmpelse", "Snerydning", "Affaldshåndtering"]
+                items: ["Græsslåning", "Ukrudtsbekæmpelse", "Affaldshåndtering"]
             }
         ],
         features: [
