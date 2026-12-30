@@ -21,6 +21,8 @@
 //   numbered steps, { trust: [...] } for the ticked lines under the buttons,
 //   { id } for an anchor on the section.
 // - The text between the tags is the one paragraph; leave it empty for none.
+//   It sits beside the title, above the buttons; in a box with steps it sits
+//   under the title, and the steps take its place.
 //
 // The buttons carry no icons. The styles are .cta in css/sections.css: the
 // title on the left, the text and buttons on the right, stacked on a phone.
@@ -75,6 +77,7 @@ function cta(content, title, first, second, options = {}) {
     const steps = list(options.steps, "steps");
     const trust = list(options.trust, "trust");
 
+    const para = `<p class="cta__text">${text}</p>`;
     const buttons = `<div class="cluster">${link(a, "success")}${b ? link(b, "ghost") : ""}</div>`;
     const foot = buttons + (trust.length
         ? `<div class="trust-row trust-row--on-dark cta__trust">` +
@@ -85,8 +88,11 @@ function cta(content, title, first, second, options = {}) {
     return `<section class="section"${options.id ? ` id="${esc(options.id)}"` : ""}><div class="container"><div class="${VARIANTS[variant]}">` +
         `<div class="cta__head">` +
         (options.eyebrow ? `<div class="subtitle subtitle--bold cta__eyebrow">${esc(options.eyebrow)}</div>` : "") +
-        `<h2 class="cta__title">${esc(title)}</h2></div><div class="cta__body">` +
-        (text ? `<p class="cta__text">${text}</p>` : "") +
+        `<h2 class="cta__title">${esc(title)}</h2>` +
+        // With steps the right half is full, so the text goes under the title.
+        (text && steps.length ? para : "") +
+        `</div><div class="cta__body">` +
+        (text && !steps.length ? para : "") +
         (steps.length ? `<ol class="cta__steps">${steps.map((s) => `<li class="cta__step">${esc(s)}</li>`).join("")}</ol>` : "") +
         foot +
         `</div></div></div></section>`;

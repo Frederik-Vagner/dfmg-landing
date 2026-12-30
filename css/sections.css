@@ -146,6 +146,11 @@
     text-wrap: balance;
 }
 
+/* The text under the title (a box with steps). */
+.cta__head .cta__text {
+    margin-top: var(--space-sm);
+}
+
 /* The right half: its parts one under the other, evenly spaced. */
 .cta__body {
     display: flex;
@@ -191,6 +196,10 @@
     .cta {
         grid-template-columns: 1fr;
         padding: var(--space-xl) var(--space-md);
+    }
+
+    .trust-row.cta__trust {
+        align-items: flex-start;
     }
 }
 
