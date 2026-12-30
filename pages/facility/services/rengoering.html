@@ -1,7 +1,7 @@
 ---
 layout: base.html
 title: "Erhvervsrengøring i København og omegn | DFMG"
-description: "Faste folk til kontorer, skoler og restauranter. Vi gør rent alle dage kl. 04–22 og giver et fast tilbud inden for 24 timer."
+description: "Kontorrengøring og erhvervsrengøring med faste folk til kontorer, skoler og restauranter. Vi gør rent alle dage kl. 04–22. Fast tilbud inden for 24 timer."
 scripts:
   - /js/rengoering.js
   - /js/carousel.js
@@ -10,7 +10,7 @@ pageCss:
 ---
 
 {%- from "partials/page-top.njk" import pageTop %}
-{{ pageTop("Erhvervsrengøring i " + facts.area, (facts.team | capitalize) + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
+{{ pageTop("Erhvervsrengøring i " + facts.area, "Kontorrengøring og rengøring af skoler, restauranter og ejendomme med " + facts.team + " på en fast plan, og billeder og tider fra hvert besøg. Vi gør rent " + facts.cleaningHours + " og giver et fast tilbud " + facts.quoteTime + ".") }}
 
     <!-- Where we clean -->
     <section class="section section--flush-top">
@@ -295,7 +295,7 @@ pageCss:
             <div class="grid grid--2">
                 <div class="card card--compact">
                     <h3>Hvor hurtigt kan I starte?</h3>
-                    <p>Typisk {{ facts.startTime }} efter, at I har sagt ja. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
+                    <p>Typisk {{ facts.startTime }}, efter at I har sagt ja. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
                 </div>
                 <div class="card card--compact">
                     <h3>Hvordan får vi en pris?</h3>

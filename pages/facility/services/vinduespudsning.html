@@ -1,25 +1,27 @@
 ---
 layout: base.html
 title: "Vinduespudsning til erhverv i København | DFMG"
-description: "Vinduer indvendigt og udvendigt for virksomheder i København og omegn. Arbejde i højden via samarbejdspartner. Fast tilbud inden for 24 timer."
+description: "Vinduespolering indvendigt og udvendigt for virksomheder i København og omegn. Arbejde i højden via samarbejdspartner. Fast tilbud inden for 24 timer."
 ---
 
 {%- from "partials/page-top.njk" import pageTop, pageSummary %}
-{{ pageTop("Vinduespolering", "Krystalklare vinduer, der skaber det perfekte første indtryk. Vi sørger for, at jeres bygning altid fremstår professionel og indbydende.") }}
+{{ pageTop("Vinduespudsning", "Vi pudser vinduer indvendigt og udvendigt for virksomheder og ejendomme i " + facts.area + ", én gang eller som fast aftale.") }}
 {{ pageSummary([
-    "Indvendige vinduer",
-    "Udvendige vinduer",
-    "Facadevinduer og glasfacader",
+    "Vinduesflader indvendigt og udvendigt",
+    "Karme og riller",
+    "Glasvægge",
+    "Facadevinduer og rammer",
+    "Tagvinduer",
     "Arbejde i højden via samarbejdspartner"
 ], "/images/article/vinduespolering-stang.webp", "Vinduespolerer rengør en glasfacade med teleskopstang på en byplads") }}
 
-<!-- Services Section -->
+<!-- What we clean -->
 <section class="section" id="services">
     <div class="container">
         <div class="intro intro--spaced">
             <div class="subtitle intro__eyebrow">VORES SERVICES</div>
-            <h2 class="intro__title">Komplet vinduespolering</h2>
-            <p class="body intro__text">Fra enkelte vinduer til komplette bygningsfacader - vi leverer professionel vinduespolering der sikrer krystalklare resultater</p>
+            <h2 class="intro__title">Det pudser vi</h2>
+            <p class="body intro__text">Vinduespudsning kan stå alene eller være en del af jeres faste aftale.</p>
         </div>
 
         <div class="grid">
@@ -30,12 +32,12 @@ description: "Vinduer indvendigt og udvendigt for virksomheder i København og o
                             <iconify-icon icon="fluent:building-20-filled" inline></iconify-icon>
                         </div>
                         <div>
-                            <h3>Indvendige vinduer</h3>
-                            <p>Grundig rengøring af vinduer indvendigt med professionelle produkter der ikke efterlader striber eller pletter.</p>
+                            <h3>Indvendigt</h3>
+                            <p>Vinduesflader, karme og riller, og glasvæggene inde i lokalerne.</p>
                             <div class="cluster">
-                                <span class="badge">Pletfri finish</span>
-                                <span class="badge">Miljøvenlige produkter</span>
-                                <span class="badge">Karme inkluderet</span>
+                                <span class="badge">Vinduesflader</span>
+                                <span class="badge">Karme og riller</span>
+                                <span class="badge">Glasvægge</span>
                             </div>
                         </div>
                     </div>
@@ -47,12 +49,12 @@ description: "Vinduer indvendigt og udvendigt for virksomheder i København og o
                             <iconify-icon icon="fluent:home-20-filled" inline></iconify-icon>
                         </div>
                         <div>
-                            <h3>Udvendige vinduer</h3>
-                            <p>Professionel udvendig vinduespolering med specialudstyr der når alle områder sikkert og effektivt.</p>
+                            <h3>Udvendigt</h3>
+                            <p>Facadevinduer med rammer samt tagvinduer.</p>
                             <div class="cluster">
-                                <span class="badge">Teleskopstænger</span>
-                                <span class="badge">Sikkerhedsudstyr</span>
-                                <span class="badge">Højdearbejde via samarbejdspartner</span>
+                                <span class="badge">Facadevinduer</span>
+                                <span class="badge">Rammer</span>
+                                <span class="badge">Tagvinduer</span>
                             </div>
                         </div>
                     </div>
@@ -64,12 +66,11 @@ description: "Vinduer indvendigt og udvendigt for virksomheder i København og o
                             <iconify-icon icon="fluent:city-20-filled" inline></iconify-icon>
                         </div>
                         <div>
-                            <h3>Facade vinduer</h3>
-                            <p>Specialiseret service til store vinduespartier og glasfacader. Arbejde i højden udføres via samarbejdspartner.</p>
+                            <h3>Arbejde i højden</h3>
+                            <p>Facadearbejde i højden udføres via samarbejdspartner. I har stadig én kontakt hos os, som aftaler og følger op.</p>
                             <div class="cluster">
-                                <span class="badge">Professionelt udstyr</span>
                                 <span class="badge">Via samarbejdspartner</span>
-                                <span class="badge">Forsikringsdækket</span>
+                                <span class="badge">Én kontakt</span>
                             </div>
                         </div>
                     </div>
@@ -79,15 +80,81 @@ description: "Vinduer indvendigt og udvendigt for virksomheder i København og o
     </div>
 </section>
 
+<!-- How a visit goes -->
+<section class="section">
+    <div class="container">
+        <div class="intro intro--spaced">
+            <h2 class="title">Sådan foregår det</h2>
+        </div>
+        <div class="grid grid--4">
+            <div class="card card--compact">
+                <iconify-icon icon="fluent:calendar-checkmark-20-filled" inline class="card__icon"></iconify-icon>
+                <h3>Planlagt på forhånd</h3>
+                <p>Vinduespolering kan bestilles én gang eller som fast aftale. En fast aftale har sin egen rytme, og vi planlægger besøgene i god tid.</p>
+            </div>
+            <div class="card card--compact">
+                <iconify-icon icon="fluent:phone-20-filled" inline class="card__icon"></iconify-icon>
+                <h3>Billeder før og efter</h3>
+                <p>Hvert besøg dokumenteres med billeder før og efter, så I kan se, hvad der er gjort.</p>
+            </div>
+            <div class="card card--compact">
+                <iconify-icon icon="fluent:clock-20-filled" inline class="card__icon"></iconify-icon>
+                <h3>Tider fra besøget</h3>
+                <p>Medarbejderen tjekker ind og ud, så vi kan se, hvornår besøget fandt sted, og hvor længe det varede.</p>
+            </div>
+            <div class="card card--compact">
+                <iconify-icon icon="fluent:chat-multiple-20-filled" inline class="card__icon"></iconify-icon>
+                <h3>Én kontakt</h3>
+                <p>I ringer eller skriver til os, også når en samarbejdspartner udfører arbejdet.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Questions -->
+<section class="section">
+    <div class="container">
+        <div class="intro intro--spaced">
+            <h2 class="title">Det spørger kunder ofte om</h2>
+        </div>
+        <div class="grid grid--2">
+            <div class="card card--compact">
+                <h3>Hvordan får vi en pris?</h3>
+                <p>Vi giver et fast tilbud {{ facts.quoteTime }}. Tilbuddet kan ofte gives ud fra {{ facts.quoteBasis }}, så et møde er ikke altid nødvendigt.</p>
+            </div>
+            <div class="card card--compact">
+                <h3>Hvor hurtigt kan I komme?</h3>
+                <p>Typisk {{ facts.startTime }}, efter at I har sagt ja. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
+            </div>
+            <div class="card card--compact">
+                <h3>Hvem pudser vinduer i højden?</h3>
+                <p>Facadearbejde i højden udføres via samarbejdspartner. I har stadig én kontakt hos os.</p>
+            </div>
+            <div class="card card--compact">
+                <h3>Kan vinduerne komme med i rengøringsaftalen?</h3>
+                <p>Ja. Vinduespolering kan stå alene eller være en del af en <a href="/pages/facility/services/facility.html">samlet aftale</a> med rengøring og ejendomsservice.</p>
+            </div>
+            <div class="card card--compact">
+                <h3>Hvordan ved vi, at det er gjort?</h3>
+                <p>I får {{ facts.documentation }}.</p>
+            </div>
+            <div class="card card--compact">
+                <h3>Er I forsikret?</h3>
+                <p>Ja. Vi har {{ facts.insurance }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Contact CTA Section -->
 <section class="section">
     <div class="container">
         <div class="cta">
-            <h2 class="cta__title">Krystalklare vinduer – året rundt</h2>
-            <p class="cta__text">Professionel vinduespolering både indvendigt og udvendigt. Vi sørger for at jeres vinduer altid ser perfekte ud.</p>
+            <h2 class="cta__title">Få et fast tilbud på vinduespudsning</h2>
+            <p class="cta__text">Fortæl os om jeres vinduer, så får I et fast tilbud {{ facts.quoteTime }}. Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.</p>
             <div class="cluster cluster--center">
-                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et tilbud</a>
-                <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os</a>
+                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Få et fast tilbud</a>
+                <a href="/pages/facility/services/facility.html" class="btn btn--ghost btn--md">Se samlet aftale</a>
             </div>
         </div>
     </div>
