@@ -110,7 +110,7 @@
 }
 
 /* ── Call to action: the box that closes a page ──
-   One design, written by tools/cta.js: the title on the left; on the right
+   One design, written by tools/cta.js: a label and the title on the left; on the right
    one paragraph (or numbered steps) and the buttons, the green one first.
    On a phone the two halves stack. Charcoal; --primary is the platform's blue. */
 .cta {
@@ -125,6 +125,18 @@
 }
 
 .cta--primary { background: var(--bg-gradient-primary); }
+
+/* The left half. A long word ("håndværkerservice") must not widen its column. */
+.cta__head {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* The small label above the title (.subtitle), in capitals. */
+.cta__eyebrow {
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+}
 
 .cta__title {
     margin: 0;

@@ -59,11 +59,11 @@ pagination:
     </section>
 
     {%- if openJobs.length %}
-    {% cta "Vil du være en del af holdet?", "job", { label: "Hvorfor arbejde hos DFMG?", href: "/pages/facility/indblik/hvorfor-dfmg.html" } %}
+    {% cta "Vil du være en del af holdet?", "job", { label: "Hvorfor arbejde hos DFMG?", href: "/pages/facility/indblik/hvorfor-dfmg.html" }, { eyebrow: "Job hos DFMG" } %}
     Vælg et job, og send din ansøgning på mail. Er du i tvivl, så skriv til os først.
     {% endcta %}
     {%- else %}
-    {% cta "Er det noget for dig?", "uopfordret", { label: "Hvorfor arbejde hos DFMG?", href: "/pages/facility/indblik/hvorfor-dfmg.html" } %}
+    {% cta "Er det noget for dig?", "uopfordret", { label: "Hvorfor arbejde hos DFMG?", href: "/pages/facility/indblik/hvorfor-dfmg.html" }, { eyebrow: "Job hos DFMG" } %}
     Vi har ikke et opslag i {{ area.title | lower }} lige nu, men hører gerne fra dig.
     {% endcta %}
     {%- endif %}

@@ -85,6 +85,4 @@
         </div>
     </section>
 
-    {% cta "Få et fast tilbud på " + segment.term, "tilbud", { label: "Se erhvervsrengøring", href: "/pages/facility/services/rengoering.html" } %}
-    Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}. Ring på {{ site.phoneDisplay }}, {{ facts.phoneHours }}.
-    {% endcta %}
+    {% kontakt segment.term %}

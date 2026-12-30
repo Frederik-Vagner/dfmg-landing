@@ -1,20 +1,25 @@
-// The call-to-action box that closes a page, written once. A page asks for it
-// with the paired shortcode (registered in .eleventy.js):
+// The call-to-action box that closes a page, written once. Two shortcodes
+// (registered in .eleventy.js) ask for it.
 //
-//   {% cta "Få et fast tilbud på jeres rengøring", "tilbud" %}
-//   Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}.
-//   {% endcta %}
+// The contact box closes every page written for customers. Its content is the
+// same everywhere; a page names only what the box is about:
+//
+//   {% kontakt "vores løsninger" %}      Vil I høre mere om vores løsninger?
+//   {% kontakt segment.term %}           Vil I høre mere om kontorrengøring?
+//
+// A page for another reader (job seekers, the platform) writes its own box:
 //
 //   {% cta title, first, second, options %}text{% endcta %}
 //
 // - title: the heading.
-// - first: the green button. A name from BUTTONS ("tilbud", "kontakt", "job",
-//   "uopfordret"), or { label, href } for a button of the page's own.
+// - first: the green button. A name from BUTTONS ("job", "uopfordret"), or
+//   { label, href } for a button of the page's own.
 // - second (optional): the white button, written the same way. It must lead
 //   somewhere else than the first.
-// - options (optional): { variant: "primary" } for the platform's blue box,
-//   { steps: [...] } for numbered steps, { trust: [...] } for the ticked
-//   lines under the buttons, { id } for an anchor on the section.
+// - options (optional): { eyebrow } for the small label above the title,
+//   { variant: "primary" } for the platform's blue box, { steps: [...] } for
+//   numbered steps, { trust: [...] } for the ticked lines under the buttons,
+//   { id } for an anchor on the section.
 // - The text between the tags is the one paragraph; leave it empty for none.
 //
 // The buttons carry no icons. The styles are .cta in css/sections.css: the
@@ -25,14 +30,12 @@ const JOB = "/pages/facility/indblik/soeg-job.html";
 
 // The standard buttons: one wording and one destination each.
 const BUTTONS = {
-    tilbud: { label: "Få et fast tilbud", href: KONTAKT },
-    kontakt: { label: "Kontakt os", href: KONTAKT },
     job: { label: "Søg job her", href: JOB },
     uopfordret: { label: "Søg uopfordret", href: JOB + "#uopfordret" },
 };
 
 const VARIANTS = { "": "cta", primary: "cta cta--primary" };
-const OPTIONS = ["variant", "steps", "trust", "id"];
+const OPTIONS = ["eyebrow", "variant", "steps", "trust", "id"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -80,11 +83,27 @@ function cta(content, title, first, second, options = {}) {
         : "");
 
     return `<section class="section"${options.id ? ` id="${esc(options.id)}"` : ""}><div class="container"><div class="${VARIANTS[variant]}">` +
-        `<h2 class="cta__title">${esc(title)}</h2><div class="cta__body">` +
+        `<div class="cta__head">` +
+        (options.eyebrow ? `<div class="subtitle subtitle--bold cta__eyebrow">${esc(options.eyebrow)}</div>` : "") +
+        `<h2 class="cta__title">${esc(title)}</h2></div><div class="cta__body">` +
         (text ? `<p class="cta__text">${text}</p>` : "") +
         (steps.length ? `<ol class="cta__steps">${steps.map((s) => `<li class="cta__step">${esc(s)}</li>`).join("")}</ol>` : "") +
         foot +
         `</div></div></div></section>`;
+}
+
+// The contact box: one content for every customer page. `about` finishes the
+// question "Vil I høre mere om …?"; facts and site are the data files.
+function kontakt(about, { facts, site }) {
+    if (typeof about !== "string" || !about.trim()) throw new Error('kontakt: say what the box is about, as in {% kontakt "vores løsninger" %}');
+    if (/[?.!]$/.test(about.trim())) throw new Error(`kontakt "${about}": leave out the question mark; the box adds it`);
+    return cta(
+        `Ring eller skriv til os. Vi ringer tilbage ${esc(facts.callback)}, og I får et fast tilbud ${esc(facts.quoteTime)}.`,
+        `Vil I høre mere om ${about.trim()}?`,
+        { label: "Kontakt os", href: KONTAKT },
+        { label: "Send os en mail", href: "mailto:" + site.email },
+        { eyebrow: "Kontakt os" },
+    );
 }
 
 // ── The overview: every box on the site on one page, /internal/cta/ ──
@@ -168,7 +187,7 @@ ${body}
     return boxes.length;
 }
 
-module.exports = { cta, BUTTONS, writeOverview };
+module.exports = { cta, kontakt, BUTTONS, writeOverview };
 
 if (require.main === module) {
     const n = writeOverview(path.resolve(__dirname, "..", "_site"));
