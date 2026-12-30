@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "rm -rf _site && eleventy && node tools/check-css.js && node tools/check-content.js && node tools/photo-inventory.js && node tools/cta.js && node tools/page-overview.js",
+    "build": "rm -rf _site && eleventy && node tools/check-css.js && node tools/check-content.js && node tools/photo-inventory.js && node tools/cta.js && node tools/page-overview.js && node tools/styling-overview.js && node tools/problems-overview.js",
     "serve": "eleventy --serve",
     "preview": "npm run build && eleventy-dev-server --dir=_site --port=8080",
     "test": "echo \"Error: no test specified\" && exit 1",

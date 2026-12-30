@@ -423,6 +423,21 @@ function main() {
     for (const c of known.undefined) if (!current.undefined.includes(c)) stale.push(`"${c}" is no longer undefined`);
     for (const c of known.unused) if (!current.unused.includes(c)) stale.push(`"${c}" is no longer unused`);
 
+    // For /internal/problems/ (tools/problems-overview.js). Local only.
+    if (process.env.NETLIFY !== "true") {
+        // Outside _site, so the local --serve site can show the last real build.
+        const out = path.join(ROOT, "node_modules", ".cache", "dfmg-checks");
+        fs.mkdirSync(out, { recursive: true });
+        fs.writeFileSync(path.join(out, "css.json"), JSON.stringify({
+            at: new Date().toISOString(), counts: current.counts, errors, stale, allow,
+            known: { undefined: known.undefined.filter((c) => current.undefined.includes(c)), unused: known.unused.filter((c) => current.unused.includes(c)) },
+            details: {
+                pageNamedClasses: result.pageNamed, headingOutline: result.headings, cardScheme: result.cards,
+                bemStructure: [...result.bem].map(([b, f]) => `${b} (${[...f][0]})`),
+            },
+        }, null, 2));
+    }
+
     if (stale.length) {
         console.log(`check-css: ${stale.length} improvement(s) since the baseline. Run "npm run css:baseline" so they cannot come back:`);
         for (const s of stale) console.log("  + " + s);

@@ -30,6 +30,8 @@ const OVERVIEWS = [
     ["pages", "Pages", "/internal/pages/"],
     ["cta", "CTA boxes", "/internal/cta/"],
     ["photos", "Photos", "/internal/photos/"],
+    ["styling", "Styling", "/internal/styling/"],
+    ["problems", "Known problems", "/internal/problems/"],
 ];
 
 const PHONE = { width: 390, height: 844, scale: 0.5 };
@@ -133,7 +135,13 @@ body[data-ix-kind="phone"] .ix-row { grid-template-columns: repeat(12, max-conte
 .ix-shot--phone { height: ${PHONE.height * PHONE.scale}px; }
 .ix-shot--desktop { height: ${DESKTOP.height * DESKTOP.scale}px; }
 /* A preview of one part of a page is low; its real height comes when it has loaded. */
-.ix-shot--crop { height: 180px; }
+.ix-shot--crop { height: 120px; }
+.ix-shot[data-empty] { height: 64px; }
+.ix-shot[data-empty] iframe { visibility: hidden; }
+.ix-shot[data-empty]::after { content: "Not shown at this size"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: #64748b; }
+/* A tile: a small thing with no page behind it (a colour, a size). */
+body[data-ix-kind] .ix-item.ix-item--tile { width: 220px; }
+.ix-item--tile .ix-item__head h3 { font: 600 13px/1.5 ui-monospace, monospace; }
 .ix-shot iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
 .ix-shot--phone iframe { transform: scale(${PHONE.scale}); }
 .ix-shot--desktop iframe { transform: scale(${DESKTOP.scale}); }
@@ -151,14 +159,16 @@ function frame(url, crop = "") {
 }
 
 // One thing on a board. id: what a flag is saved under (and shown in the copy).
-function item({ id, title, sub = "", lang = "", body }) {
-    return `<article class="ix-item" data-flag-id="${esc(id)}"${lang ? ` data-lang="${lang}"` : ""}>` +
+// side, lang: shown on that side or in that language only. tile: a small one.
+function item({ id, title, sub = "", lang = "", side = "", tile = false, body }) {
+    return `<article class="ix-item${tile ? " ix-item--tile" : ""}" data-flag-id="${esc(id)}"${lang ? ` data-lang="${lang}"` : ""}${side ? ` data-side="${side}"` : ""}>` +
         `<header class="ix-item__head"><div class="ix-item__name"><h3>${title}</h3><code>${esc(sub || id)}</code></div>` +
         `<button type="button" class="ix-flag">Flag</button></header><p class="ix-note" hidden></p>${body}</article>`;
 }
 
 // A whole board overview. groups: [{ name, side, count, items: [html] }].
-function boardPage({ key, title, summary, groups }) {
+// head: more for the <head> (styles the items of this overview need).
+function boardPage({ key, title, summary, groups, head = "" }) {
     const shown = groups.filter((g) => g.items.length);
     return `<!DOCTYPE html>
 <html lang="en">
@@ -167,7 +177,7 @@ function boardPage({ key, title, summary, groups }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(title)} · DFMG internal</title>
-<style>${BOARD_CSS}${BAR_CSS}</style>
+<style>${BOARD_CSS}${BAR_CSS}</style>${head}
 </head>
 <body>
 ${bar({ key, summary, groups: shown.map((g) => ({ name: g.name, side: g.side, count: g.count ?? g.items.length })) })}
@@ -339,13 +349,26 @@ function client(cfg) {
             f.style.height = screen + "px";
             var h = Math.max(screen, root.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
             f.style.height = h + "px";
-            var part = f.dataset.crop ? doc.querySelector(f.dataset.crop) : null;
+            var part = null, r = null;
+            if (f.dataset.crop) {
+                // The first one that can be seen: a menu may hold a hidden copy.
+                var all = doc.querySelectorAll(f.dataset.crop);
+                for (var i = 0; i < all.length && !part; i++) {
+                    r = all[i].getBoundingClientRect();
+                    if (r.width > 0 && r.height > 0 && r.right > 0 && r.left < f.clientWidth) part = all[i];
+                }
+            }
+            f.parentNode.toggleAttribute("data-empty", !!f.dataset.crop && !part);
             if (part) {
                 // Only this part of the page, with a little of what is around it.
-                var r = part.getBoundingClientRect(), pad = 24;
-                var top = Math.max(0, r.top + doc.defaultView.scrollY - pad);
-                f.style.transform = "scale(" + scale + ") translateY(" + -top + "px)";
+                var pad = 24;
+                var top = Math.max(0, r.top + doc.defaultView.scrollY - pad), left = Math.max(0, r.left - pad);
+                var wide = Math.min(f.clientWidth - left, r.right + pad - left);
+                f.style.transform = "scale(" + scale + ") translate(" + -left + "px," + -top + "px)";
+                f.parentNode.style.width = (wide * scale) + "px";
                 f.parentNode.style.height = ((r.height + 2 * pad) * scale) + "px";
+            } else if (f.dataset.crop) {
+                f.parentNode.style.width = f.parentNode.style.height = "";
             } else {
                 f.parentNode.style.height = (h * scale) + "px";
             }

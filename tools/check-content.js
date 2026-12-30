@@ -335,6 +335,14 @@ function shotPlaceholders() {
 
 // ----------------------------------------------------------------------- main
 
+function writeReport(report) {
+    if (process.env.NETLIFY === "true") return;
+    // Outside _site, so the local --serve site can show the last real build.
+    const out = path.join(ROOT, "node_modules", ".cache", "dfmg-checks");
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, "content.json"), JSON.stringify({ at: new Date().toISOString(), ...report }, null, 2));
+}
+
 function main() {
     if (!fs.existsSync(SITE)) {
         console.error("check-content: no _site; run the Eleventy build first.");
@@ -366,6 +374,10 @@ function main() {
     const known = new Set(baseline.known || []);
     const fresh = problems.filter((p) => !known.has(p.id));
     const fixed = [...known].filter((id) => !current.includes(id));
+    const shots = shotPlaceholders();
+    // For /internal/problems/ (tools/problems-overview.js): everything found,
+    // known or new. Local only, like the other overviews.
+    writeReport({ problems: problems.map((p) => ({ ...p, known: known.has(p.id) })), fixed, shots });
 
     if (fixed.length) {
         console.log(`check-content: ${fixed.length} improvement(s) since the baseline. Run "npm run content:baseline" so they cannot come back:`);
@@ -378,7 +390,6 @@ function main() {
         process.exit(1);
     }
 
-    const shots = shotPlaceholders();
     if (shots.length) {
         const strict = process.env.CONTEXT === "production" || process.env.STRICT_PLACEHOLDERS === "1";
         const list = shots.map((s) => `  - ${s.url}: ${s.id}`).join("\n");

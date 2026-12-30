@@ -13,6 +13,8 @@ const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
 const { cta, kontakt, writeOverview } = require("./tools/cta");
 const { writePageOverview } = require("./tools/page-overview");
 const { run: writePhotoInventory } = require("./tools/photo-inventory");
+const { writeStylingOverview } = require("./tools/styling-overview");
+const { writeProblemsOverview } = require("./tools/problems-overview");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -232,7 +234,10 @@ module.exports = function (eleventyConfig) {
   // /internal/cta/ shows every box on one page. npm run build writes it as
   // its last step; the --serve site has no such step, so it is written here.
   // /internal/pages/ shows every page as a phone and a desktop preview
-  // (tools/page-overview.js), from the pages of this build.
+  // (tools/page-overview.js), from the pages of this build. /internal/styling/
+  // and /internal/problems/ are written the same way. The checks do not run
+  // here (a --serve folder is no whole build), so the problems are those of
+  // the last npm run build.
   if (process.argv.includes("--serve")) {
     eleventyConfig.on("eleventy.after", ({ dir, results } = {}) => {
       const site = path.resolve((dir && dir.output) || "_site");
@@ -244,6 +249,8 @@ module.exports = function (eleventyConfig) {
         () => writePhotoInventory(built),
         () => writeOverview(site),
         () => writePageOverview(site, built.map((f) => "/" + path.relative(site, f).split(path.sep).join("/"))),
+        () => writeStylingOverview(site),
+        () => writeProblemsOverview(site),
       ]) {
         try { write(); } catch (e) { console.warn("[internal] " + e.message); }
       }
