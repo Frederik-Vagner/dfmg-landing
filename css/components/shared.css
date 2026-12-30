@@ -179,10 +179,6 @@
     gap: var(--space-md);
 }
 
-.chatbot__contact {
-    text-align: center;
-}
-
 .hero__content {
     text-align: center;
 }

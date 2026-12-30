@@ -202,29 +202,20 @@ function initializeChatbotFunctions() {
         }
     };
 
-    window.toggleCallbackForm = function() {
-        const callbackForm = document.getElementById('callbackForm');
-        if (callbackForm) {
-            callbackForm.classList.toggle('active');
-        }
-    };
-
-    window.closeCallbackForm = function() {
-        const callbackForm = document.getElementById('callbackForm');
-        if (callbackForm) {
-            callbackForm.classList.remove('active');
-        }
-    };
-
     // Chatbot tab switching and FAQ toggle via event delegation
     document.addEventListener('click', function(e) {
         if (!e.target || typeof e.target.closest !== 'function') return;
+        // A tab, or a link inside the widget that opens one.
         var tabEl = e.target.closest('[data-chatbot-tab]');
         if (tabEl) {
-            document.querySelectorAll('[data-chatbot-tab]').forEach(function(t) { t.classList.remove('active'); });
-            tabEl.classList.add('active');
+            var tabName = tabEl.getAttribute('data-chatbot-tab');
+            document.querySelectorAll('.chatbot__tab').forEach(function(t) {
+                var on = t.getAttribute('data-chatbot-tab') === tabName;
+                t.classList.toggle('active', on);
+                t.setAttribute('aria-selected', String(on));
+            });
             document.querySelectorAll('.chatbot__panel').forEach(function(c) { c.classList.remove('active'); });
-            document.getElementById(tabEl.getAttribute('data-chatbot-tab') + '-tab').classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
             return;
         }
 
@@ -246,10 +237,19 @@ function initializeChatbotFunctions() {
         if (action) {
             var actionName = action.getAttribute('data-action');
             if (actionName === 'submit-callback') window.submitCallbackRequest();
-            else if (actionName === 'toggle-callback-form') window.toggleCallbackForm();
             else if (actionName === 'send-message') window.sendMessage();
-            else if (actionName === 'call-direct') window.callDirect();
+            else if (actionName === 'close-chatbot') {
+                window.toggleChatbot();
+                document.getElementById('chatbotButton').focus();
+            }
         }
+    });
+
+    // Enter in a field does what the button next to it does.
+    document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter') return;
+        if (e.target.id === 'callbackPhone') window.submitCallbackRequest();
+        else if (e.target.id === 'chatInput') window.sendMessage();
     });
 
     window.sendMessage = function() {
@@ -263,14 +263,6 @@ function initializeChatbotFunctions() {
             window.open(`mailto:${window.DFMG.email}?subject=Spørgsmål fra chatbot&body=Hej DFMG,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0AVenlig hilsen`, '_blank');
             input.value = '';
         }
-    };
-
-    window.callDirect = function() {
-        window.open('tel:' + window.DFMG.phone, '_self');
-    };
-
-    window.sendEmail = function() {
-        window.open('mailto:' + window.DFMG.email + '?subject=Henvendelse fra website', '_blank');
     };
 
     window.submitCallbackRequest = function() {
@@ -304,7 +296,6 @@ function initializeChatbotFunctions() {
         }).then(function(res) {
             if (!res.ok) throw new Error('send failed');
             window.showNotification('Tak! Vi ringer tilbage samme dag (hverdage 8–16).');
-            document.getElementById('callbackForm').classList.remove('active');
             phoneInput.value = '';
         }).catch(function() {
             window.showNotification('Noget gik galt. Ring til os på ' + window.DFMG.phoneDisplay + ' i stedet.');
