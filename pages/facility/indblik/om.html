@@ -70,15 +70,6 @@ description: "Mød holdet bag DFMG: medarbejderne, der løser opgaverne hos jer,
     </section>
 
     <!-- CTA -->
-    <section class="section">
-        <div class="container">
-            <div class="cta">
-                <h2 class="cta__title">Lad os tage en snak</h2>
-                <p class="cta__text">Fortæl os om jeres lokaler og jeres behov, eller se de ledige job, hvis du vil være en del af holdet.</p>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Kontakt os</a>
-                    <a href="/pages/facility/indblik/soeg-job.html" class="btn btn--ghost btn--md">Søg job her</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% cta "Lad os tage en snak", "kontakt", "job" %}
+    Fortæl os om jeres lokaler og jeres behov, eller se de ledige job, hvis du vil være en del af holdet.
+    {% endcta %}

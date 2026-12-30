@@ -199,25 +199,6 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="section">
-        <div class="container">
-            <div class="cta cta--primary">
-                <div class="cta__title">{{ t.cta.title }}</div>
-                <div class="cta__text">{{ t.cta.body }}</div>
-                <ol class="cta__steps">
-                    {% for step in t.cta.steps %}<li class="cta__step">{{ step }}</li>{% endfor %}
-                </ol>
-                <div class="stack">
-                    <div class="cluster cluster--center">
-                        <a href="{{ prefix }}/demo.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:calendar-checkmark-20-filled" inline></iconify-icon> {{ t.cta.cta_demo }}</a>
-                        <a href="{{ prefix }}/pricing.html" class="btn btn--ghost btn--md">{{ t.cta.cta_pricing }}</a>
-                    </div>
-                    <div class="trust-row trust-row--on-dark">
-                        <div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> {{ t.cta.trust1 }}</div>
-                        <div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> {{ t.cta.trust2 }}</div>
-                        <div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> {{ t.cta.trust3 }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% cta t.cta.title, { label: t.cta.cta_demo, href: prefix + "/demo.html" }, { label: t.cta.cta_pricing, href: prefix + "/pricing.html" }, { variant: "primary", steps: t.cta.steps, trust: [t.cta.trust1, t.cta.trust2, t.cta.trust3] } %}
+    {{ t.cta.body }}
+    {% endcta %}

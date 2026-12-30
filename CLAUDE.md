@@ -84,6 +84,18 @@ Never delete or rename images, pages or articles. A removal is a request in the 
 
 **Questions and answers:** `_data/faq.json` holds every question once. `items` is the question and its answer; `shownOn` lists which questions a place shows and in what order: `kontakt` (the contact page, which also gives them to search engines), `rengoering`, `vinduespudsning`, `chat` (the chat bubble) and the customer pages by their slug (`kontorrengoering`, `restaurantrengoering`). Write facts as `{facts.area}`, `{site.phoneDisplay}` or `{facts.team|capitalize}`, never typed out; the build fails on one that does not exist, on a question shown nowhere and on a `TODO`. Change the wording there, not in the pages.
 
+**The box that closes a page** (call to action) is written once, in `tools/cta.js`. A page asks for it:
+
+```
+{% cta "Få et fast tilbud på jeres rengøring", "tilbud" %}
+Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}.
+{% endcta %}
+```
+
+- The first button is green and is one of the standard ones: `"tilbud"` (Få et fast tilbud), `"kontakt"` (Kontakt os), `"job"` (Søg job her), `"uopfordret"` (Søg uopfordret). A page's own button is `{ label: "…", href: "…" }`.
+- A second, white button is optional and must lead somewhere else than the first; the build fails on two buttons with the same address.
+- One box per page, at the end. Change the title and the text; don't write the box's markup by hand and don't add icons to its buttons.
+
 ## Images
 
 1. Reuse an existing photo where it fits. The work queue is the photo inventory: run `npm run preview` and open `/internal/photos/`. It is built locally only and never deployed.

@@ -153,19 +153,4 @@ scripts:
     </section>
 
     <!-- Contact CTA Section -->
-    <section class="section">
-        <div class="container">
-            <div class="cta">
-                <h2 class="cta__title">Sådan kommer I i gang</h2>
-                <ol class="cta__steps">
-                    <li class="cta__step">Ring eller skriv til os</li>
-                    <li class="cta__step">Vi ringer tilbage {{ facts.callback }}</li>
-                    <li class="cta__step">Fast tilbud {{ facts.quoteTime }}</li>
-                    <li class="cta__step">Opstart typisk {{ facts.startTime }}</li>
-                </ol>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et fast tilbud</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% cta "Sådan kommer I i gang", "tilbud", none, { steps: ["Ring eller skriv til os", "Vi ringer tilbage " + facts.callback, "Fast tilbud " + facts.quoteTime, "Opstart typisk " + facts.startTime] } %}{% endcta %}

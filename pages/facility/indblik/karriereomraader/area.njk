@@ -58,22 +58,12 @@ pagination:
         </div>
     </section>
 
-    <section class="section">
-        <div class="container">
-            <div class="cta">
-                {%- if openJobs.length %}
-                <h2 class="cta__title">Vil du være en del af holdet?</h2>
-                <p class="cta__text">Vælg et job, og send din ansøgning på mail. Er du i tvivl, så skriv til os først.</p>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/indblik/soeg-job.html" class="btn btn--success btn--md">Søg job her</a>
-                {%- else %}
-                <h2 class="cta__title">Er det noget for dig?</h2>
-                <p class="cta__text">Vi har ikke et opslag i {{ area.title | lower }} lige nu, men hører gerne fra dig.</p>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/indblik/soeg-job.html#uopfordret" class="btn btn--success btn--md">Søg uopfordret</a>
-                {%- endif %}
-                    <a href="/pages/facility/indblik/hvorfor-dfmg.html" class="btn btn--ghost btn--md">Hvorfor arbejde hos DFMG?</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {%- if openJobs.length %}
+    {% cta "Vil du være en del af holdet?", "job", { label: "Hvorfor arbejde hos DFMG?", href: "/pages/facility/indblik/hvorfor-dfmg.html" } %}
+    Vælg et job, og send din ansøgning på mail. Er du i tvivl, så skriv til os først.
+    {% endcta %}
+    {%- else %}
+    {% cta "Er det noget for dig?", "uopfordret", { label: "Hvorfor arbejde hos DFMG?", href: "/pages/facility/indblik/hvorfor-dfmg.html" } %}
+    Vi har ikke et opslag i {{ area.title | lower }} lige nu, men hører gerne fra dig.
+    {% endcta %}
+    {%- endif %}

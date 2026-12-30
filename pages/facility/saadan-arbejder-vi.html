@@ -85,14 +85,6 @@ description: "Faste aftaler på en fast plan, opgaverne i en fast rækkefølge o
     </section>
 
     <!-- CTA -->
-    <section class="section">
-        <div class="container">
-            <div class="cta">
-                <h2 class="cta__title">Få et fast tilbud {{ facts.quoteTime }}</h2>
-                <p class="cta__text">Fortæl os, hvad I har brug for, eller ring {{ site.phoneDisplay }} ({{ facts.phoneHours }}).</p>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Få et fast tilbud</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% cta "Få et fast tilbud " + facts.quoteTime, "tilbud" %}
+    Fortæl os, hvad I har brug for, eller ring {{ site.phoneDisplay }} ({{ facts.phoneHours }}).
+    {% endcta %}

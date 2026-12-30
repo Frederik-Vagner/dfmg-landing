@@ -93,15 +93,6 @@ description: "Hvad kan du regne med som en del af holdet hos DFMG? Læs om åben
     </section>
 
     <!-- CTA -->
-    <section class="section">
-        <div class="container">
-            <div class="cta">
-                <h2 class="cta__title">Vil du være en del af holdet?</h2>
-                <p class="cta__text">Se, hvad du kan arbejde med, eller gå direkte til de ledige job.</p>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/indblik/soeg-job.html" class="btn btn--success btn--md">Søg job her</a>
-                    <a href="/pages/facility/indblik/karriereomraader.html" class="btn btn--ghost btn--md">Karriereområder</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% cta "Vil du være en del af holdet?", "job", { label: "Karriereområder", href: "/pages/facility/indblik/karriereomraader.html" } %}
+    Se, hvad du kan arbejde med, eller gå direkte til de ledige job.
+    {% endcta %}

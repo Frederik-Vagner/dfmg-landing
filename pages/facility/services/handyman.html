@@ -295,15 +295,6 @@ scripts:
 {% include "partials/service-related.njk" %}
 
 <!-- Contact CTA Section -->
-<section class="section">
-    <div class="container">
-        <div class="cta">
-            <h2 class="cta__title">Få hjælp til det praktiske – når I har brug for det</h2>
-            <p class="cta__text">Også de små opgaver. Fortæl os, hvad der skal laves, så får I et fast tilbud {{ facts.quoteTime }}. Haster det, er der {{ facts.urgentHelp }}.</p>
-            <div class="cluster cluster--center">
-                <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md"><iconify-icon icon="fluent:call-20-filled" inline></iconify-icon>Få et tilbud</a>
-                <a href="/pages/facility/kontakt.html" class="btn btn--ghost btn--md"><iconify-icon icon="fluent:mail-20-filled" inline></iconify-icon>Kontakt os</a>
-            </div>
-        </div>
-    </div>
-</section>
+{% cta "Få hjælp til det praktiske, når I har brug for det", "tilbud" %}
+    Også de små opgaver. Fortæl os, hvad der skal laves, så får I et fast tilbud {{ facts.quoteTime }}. Haster det, er der {{ facts.urgentHelp }}.
+    {% endcta %}

@@ -111,15 +111,6 @@ description: "Sådan driver vi DFMG: åbne priser, dokumentation af hvert besøg
     </section>
 
     <!-- CTA -->
-    <section class="section">
-        <div class="container">
-            <div class="cta">
-                <h2 class="cta__title">Vil I vide mere?</h2>
-                <p class="cta__text">Se, hvordan et besøg foregår fra plan til dokumentation, eller spørg os.</p>
-                <div class="cluster cluster--center">
-                    <a href="/pages/facility/kontakt.html" class="btn btn--success btn--md">Kontakt os</a>
-                    <a href="/pages/facility/saadan-arbejder-vi.html" class="btn btn--ghost btn--md">Sådan arbejder vi</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% cta "Vil I vide mere?", "kontakt", { label: "Sådan arbejder vi", href: "/pages/facility/saadan-arbejder-vi.html" } %}
+    Se, hvordan et besøg foregår fra plan til dokumentation, eller spørg os.
+    {% endcta %}
