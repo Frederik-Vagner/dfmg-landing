@@ -65,15 +65,10 @@ const title = (file) => {
     return name[0].toUpperCase() + name.slice(1);
 };
 
-function classes(site) {
-    // Where each class is written first: that stylesheet is its home.
-    const home = new Map();
-    for (const file of walk(path.join(ROOT, "css"), ".css").sort()) {
-        const css = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-        for (const m of css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)) if (!home.has(m[1])) home.set(m[1], path.relative(ROOT, file).split(path.sep).join("/"));
-    }
-    // Which pages use it. The front page of a side first, then the short paths,
-    // so the sample comes from a page that is easy to recognise.
+// Which pages use each class: Map of class -> page addresses.
+function usage(site) {
+    // The front page of a side first, then the short paths, so a sample comes
+    // from a page that is easy to recognise.
     const order = (u) => (u === "/index.html" || u === PLATFORM + "index.html" ? "0" : "1") + String(u.length).padStart(4, "0") + u;
     const pages = walk(site, ".html").map((f) => "/" + path.relative(site, f).split(path.sep).join("/"))
         .filter((u) => !u.startsWith(PLATFORM + "da/")).sort((a, b) => (order(a) < order(b) ? -1 : 1));
@@ -85,6 +80,17 @@ function classes(site) {
         }
         for (const c of seen) { if (!used.has(c)) used.set(c, []); used.get(c).push(url); }
     }
+    return used;
+}
+
+function classes(site) {
+    // Where each class is written first: that stylesheet is its home.
+    const home = new Map();
+    for (const file of walk(path.join(ROOT, "css"), ".css").sort()) {
+        const css = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        for (const m of css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)) if (!home.has(m[1])) home.set(m[1], path.relative(ROOT, file).split(path.sep).join("/"));
+    }
+    const used = usage(site);
 
     // A block and its variants; the parts inside a block (block__part) are seen
     // in the block's own sample.
@@ -136,7 +142,7 @@ function writeStylingOverview(site) {
     return n;
 }
 
-module.exports = { writeStylingOverview };
+module.exports = { writeStylingOverview, usage };
 
 if (require.main === module) {
     const n = writeStylingOverview(path.join(ROOT, "_site"));

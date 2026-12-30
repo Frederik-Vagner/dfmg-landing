@@ -107,31 +107,12 @@ body[data-ix-side="facility"] [data-side="platform"], body[data-ix-side="platfor
 body[data-ix-lang="en"] [data-lang="da"], body[data-ix-lang="da"] [data-lang="en"] { display: none !important; }
 `;
 
-// The board and what lies on it.
-const BOARD_CSS = `
-* { box-sizing: border-box; }
-html, body { height: 100%; }
-body { margin: 0; display: flex; flex-direction: column; font: 15px/1.5 system-ui, sans-serif; color: #1e293b; background: #e2e8f0; overflow: hidden; }
-.ix-top { position: static; flex: none; }
-.ix-view { flex: 1; position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
-.ix-view[data-panning] { cursor: grabbing; }
-.ix-board { position: absolute; left: 0; top: 0; width: max-content; padding: 40px; transform-origin: 0 0; will-change: transform; }
-.ix-group { margin-bottom: 96px; }
-.ix-group h2 { margin: 0 0 20px; font-size: 40px; line-height: 1.2; color: #344767; }
-.ix-group h2 small { font-weight: 400; color: #64748b; }
-/* A long group wraps, so the board stays compact enough to see as a whole. */
-.ix-row { display: grid; grid-template-columns: repeat(8, max-content); align-items: start; gap: 56px 48px; }
-body[data-ix-kind="phone"] .ix-row { grid-template-columns: repeat(12, max-content); }
-.ix-item { flex: none; }
-.ix-item__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
-.ix-item__name { min-width: 0; }
-.ix-item__head h3 { margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ix-item__head code, .ix-item__sub { display: block; font-size: 12px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+// A live preview of a page: on a board, or small beside a row of a list.
+const SHOT_CSS = `
 .ix-shot { position: relative; display: block; overflow: hidden; border: 1px solid #94a3b8; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(15, 23, 42, .12); cursor: pointer; }
 .ix-item[data-flagged] .ix-shot { border-color: #b45309; box-shadow: 0 0 0 4px #fcd34d; }
-.ix-shot--phone, body[data-ix-kind="phone"] .ix-item { width: ${PHONE.width * PHONE.scale}px; }
-.ix-shot--desktop, body[data-ix-kind="desktop"] .ix-item { width: ${DESKTOP.width * DESKTOP.scale}px; }
+.ix-shot--phone { width: ${PHONE.width * PHONE.scale}px; }
+.ix-shot--desktop { width: ${DESKTOP.width * DESKTOP.scale}px; }
 .ix-shot--phone { height: ${PHONE.height * PHONE.scale}px; }
 .ix-shot--desktop { height: ${DESKTOP.height * DESKTOP.scale}px; }
 /* A preview of one part of a page is low; its real height comes when it has loaded. */
@@ -149,12 +130,44 @@ body[data-ix-kind] .ix-item.ix-item--tile { width: 220px; }
 body[data-ix-kind="phone"] .ix-shot--desktop, body[data-ix-kind="desktop"] .ix-shot--phone { display: none; }
 `;
 
+// The board and what lies on it.
+const BOARD_CSS = `
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; font: 15px/1.5 system-ui, sans-serif; color: #1e293b; background: #e2e8f0; overflow: hidden; }
+.ix-top { position: static; flex: none; }
+.ix-view { flex: 1; position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
+.ix-view[data-panning] { cursor: grabbing; }
+.ix-board { position: absolute; left: 0; top: 0; width: max-content; padding: 40px; transform-origin: 0 0; will-change: transform; }
+.ix-group { margin-bottom: 96px; }
+.ix-group h2 { margin: 0 0 20px; font-size: 40px; line-height: 1.2; color: #344767; }
+.ix-group h2 small { font-weight: 400; color: #64748b; }
+/* A long group wraps, so the board stays compact enough to see as a whole. */
+.ix-row { display: grid; grid-template-columns: repeat(8, max-content); align-items: start; gap: 56px 48px; }
+body[data-ix-kind="phone"] .ix-row { grid-template-columns: repeat(12, max-content); }
+.ix-item { flex: none; }
+body[data-ix-kind="phone"] .ix-item { width: ${PHONE.width * PHONE.scale}px; }
+body[data-ix-kind="desktop"] .ix-item { width: ${DESKTOP.width * DESKTOP.scale}px; }
+.ix-item__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.ix-item__name { min-width: 0; }
+.ix-item__head h3 { margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ix-item__head code, .ix-item__sub { display: block; font-size: 12px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+${SHOT_CSS}
+`;
+
 // A live preview of a page on a board, in both sizes; the toggle shows one.
 // crop: a selector; the preview then shows only that part of the page.
-function frame(url, crop = "") {
-    const one = (kind, size) =>
-        `<a class="ix-shot ix-shot--${kind}${crop ? " ix-shot--crop" : ""}" href="${esc(url)}" target="_blank" rel="noopener" draggable="false" title="Open ${esc(url)} full size">` +
-        `<iframe data-src="${esc(url)}" data-screen="${size.height}" data-scale="${size.scale}"${crop ? ` data-crop="${esc(crop)}"` : ""} width="${size.width}" height="${size.height}" tabindex="-1" title="${kind}: ${esc(url)}"></iframe></a>`;
+// small: for a list, not a board: at most this many pixels wide, and without
+// a crop only the top of the page (one screen).
+function frame(url, crop = "", small = 0) {
+    const one = (kind, size) => {
+        const scale = small ? Math.min(size.scale, small / size.width) : size.scale;
+        // A crop finds its own size when it has loaded (data-fit: as large as fits).
+        const fit = !small ? "" : crop ? ` style="width:${Math.min(small, size.width)}px"` : ` style="width:${size.width * scale}px;height:${size.height * scale}px"`;
+        return `<a class="ix-shot ix-shot--${kind}${crop ? " ix-shot--crop" : ""}"${fit} href="${esc(url)}" target="_blank" rel="noopener" draggable="false" title="Open ${esc(url)} full size">` +
+            `<iframe data-src="${esc(url)}" data-screen="${size.height}" data-scale="${scale}"${crop ? ` data-crop="${esc(crop)}"` : ""}${small && !crop ? " data-top" : ""}${small && crop ? ` data-fit="${small}"` : ""}${small ? ` style="transform:scale(${scale})"` : ""} width="${size.width}" height="${size.height}" tabindex="-1" title="${kind}: ${esc(url)}"></iframe></a>`;
+    };
     return one("phone", PHONE) + one("desktop", DESKTOP);
 }
 
@@ -342,6 +355,7 @@ function client(cfg) {
         for (var s = 0; s < doc.styleSheets.length; s++) { try { walk(doc.styleSheets[s].cssRules); } catch (e) { /* a sheet from elsewhere */ } }
     }
     function whole(f) {
+        if (f.hasAttribute("data-top")) return;
         try {
             var doc = f.contentDocument, screen = +f.dataset.screen, scale = +f.dataset.scale, root = doc.documentElement;
             if (!root.hasAttribute("data-overview-fixed")) { fixScreenHeights(doc, screen); root.setAttribute("data-overview-fixed", ""); }
@@ -362,6 +376,7 @@ function client(cfg) {
             if (part) {
                 // Only this part of the page, with a little of what is around it.
                 var pad = 24;
+                if (f.dataset.fit) scale = Math.min(1, f.dataset.fit / Math.min(f.clientWidth, r.width + 2 * pad));
                 var top = Math.max(0, r.top + doc.defaultView.scrollY - pad), left = Math.max(0, r.left - pad);
                 var wide = Math.min(f.clientWidth - left, r.right + pad - left);
                 f.style.transform = "scale(" + scale + ") translate(" + -left + "px," + -top + "px)";
@@ -388,14 +403,14 @@ function client(cfg) {
             f.src = f.dataset.src; f.removeAttribute("data-src");
         }
     }
-    if (cfg.board) {
+    {
         var seen = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
                 if (!e.isIntersecting) return;
                 seen.unobserve(e.target);
                 var f = e.target.querySelector("iframe[data-src]"); if (f) { queue.push(f); next(); }
             });
-        }, { root: view, rootMargin: "200px" });
+        }, { root: view || null, rootMargin: "200px" });
         document.querySelectorAll(".ix-shot").forEach(function (s) { seen.observe(s); });
     }
 
@@ -456,4 +471,4 @@ function client(cfg) {
     paint(); apply(); announce();
 }
 
-module.exports = { bar, frame, item, boardPage, script, BAR_CSS, PHONE, DESKTOP, slug, esc };
+module.exports = { bar, frame, item, boardPage, script, BAR_CSS, SHOT_CSS, PHONE, DESKTOP, slug, esc };

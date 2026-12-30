@@ -23,6 +23,7 @@ const fs = require("fs");
 const path = require("path");
 const shell = require("./internal-shell");
 const { esc, slug } = shell;
+const { usage } = require("./styling-overview");
 
 const PLATFORM = "/pages/software/";
 
@@ -54,15 +55,42 @@ const json = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "
 const pageIn = (text) => (/(\/(?:index|pages\/[\w\/.-]+)\.html)/.exec(text) || [])[1] || "";
 const sideOf = (url) => (!url ? "" : url.startsWith(PLATFORM) ? "platform" : "facility");
 
-// One problem. id: what a flag is saved under.
-function row({ id, text, detail = "", url = "", fresh = false, link = "" }) {
+// ── What is shown to the right of a problem ──
+const WIDE = 360;
+// A page as a search engine lists it: for a problem with its title or description.
+function result(site, url) {
+    const file = path.join(site, url);
+    if (!fs.existsSync(file)) return "";
+    const html = fs.readFileSync(file, "utf8");
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+    const description = (html.match(/<meta name="?description"? content="([^"]*)"/) || [])[1] || "";
+    return `<div class="pr-result"><span class="pr-result__url">dfmg.dk${esc(url.replace(/(^|\/)index\.html$/, "$1"))}</span>` +
+        `<span class="pr-result__title">${title}</span><span class="pr-result__text">${description || "(no description)"}</span></div>`;
+}
+const picture = (src) => `<a class="pr-picture" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy"></a>`;
+// A class as it looks on the first page that uses it. A part of a block
+// (block__part) is shown as its whole block, where it can be recognised.
+const sample = (used, name) => (used.has(name) ? shell.frame(used.get(name)[0], `.${name.split("__")[0]}:has(.${name}), .${name}`, WIDE) : "");
+// The picture for a content problem, from the rule its id starts with.
+function visualOf(site, id, url) {
+    const rule = id.split(":")[0];
+    const image = /^(?:[a-z-]+:)?(images\/[^\s:]+\.(?:webp|png|jpe?g|svg|avif))/.exec(id);
+    if (image) return picture("/" + image[1]);
+    if (!url) return "";
+    return /^(title|description)/.test(rule) ? result(site, url) : shell.frame(url, "", WIDE);
+}
+
+// One problem. id: what a flag is saved under. visual: what is shown to the
+// right of it (a search result, a piece of the page, a photo).
+function row({ id, text, detail = "", url = "", fresh = false, link = "", visual = "" }) {
     const side = sideOf(url);
     return `<article class="pr${fresh ? " pr--new" : ""}" data-flag-id="${esc(id)}"${side ? ` data-side="${side}"` : ""}>` +
         `<div class="pr__main"><p class="pr__text">${fresh ? `<span class="pr__tag">New</span> ` : ""}${esc(text)}</p>` +
         (id !== text || detail ? `<p class="pr__meta">${id !== text ? `<code>${esc(id)}</code>${detail ? " · " : ""}` : ""}${esc(detail)}</p>` : "") +
-        `<p class="ix-note" hidden></p></div>` +
-        (url || link ? `<a href="${esc(link || url)}" target="_blank" rel="noopener">${link ? "Open" : "Open page"}</a>` : "") +
-        `<button type="button" class="ix-flag">Flag</button></article>`;
+        `<p class="ix-note" hidden></p>` +
+        `<p class="pr__do">${url || link ? `<a href="${esc(link || url)}" target="_blank" rel="noopener">${link ? "Open in photos" : "Open page"}</a>` : ""}` +
+        `<button type="button" class="ix-flag">Flag</button></p></div>` +
+        (visual ? `<div class="pr__visual">${visual}</div>` : "") + `</article>`;
 }
 
 function photoRows(site) {
@@ -74,6 +102,8 @@ function photoRows(site) {
     return rows.filter((r) => r[1] === "missing" || r[1] === "stand-in").map((r) => row({
         id: r[0], text: `${r[1] === "missing" ? "No photo" : "Stand-in photo"}: ${r[4] || r[0]}`, detail: r[5], url: r[3],
         link: "/internal/photos/#slot=" + encodeURIComponent(r[0]),
+        // The photo in the slot now, or the page where the photo is missing.
+        visual: r[7] ? picture(r[7]) : r[3] ? shell.frame(r[3], "", WIDE) : "",
     }));
 }
 
@@ -86,11 +116,15 @@ function writeProblemsOverview(site) {
     const at = [content, css].filter(Boolean).map((r) => r.at).sort()[0];
     const when = at ? new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
 
+    const used = usage(site);
     const groups = [];
     const add = (name, note, rows) => { if (rows.length) groups.push({ name, note, rows }); };
 
     if (content) {
-        const one = (p) => row({ id: p.id, text: p.message, url: pageIn(p.id) || pageIn(p.message), fresh: !p.known });
+        const one = (p) => {
+            const url = pageIn(p.id) || pageIn(p.message);
+            return row({ id: p.id, text: p.message, url, fresh: !p.known, visual: visualOf(site, p.id, url) });
+        };
         const seen = new Set();
         const unique = content.problems.filter((p) => !seen.has(p.id) && seen.add(p.id));
         add("New content problems", "These fail the build. Fix them; the baseline is not for new problems.", unique.filter((p) => !p.known).map(one));
@@ -100,21 +134,23 @@ function writeProblemsOverview(site) {
         add("New styling problems", "These fail the build.", css.errors.map((e) => row({ id: e, text: e, fresh: true })));
         const counts = Object.entries(css.counts).filter(([, n]) => n > 0).map(([k, n]) => row({
             id: k, text: `${COUNTS[k] || k}: ${n}`, detail: ((css.details || {})[k] || []).join(", "),
+            // The first of the classes it names that a page uses.
+            visual: ((css.details || {})[k] || []).map((c) => sample(used, c)).find(Boolean) || "",
         }));
         const classes = [
-            ...css.known.undefined.map((c) => row({ id: "." + c, text: `Class "${c}" is used but has no CSS rule` })),
+            ...css.known.undefined.map((c) => row({ id: "." + c, text: `Class "${c}" is used but has no CSS rule`, visual: sample(used, c) })),
             ...css.known.unused.map((c) => row({ id: "." + c, text: `Class "${c}" is defined in CSS but nothing uses it` })),
         ];
         add("Styling", "The counts of check-css.js that are above zero (tools/css-baseline.json). They may only go down.", [...counts, ...classes]);
     }
     add("Photos", "Slots without a real photo. The photo inventory has the briefs and the candidates.", photoRows(site));
-    if (content) add("Screenshot placeholders", "Allowed on a deploy preview; a production build fails on them.", content.shots.map((s) => row({ id: s.id, text: `Screenshot placeholder: ${s.id}`, url: s.url })));
+    if (content) add("Screenshot placeholders", "Allowed on a deploy preview; a production build fails on them.", content.shots.map((s) => row({ id: s.id, text: `Screenshot placeholder: ${s.id}`, url: s.url, visual: shell.frame(s.url, `[data-shot-placeholder="${s.id}"]`, WIDE) })));
     add("Fixed since the baseline", "Run the baseline command so these cannot come back.", [
         ...(content ? content.fixed.map((id) => row({ id, text: `Fixed: ${id}`, detail: "npm run content:baseline", url: pageIn(id) })) : []),
         ...(css ? css.stale.map((s) => row({ id: s, text: `Fixed: ${s}`, detail: "npm run css:baseline" })) : []),
     ]);
     if (css) add("Allowed exceptions", "Classes the styling check lets through on purpose, with the reason (\"allow\" in tools/css-baseline.json).",
-        Object.entries(css.allow || {}).map(([c, why]) => row({ id: "." + c, text: `.${c}`, detail: why })));
+        Object.entries(css.allow || {}).map(([c, why]) => row({ id: "." + c, text: `.${c}`, detail: why, visual: sample(used, c) })));
 
     const total = groups.filter((g) => g.name !== "Allowed exceptions").reduce((n, g) => n + g.rows.length, 0);
     const missing = [!content && "check-content.js", !css && "check-css.js"].filter(Boolean);
@@ -149,7 +185,19 @@ body[data-ix-side="platform"] .pr-group:not(:has(.pr:not([data-side]))):not(:has
 .pr__meta { margin: 2px 0 0; font-size: 13px; color: #475569; overflow-wrap: anywhere; }
 .pr__meta code { font-size: 12px; }
 .pr .ix-note { margin: 8px 0 0; }
-.pr a { flex: none; font-size: 13px; color: #1a5fd0; white-space: nowrap; padding-top: 3px; }
+.pr__do { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; }
+.pr__do a { font-size: 13px; color: #1a5fd0; }
+/* To the right: what the problem looks like. */
+.pr__visual { flex: none; width: ${WIDE}px; display: flex; justify-content: flex-end; }
+.pr__visual .ix-shot { max-width: 100%; }
+.pr-result { width: 100%; padding: 10px 12px; font: 13px/1.45 arial, sans-serif; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; }
+.pr-result span { display: block; overflow-wrap: anywhere; }
+.pr-result__url { font-size: 12px; color: #4d5156; }
+.pr-result__title { font-size: 17px; line-height: 1.3; color: #1a0dab; margin: 2px 0; }
+.pr-result__text { color: #4d5156; }
+.pr-picture img { display: block; max-width: ${WIDE}px; max-height: 200px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+@media (max-width: 800px) { .pr { flex-wrap: wrap; } .pr__visual { width: 100%; justify-content: flex-start; } }
+${shell.SHOT_CSS}
 .pr-empty { padding: 16px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; }
 ${shell.BAR_CSS}
 </style>
