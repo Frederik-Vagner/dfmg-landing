@@ -10,6 +10,8 @@
 //              meta description of 70–160, and no two indexable pages share
 //              either. Longer ones are cut off in search results, shorter
 //              descriptions get replaced by Google with text it picks itself.
+//              A noindex page is in no search result, so the length of its
+//              description is not measured.
 //   links      every internal link, image (src and srcset), script and
 //              stylesheet points at a file in the build (or a redirect in
 //              netlify.toml), and every #anchor at an id on the target page.
@@ -135,7 +137,9 @@ function checkPages() {
         else if (title.length > TITLE_MAX) report(`title-length:${url}`, `${url}: title is ${title.length} characters, at most ${TITLE_MAX} ("${title}")`);
         if (redirect) { /* only its links are checked */ }
         else if (!description) report(`description-missing:${url}`, `${url} has no meta description`);
-        else if (description.length < DESCRIPTION[0] || description.length > DESCRIPTION[1]) {
+        // The length is about how a search result looks, so it is measured on
+        // the pages a search engine may show (not on a noindex page).
+        else if (!noindex && (description.length < DESCRIPTION[0] || description.length > DESCRIPTION[1])) {
             report(`description-length:${url}`, `${url}: description is ${description.length} characters, should be ${DESCRIPTION[0]}–${DESCRIPTION[1]} ("${description}")`);
         }
         if (!noindex && !redirect) {
