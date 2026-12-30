@@ -5,6 +5,8 @@ articleTitle: "Hvad laver en piccoline, og hvornår giver en piccoline-ordning m
 date: 2026-12-30
 readTime: 4
 author: dfmg
+image: /images/article/kaffestation-kontor.webp
+imageAlt: "To kolleger taler sammen ved kaffemaskinen i et kontorkøkken"
 relatedServices: [picoline]
 excerpt: "Hvem tømmer opvaskemaskinen, fylder kaffen op og gør mødelokalet klar? En piccoline tager kontorets praktiske opgaver. Her er, hvad ordningen dækker, og hvad I bør aftale."
 ---

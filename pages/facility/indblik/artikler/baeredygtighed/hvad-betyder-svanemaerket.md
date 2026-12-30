@@ -5,6 +5,8 @@ articleTitle: "Hvad betyder Svanemærket på rengøringsmidler og papir?"
 date: 2026-12-30
 readTime: 4
 author: dfmg
+image: /images/article/sprayflaske-haand.webp
+imageAlt: "Hånd holder en hvid sprayflaske uden etiket mod en grøn baggrund"
 relatedServices: [produkter]
 excerpt: "Svanemærket er mere end et grønt logo. Her er, hvad mærket kræver af rengøringsmidler og papirprodukter, hvem der kontrollerer det, og hvordan I selv kan tjekke et produkt."
 ---
