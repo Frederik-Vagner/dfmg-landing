@@ -10,7 +10,7 @@ const { danishDate, isoDate } = require("./tools/dates");
 const { validateJobsFile, validateSegmentsFile, validateCleaningPlanFile, liveJobs } = require("./tools/schemas");
 const { organisation } = require("./tools/jsonld");
 const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
-const { cta } = require("./tools/cta");
+const { cta, writeOverview } = require("./tools/cta");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -224,6 +224,11 @@ module.exports = function (eleventyConfig) {
   // The box that closes a page: {% cta "Title", "tilbud" %}text{% endcta %}.
   // One markup and one set of standard buttons for every page (tools/cta.js).
   eleventyConfig.addPairedShortcode("cta", cta);
+  // /internal/cta/ shows every box on one page. npm run build writes it as
+  // its last step; the --serve site has no such step, so it is written here.
+  if (process.argv.includes("--serve")) {
+    eleventyConfig.on("eleventy.after", ({ dir } = {}) => { writeOverview(path.resolve((dir && dir.output) || "_site")); });
+  }
 
   // Ignores are defined in .eleventyignore. Markdown files are ignored by
   // name there (CLAUDE.md, docs/ …), because articles are Markdown.

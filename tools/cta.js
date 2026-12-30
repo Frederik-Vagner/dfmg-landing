@@ -86,4 +86,90 @@ function cta(content, title, first, second, options = {}) {
         `</div></div></section>`;
 }
 
-module.exports = { cta, BUTTONS };
+// ── The overview: every box on the site on one page, /internal/cta/ ──
+// Read from the built pages, so it shows what a visitor gets. Built locally
+// only (npm run build, npm run preview and the --serve site); never on
+// Netlify, like the photo inventory.
+
+const fs = require("fs");
+const path = require("path");
+
+function htmlFiles(dir, out = []) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) { if (e.name !== "internal") htmlFiles(p, out); }
+        else if (e.name.endsWith(".html")) out.push(p);
+    }
+    return out;
+}
+
+const GROUPS = [
+    ["Facility", (url) => !url.startsWith("/pages/software/")],
+    ["Platform (English)", (url) => url.startsWith("/pages/software/") && !url.startsWith("/pages/software/da/")],
+    ["Platform (dansk)", (url) => url.startsWith("/pages/software/da/")],
+];
+
+function writeOverview(site) {
+    if (process.env.NETLIFY === "true") return 0;
+    const boxes = [];
+    let styles = "";
+    for (const file of htmlFiles(site).sort()) {
+        const html = fs.readFileSync(file, "utf8");
+        if (!styles) styles = (html.match(/<link[^>]+rel="?stylesheet"?[^>]*>/g) || []).join("\n");
+        const url = "/" + path.relative(site, file).split(path.sep).join("/");
+        const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || url;
+        const box = /<div class="?cta[ ">]/g;
+        for (let m; (m = box.exec(html)); ) {
+            const start = html.lastIndexOf("<section", m.index);
+            const end = html.indexOf("</section>", m.index);
+            if (start < 0 || end < 0) continue;
+            const section = html.slice(start, end + "</section>".length);
+            const buttons = [...section.matchAll(/<a href="?([^" >]+)"?[^>]*>([^<]*)<\/a>/g)].map((b) => `${b[2].trim()} → ${b[1]}`);
+            boxes.push({ url, title, section, buttons });
+        }
+    }
+
+    const groups = GROUPS.map(([name, test]) => [name, boxes.filter((b) => test(b.url))]).filter(([, list]) => list.length);
+    const body = groups.map(([name, list]) =>
+        `<h2 class="overview__group">${esc(name)} · ${list.length}</h2>` +
+        list.map((b) =>
+            `<div class="overview__item"><p class="overview__page"><a href="${esc(b.url)}">${b.title}</a><br><code>${esc(b.url)}</code>` +
+            `<br>${b.buttons.map(esc).join(" &nbsp;·&nbsp; ")}</p>${b.section}</div>`).join("")).join("");
+
+    const out = path.join(site, "internal", "cta");
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, "index.html"), `<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Call-to-action boxes · DFMG internal</title>
+${styles}
+<style>
+html, body { background: #fff; }
+.overview { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem 0; font-family: system-ui, sans-serif; }
+.overview__group { max-width: 1200px; margin: 3rem auto 0; padding: 1rem 1rem 0; border-top: 2px solid #344767; font-family: system-ui, sans-serif; font-size: 1.5rem; }
+.overview__item .section { padding-block: 1rem 2rem; }
+.overview__page { max-width: 1200px; margin: 2rem auto 0; padding: 0 1rem; font-family: system-ui, sans-serif; font-size: .875rem; line-height: 1.6; color: #475569; }
+.overview__page a { font-weight: 600; color: #344767; }
+</style>
+</head>
+<body>
+<div class="overview">
+<h1>Call-to-action boxes</h1>
+<p>${boxes.length} boxes, read from the built pages. Each one comes from the <code>cta</code> shortcode (tools/cta.js). Local only; never deployed.</p>
+</div>
+${body}
+</body>
+</html>
+`);
+    return boxes.length;
+}
+
+module.exports = { cta, BUTTONS, writeOverview };
+
+if (require.main === module) {
+    const n = writeOverview(path.resolve(__dirname, "..", "_site"));
+    console.log(n ? `cta: ${n} boxes → /internal/cta/` : "cta: overview not written (Netlify build)");
+}

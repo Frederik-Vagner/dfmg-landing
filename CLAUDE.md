@@ -94,6 +94,7 @@ Fortæl os om jeres lokaler, så får I et fast tilbud {{ facts.quoteTime }}.
 
 - The first button is green and is one of the standard ones: `"tilbud"` (Få et fast tilbud), `"kontakt"` (Kontakt os), `"job"` (Søg job her), `"uopfordret"` (Søg uopfordret). A page's own button is `{ label: "…", href: "…" }`.
 - A second, white button is optional and must lead somewhere else than the first; the build fails on two buttons with the same address.
+- See every box on one page: `npm run preview` and open `/internal/cta/` (local only, never deployed).
 - One box per page, at the end. Change the title and the text; don't write the box's markup by hand and don't add icons to its buttons.
 
 ## Images
