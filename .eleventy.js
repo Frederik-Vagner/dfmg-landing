@@ -10,6 +10,7 @@ const { danishDate, isoDate } = require("./tools/dates");
 const { validateJobsFile, validateSegmentsFile, validateCleaningPlanFile, liveJobs } = require("./tools/schemas");
 const { organisation } = require("./tools/jsonld");
 const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
+const { cta, kontakt, writeOverview } = require("./tools/cta");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -219,6 +220,18 @@ module.exports = function (eleventyConfig) {
     if (!(variant in CALLOUTS)) throw new Error(`callout: unknown variant "${variant}" (use "success" or none)`);
     return `<div class="${CALLOUTS[variant]}">\n\n${content.trim()}\n\n</div>`;
   });
+
+  // The box that closes a page, one markup for every page (tools/cta.js).
+  // {% kontakt "vores løsninger" %} is the contact box of the customer pages:
+  // the same content everywhere, only what it is about changes.
+  // {% cta "Title", "job" %}text{% endcta %} is a box of the page's own.
+  eleventyConfig.addPairedShortcode("cta", cta);
+  eleventyConfig.addShortcode("kontakt", (about) => kontakt(about, { facts: readData("facts"), site: readData("site") }));
+  // /internal/cta/ shows every box on one page. npm run build writes it as
+  // its last step; the --serve site has no such step, so it is written here.
+  if (process.argv.includes("--serve")) {
+    eleventyConfig.on("eleventy.after", ({ dir } = {}) => { writeOverview(path.resolve((dir && dir.output) || "_site")); });
+  }
 
   // Ignores are defined in .eleventyignore. Markdown files are ignored by
   // name there (CLAUDE.md, docs/ …), because articles are Markdown.

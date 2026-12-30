@@ -75,15 +75,6 @@
     </section>
 
     <!-- CTA -->
-    <section class="section">
-        <div class="container">
-            <div class="cta cta--primary">
-                <div class="cta__title">{{ t.cta.title }}</div>
-                <div class="cta__text">{{ t.cta.body }}</div>
-                <div class="cluster cluster--center">
-                    <a href="{{ prefix }}/demo.html#request" class="btn btn--ghost btn--md">{{ t.cta.cta_contact }}</a>
-                    <a href="{{ prefix }}/demo.html" class="btn btn--success btn--md">{{ t.cta.cta_demo }}</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {% cta t.cta.title, { label: t.cta.cta_demo, href: prefix + "/demo.html" }, { label: t.cta.cta_contact, href: prefix + "/demo.html#request" }, { variant: "primary", eyebrow: ("Kom i gang" if prefix == "/pages/software/da" else "Get started") } %}
+    {{ t.cta.body }}
+    {% endcta %}
