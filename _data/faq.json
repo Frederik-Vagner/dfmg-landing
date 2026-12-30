@@ -1,0 +1,113 @@
+{
+  "//": "Every question and answer on the facility side, written once. items: the question and its answer; shownOn: which questions a place shows, in that order (kontakt = the contact page, which also gives them to search engines as FAQPage; rengoering and vinduespudsning = the service pages; chat = the chat bubble). Facts are written {facts.area}, {site.phoneDisplay} or {facts.team|capitalize} and filled in from _data/facts.json and _data/site.json; the build fails on one that does not exist. Checked by tools/faq.js when the build starts.",
+  "items": {
+    "omraader": {
+      "question": "Hvilke områder dækker I?",
+      "answer": "Vi dækker {facts.area}."
+    },
+    "tilbud-uden-moede": {
+      "question": "Kan vi få et tilbud uden et møde?",
+      "answer": "Ja, ofte. Et fast tilbud kan gives ud fra {facts.quoteBasis}. Kræver lokalerne det, foreslår vi at kigge forbi først."
+    },
+    "pris": {
+      "question": "Hvordan får vi en pris?",
+      "answer": "Vi giver et fast tilbud {facts.quoteTime}. Tilbuddet kan ofte gives ud fra {facts.quoteBasis}, så et møde er ikke altid nødvendigt."
+    },
+    "start": {
+      "question": "Hvor hurtigt kan I starte?",
+      "answer": "Typisk {facts.startTime}, efter at I har sagt ja. Har I brug for hjælp hurtigere, er der {facts.urgentHelp}."
+    },
+    "kunder": {
+      "question": "Hvilke virksomheder gør I rent for?",
+      "answer": "Kontorer, kontorfællesskaber, skoler, restauranter, eventlokaler og ejendomme."
+    },
+    "hovedrengoering": {
+      "question": "Kan I klare en hovedrengøring?",
+      "answer": "Ja. Vi laver dybdegående rengøring, for eksempel efter en ombygning, før og efter arrangementer eller når et lejemål skal afleveres. Ventilationsrens sker via samarbejdspartner."
+    },
+    "tider": {
+      "question": "Hvornår gør I rent?",
+      "answer": "Vi gør rent {facts.cleaningHours}, på de tider vi aftaler med jer."
+    },
+    "binding": {
+      "question": "Er der en bindingsperiode?",
+      "answer": "Der er ingen fast bindingsperiode. {facts.contractTerms|capitalize}."
+    },
+    "straffeattest": {
+      "question": "Er medarbejderne tjekket?",
+      "answer": "Ja. {facts.criminalRecordCheck|capitalize}."
+    },
+    "hvem": {
+      "question": "Hvem gør rent hos os?",
+      "answer": "{facts.team|capitalize}, som kender jeres plan. {facts.criminalRecordCheck|capitalize}."
+    },
+    "forsikring": {
+      "question": "Er I forsikret?",
+      "answer": "Ja. Vi har {facts.insurance}"
+    },
+    "rengoeringsmidler": {
+      "question": "Skal vi selv stille rengøringsmidler til rådighed?",
+      "answer": "Nej. Hygiejneprodukter er en del af aftalen: {facts.supplies}. Vi har brug for lidt plads hos jer til at opbevare materiel."
+    },
+    "miljoe": {
+      "question": "Bruger I miljøvenlige produkter?",
+      "answer": "Ja, {facts.ecoLabel}."
+    },
+    "kontakt": {
+      "question": "Hvem skal vi kontakte?",
+      "answer": "I får én fast kontaktperson fra start. I kan altid ringe på {site.phoneDisplay}, {facts.phoneHours}, og vi ringer tilbage {facts.callback}."
+    },
+    "services": {
+      "question": "Hvilke services tilbyder I?",
+      "answer": "Erhvervsrengøring, ejendomsservice, pedel- og håndværkerservice, vinduespudsning, supplies og piccoline-ordning til virksomheder i {facts.area}."
+    },
+    "vinduer-hoejde": {
+      "question": "Hvem pudser vinduer i højden?",
+      "answer": "Facadearbejde i højden udføres via samarbejdspartner. I har stadig én kontakt hos os."
+    },
+    "vinduer-aftale": {
+      "question": "Kan vinduerne komme med i rengøringsaftalen?",
+      "answer": "Ja. Vinduespudsning kan stå alene eller være en del af en <a href=\"/pages/facility/services/facility.html\">samlet aftale</a> med rengøring og ejendomsservice."
+    },
+    "dokumentation": {
+      "question": "Hvordan ved vi, at det er gjort?",
+      "answer": "I får {facts.documentation}."
+    }
+  },
+  "shownOn": {
+    "kontakt": [
+      "omraader",
+      "tilbud-uden-moede",
+      "start",
+      "kunder",
+      "hovedrengoering",
+      "tider",
+      "binding",
+      "straffeattest",
+      "forsikring",
+      "rengoeringsmidler",
+      "miljoe",
+      "kontakt"
+    ],
+    "rengoering": [
+      "start",
+      "pris",
+      "hvem",
+      "forsikring"
+    ],
+    "vinduespudsning": [
+      "pris",
+      "start",
+      "vinduer-hoejde",
+      "vinduer-aftale",
+      "dokumentation",
+      "forsikring"
+    ],
+    "chat": [
+      "services",
+      "start",
+      "kunder",
+      "pris"
+    ]
+  }
+}

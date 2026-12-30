@@ -41,45 +41,18 @@
             <!-- FAQ Tab -->
             <div class="chatbot__panel active" id="faq-tab">
                 <div class="chatbot__content">
+                    {#- The questions come from _data/faq.json (shownOn.chat). -#}
+                    {%- for item in faq | faqFor("chat", facts, site) %}
                     <div class="faq-item">
                         <div class="faq-question" data-action="toggle-chatbot-faq" role="button" tabindex="0" aria-expanded="false">
-                            Hvilke services tilbyder DFMG?
+                            {{ item.question }}
                             <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
                         </div>
                         <div class="faq-answer">
-                            <p>Vi tilbyder Erhvervsrengøring, ejendomsservice, pedel- og håndværkerservice, supplies og piccoline ordning og vinduespudsning til virksomheder i {{ facts.area }}.</p>
+                            <p>{{ item.answer | safe }}</p>
                         </div>
                     </div>
-                    
-                    <div class="faq-item">
-                        <div class="faq-question" data-action="toggle-chatbot-faq" role="button" tabindex="0" aria-expanded="false">
-                            Hvor hurtigt kan I komme i gang?
-                            <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Typisk {{ facts.startTime }} efter kontraktindgåelse. Akut hjælp efter aftale.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <div class="faq-question" data-action="toggle-chatbot-faq" role="button" tabindex="0" aria-expanded="false">
-                            Arbejder I med både små og store virksomheder?
-                            <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Ja, vi betjener alt fra mindre kontorer til store multi-lokations virksomheder med skræddersyede løsninger.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <div class="faq-question" data-action="toggle-chatbot-faq" role="button" tabindex="0" aria-expanded="false">
-                            Hvad koster jeres services?
-                            <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Prisen afhænger af, hvad I har brug for. Fortæl os om jeres lokaler, så giver vi et fast tilbud {{ facts.quoteTime }}.</p>
-                        </div>
-                    </div>
+                    {%- endfor %}
                 </div>
                 
                 <!-- Fixed bottom CTA -->

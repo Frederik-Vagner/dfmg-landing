@@ -105,33 +105,7 @@
     </script>
     {% else %}
     <script type="application/ld+json">
-    {{ {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "@id": site.url + "/#organization",
-      "name": site.name,
-      "legalName": site.legalName,
-      "url": site.url,
-      "logo": site.url + "/images/logos/logo-512.png",
-      "image": site.url + "/images/og-image.jpg",
-      "email": site.email,
-      "telephone": site.phone,
-      "vatID": "DK" + site.cvr,
-      "taxID": site.cvr,
-      "foundingDate": facts.founded.date,
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Borups Allé 21",
-        "postalCode": "2200",
-        "addressLocality": "København",
-        "addressCountry": "DK"
-      },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": facts.area
-      },
-      "sameAs": [site.linkedin, site.cvrUrl]
-    } | dump(2) | safe }}
+    {{ site | organisationLd(facts) | dump(2) | safe }}
     </script>
     {% endif %}
 </head>

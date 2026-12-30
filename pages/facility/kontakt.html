@@ -5,6 +5,7 @@ description: "Skriv til os, eller ring hverdage 8–16. Vi ringer tilbage samme 
 scripts:
   - /js/kontakt.js
 ---
+{%- from "partials/faq.njk" import faqAccordion %}
 
     <!-- Page heading -->
         <section class="section first">
@@ -51,119 +52,6 @@ scripts:
                     <h2 class="heading heading--lg heading--bold">Ofte stillede spørgsmål</h2>
                 </div>
 
-                <div class="faq-accordion grid grid--2 grid--loose">
-                    <div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Hvilke områder dækker I?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Vi dækker {{ facts.area }}.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Kan vi få et tilbud uden et møde?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Ja, ofte. Et fast tilbud kan gives ud fra {{ facts.quoteBasis }}. Kræver lokalerne det, foreslår vi at kigge forbi først.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Hvor hurtigt kan I starte?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Typisk {{ facts.startTime }}. Har I brug for hjælp hurtigere, er der {{ facts.urgentHelp }}.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Hvilke virksomheder gør I rent for?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Kontorer, kontorfællesskaber, skoler, restauranter, eventlokaler og ejendomme.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Kan I klare en hovedrengøring?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Ja. Vi laver dybdegående rengøring, for eksempel efter en ombygning, før og efter arrangementer eller når et lejemål skal afleveres. Ventilationsrens sker via samarbejdspartner.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Hvornår gør I rent?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Vi gør rent {{ facts.cleaningHours }}, på de tider vi aftaler med jer.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Er der en bindingsperiode?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Der er ingen fast bindingsperiode. {{ facts.contractTerms | capitalize }}.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Er medarbejderne tjekket?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Ja. {{ facts.criminalRecordCheck | capitalize }}.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Har I forsikring?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Ja. Vi har {{ facts.insurance }}</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Skal vi selv stille rengøringsmidler til rådighed?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Nej. Hygiejneprodukter er en del af aftalen: {{ facts.supplies }}. Vi har brug for lidt plads hos jer til at opbevare materiel.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Bruger I miljøvenlige produkter?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>Ja, {{ facts.ecoLabel }}.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question" data-action="toggle-faq" role="button" tabindex="0" aria-expanded="false">
-                                <h3 class="heading heading--sm">Hvem skal vi kontakte?</h3>
-                                <iconify-icon icon="fluent:chevron-down-20-filled" inline></iconify-icon>
-                            </div>
-                            <div class="faq-answer">
-                                <p>I får én fast kontaktperson fra start. I kan altid ringe på {{ site.phoneDisplay }}, {{ facts.phoneHours }}, og vi ringer tilbage {{ facts.callback }}.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ faqAccordion(faq | faqFor("kontakt", facts, site)) }}
             </div>
         </section>

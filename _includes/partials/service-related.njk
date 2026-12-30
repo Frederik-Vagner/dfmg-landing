@@ -1,0 +1,40 @@
+{#- On every service page, above the closing box: the newest articles about
+    the service (an article names its services in `relatedServices`) and the
+    other services (_data/services.json). -#}
+{%- from "partials/article-cards.njk" import gridCard %}
+{%- set about = collections.artikel | articlesForService(page.fileSlug) %}
+{%- if about.length %}
+<section class="section">
+    <div class="container">
+        <div class="intro intro--spaced">
+            <h2 class="title">Læs mere</h2>
+        </div>
+        <div class="grid grid--3">
+            {%- for article in about %}
+            {{ gridCard(article) }}
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+{%- endif %}
+
+<section class="section">
+    <div class="container">
+        <div class="intro intro--spaced">
+            {#- The bundle page lists the services it is made of. -#}
+            {%- set current = (services | pickServices([page.fileSlug]))[0] %}
+            <h2 class="title">{{ "Løsningerne enkeltvis" if current.bundle else "Andre løsninger" }}</h2>
+        </div>
+        <div class="grid grid--3">
+            {%- for other in services %}
+            {%- if other.slug != page.fileSlug %}
+            <a href="/pages/facility/services/{{ other.slug }}.html" class="card card--compact card--lift">
+                <iconify-icon icon="fluent:{{ other.icon }}" inline class="card__icon"></iconify-icon>
+                <h3>{{ other.name }}</h3>
+                <p>{{ other.short }}</p>
+            </a>
+            {%- endif %}
+            {%- endfor %}
+        </div>
+    </div>
+</section>

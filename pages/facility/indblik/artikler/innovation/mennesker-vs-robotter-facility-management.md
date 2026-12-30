@@ -7,6 +7,7 @@ readTime: 5
 image: /images/article/rengoering-korridor.webp
 imageAlt: "Rengøringsvogn med udstyr parkeret i en lang korridor"
 excerpt: "Hvorfor den menneskelige faktor aldrig bliver erstattet af teknologi, og hvordan vi positionerer os til fremtidens udfordringer."
+relatedServices: [rengoering, facility]
 ---
 
 Robotstøvsugere. AI-drevne rengøringssystemer. Automatiserede facility management platforme. Teknologien udvikler sig hurtigt, og mange spørger: "Bliver mennesker erstattet af robotter i facility management?"

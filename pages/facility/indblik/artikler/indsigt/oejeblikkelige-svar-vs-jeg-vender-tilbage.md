@@ -7,6 +7,7 @@ readTime: 5
 image: /images/article/stoevsugning-event.webp
 imageAlt: "Støvsugerhoved på et tæppe dækket af konfetti efter et arrangement"
 excerpt: "Hvorfor systematisk dokumentation og data-adgang gør forskellen mellem professionel service og frustrerende ventetid."
+relatedServices: [rengoering, facility]
 ---
 
 Klokken er 14:30 på en travl tirsdag. Jeres CEO spørger jer: "Blev der gjort rent i bestyelseslokalet i går? Vi har møde om en time." I ringer til jeres facility leverandør.

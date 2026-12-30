@@ -7,6 +7,7 @@ readTime: 5
 image: /images/article/rengoering-vogn-hotel.webp
 imageAlt: "Servicemedarbejder skifter affaldspose på en rengøringsvogn i en hotelgang"
 excerpt: "Historien om hvordan en københavnsk virksomhed forenklede deres facility management og opnåede bedre service til lavere omkostninger."
+relatedServices: [facility, rengoering, handyman, vinduespudsning]
 ---
 
 Klokken var 08:45 på en mandag morgen i marts 2024, da telefonen ringede på mit kontor. Stemmen i den anden ende lød træt og frustreret:

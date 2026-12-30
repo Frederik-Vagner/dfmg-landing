@@ -7,6 +7,7 @@ readTime: 4
 image: /images/article/vaadt-gulv-skilt.webp
 imageAlt: "Gul moppespand og advarselsskilt om vådt gulv foran et indgangsparti i glas"
 excerpt: "Lær hvordan detaljeret dokumentation og kunde-specifikke instrukser eliminerer gætværk og sikrer perfekt service hver gang."
+relatedServices: [rengoering, facility]
 ---
 
 Forestil jer at have en ny medarbejder der aldrig har været på jeres lokation før. På 20 minutter skal denne person levere samme kvalitet som jeres erfarne, faste medarbejder. Umuligt? Ikke med Location Guides.

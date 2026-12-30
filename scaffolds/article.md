@@ -11,6 +11,8 @@ author: dfmg
 # Uden foto bruges standardbilledet. Alt-teksten siger, hvad billedet viser.
 # image: /images/article/<navn>.webp
 # imageAlt: "Hvad billedet viser, på dansk"
+# De løsninger, artiklen handler om (filnavne i pages/facility/services/): artiklen linker til dem, og de viser artiklen.
+# relatedServices: [rengoering, facility]
 excerpt: "TODO: En eller to sætninger til kortene og boksen øverst i artiklen: hvad læseren får ud af at læse den (80–220 tegn)."
 ---
 
