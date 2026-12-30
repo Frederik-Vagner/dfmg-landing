@@ -9,6 +9,7 @@ const { srcset, writeVariants } = require("./tools/responsive");
 const { danishDate, isoDate } = require("./tools/dates");
 const { validateJobsFile, validateSegmentsFile, validateCleaningPlanFile, liveJobs } = require("./tools/schemas");
 const { organisation } = require("./tools/jsonld");
+const jobSite = require("./tools/job-site");
 const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
 
 module.exports = function (eleventyConfig) {
@@ -49,6 +50,16 @@ module.exports = function (eleventyConfig) {
   // srcset="{{ src | srcset }}": 480/800/1200 px copies of a photo under
   // /img/, written after the build (tools/responsive.js).
   eleventyConfig.addFilter("srcset", srcset);
+
+  // The job pages on their own address, when site.jobsUrl is set
+  // (tools/job-site.js): rewrites their addresses in every page and in the
+  // sitemap. Before minifying, which drops the quotes it looks for.
+  const siteSettings = JSON.parse(fs.readFileSync(path.join(__dirname, "_data/site.json"), "utf8"));
+  eleventyConfig.addTransform("jobSite", function (content) {
+    const out = this.page.outputPath || "";
+    if (!out.endsWith(".html") && !out.endsWith(".xml")) return content;
+    return jobSite.rewrite(content, { siteUrl: siteSettings.url, jobsUrl: siteSettings.jobsUrl, pageUrl: this.page.url });
+  });
 
   // Inline every icon's SVG (tools/icons.js); before minifying.
   eleventyConfig.addTransform("icons", function (content) {
