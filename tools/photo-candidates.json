@@ -168,7 +168,14 @@
                 "page": "https://www.pexels.com/photo/detergent-in-bottle-in-hand-4440539/",
                 "image": "https://images.pexels.com/photos/4440539/pexels-photo-4440539.jpeg"
             }
-        ]
+        ],
+        "chosen": {
+            "file": "/images/article/sprayflaske-haand.webp",
+            "page": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-spray-bottle-6612168/",
+            "image": "https://images.pexels.com/photos/6612168/pexels-photo-6612168.jpeg",
+            "license": "Pexels (https://www.pexels.com/license/)",
+            "date": "2026-12-30"
+        }
     },
     "artikel-hvad-laver-en-piccoline": {
         "brief": "The everyday work of an office host: the coffee station kept running, a kitchen in order, a meeting room made ready. An office, not a cafe or a home.",
@@ -188,6 +195,13 @@
                 "page": "https://www.pexels.com/photo/water-bottles-on-wooden-table-7648016/",
                 "image": "https://images.pexels.com/photos/7648016/pexels-photo-7648016.jpeg"
             }
-        ]
+        ],
+        "chosen": {
+            "file": "/images/article/kaffestation-kontor.webp",
+            "page": "https://www.pexels.com/photo/a-man-and-woman-having-conversation-while-standing-near-the-coffee-machine-5990160/",
+            "image": "https://images.pexels.com/photos/5990160/pexels-photo-5990160.jpeg",
+            "license": "Pexels (https://www.pexels.com/license/)",
+            "date": "2026-12-30"
+        }
     }
 }
