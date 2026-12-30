@@ -114,9 +114,10 @@ module.exports = function (eleventyConfig) {
   // (tools/faq.js). {{ faq | faqFor("kontakt", facts, site) }} gives a place
   // its questions with the facts filled in.
   const readData = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, "_data", name + ".json"), "utf8"));
-  // The places that show questions: the fixed ones and each customer page.
+  // The places that show questions: the fixed ones and each customer page
+  // (also one that is written but held back with "published": false).
   eleventyConfig.on("eleventy.before", () => validateFaqFile(readData("faq"), { facts: readData("facts"), site: readData("site") },
-    [...PLACES, ...readData("segments").filter((s) => s.published).map((s) => s.slug)]));
+    [...PLACES, ...readData("segments").filter((s) => s.slug).map((s) => s.slug)]));
   // Customer types (_data/segments.json): checked before anything renders.
   // A published type links to its own page, the others to their card on the
   // Erhvervsrengøring page. Texts there write facts as {facts.area}, like

@@ -87,7 +87,7 @@
     "id": "restauranter",
     "name": "Restauranter & caféer",
     "short": "Køkkener, spiseområder og toiletter",
-    "published": true,
+    "published": false,
     "slug": "restaurantrengoering",
     "term": "restaurantrengøring",
     "updated": "2026-12-29",
