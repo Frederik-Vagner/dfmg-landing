@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Page overview. Every built page of the site on one board, /internal/pages/,
-// as a live, scaled preview, in rows that follow the main menu. The board is
+// as a live, scaled preview of the whole page, in rows that follow the main menu. The board is
 // panned by dragging and zoomed like a design tool; a toggle switches between
 // the facility side and the platform, another between phone (390 px) and
 // desktop (1440 px) previews, a third between the English and the Danish
@@ -18,7 +18,8 @@
 const fs = require("fs");
 const path = require("path");
 
-// A preview shows one screen of the page, at half size on the board.
+// A preview is as wide as the device and shows the whole page, at half size on
+// the board; height is one screen, until the page has loaded and is measured.
 const PHONE = { width: 390, height: 844, scale: 0.5 };
 const DESKTOP = { width: 1440, height: 900, scale: 0.5 };
 
@@ -78,7 +79,7 @@ function writePageOverview(site, urls) {
 
     const frame = (p, kind, size) =>
         `<a class="shot shot--${kind}" href="${esc(p.url)}" target="_blank" rel="noopener" draggable="false" title="Open ${esc(p.url)} full size">` +
-        `<iframe data-src="${esc(p.url)}" width="${size.width}" height="${size.height}" tabindex="-1" title="${kind}: ${esc(p.url)}"></iframe></a>`;
+        `<iframe data-src="${esc(p.url)}" data-screen="${size.height}" data-scale="${size.scale}" width="${size.width}" height="${size.height}" tabindex="-1" title="${kind}: ${esc(p.url)}"></iframe></a>`;
 
     // A group in two languages is counted once: its pages, not its files.
     const count = (l) => (l.some((p) => p.lang) ? `${l.filter((p) => p.lang !== "da").length} · English and dansk` : l.length);
@@ -307,6 +308,40 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
         var b = e.target.closest("button[data-lang]"); if (b) setLang(b.dataset.lang);
     });
 
+    // ── A preview shows the whole page, not one screen ──
+    // The frame is made as tall as its page. A height written in vh (a hero
+    // that fills the screen) would grow with the frame, so those are first
+    // fixed to the height of a real screen.
+    var VH = /(-?\\d*\\.?\\d+)[dsl]?vh\\b/g;
+    function fixScreenHeights(doc, screen) {
+        function walk(rules) {
+            for (var i = 0; i < rules.length; i++) {
+                var r = rules[i];
+                if (r.style) {
+                    for (var j = 0; j < r.style.length; j++) {
+                        var name = r.style[j], value = r.style.getPropertyValue(name);
+                        if (value.indexOf("vh") < 0) continue;
+                        r.style.setProperty(name, value.replace(VH, function (m, n) { return (n * screen / 100) + "px"; }), r.style.getPropertyPriority(name));
+                    }
+                }
+                if (r.cssRules) walk(r.cssRules);
+            }
+        }
+        for (var s = 0; s < doc.styleSheets.length; s++) { try { walk(doc.styleSheets[s].cssRules); } catch (e) { /* a sheet from elsewhere */ } }
+    }
+    function whole(f) {
+        try {
+            var doc = f.contentDocument, screen = +f.dataset.screen;
+            var root = doc.documentElement;
+            if (!root.hasAttribute("data-overview-fixed")) { fixScreenHeights(doc, screen); root.setAttribute("data-overview-fixed", ""); }
+            // Measured at screen height, or the page could never get shorter.
+            f.style.height = screen + "px";
+            var h = Math.max(screen, doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+            f.style.height = h + "px";
+            f.parentNode.style.height = (h * +f.dataset.scale) + "px";
+        } catch (e) { /* keep the one-screen preview */ }
+    }
+
     // ── Previews load when they come into the view, a few at a time ──
     var queue = [], busy = 0;
     function next() {
@@ -315,6 +350,9 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
             if (!f.dataset.src) continue;
             busy++;
             f.addEventListener("load", function () { busy--; next(); }, { once: true });
+            // Measured again as pictures and fonts arrive. A page that forwards to
+            // another one loads twice, so this listens to every load.
+            f.addEventListener("load", function () { var frame = this; [0, 1000, 3000, 6000].forEach(function (ms) { setTimeout(function () { whole(frame); }, ms); }); });
             f.src = f.dataset.src; f.removeAttribute("data-src");
         }
     }
