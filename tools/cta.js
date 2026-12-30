@@ -20,6 +20,7 @@
 //   has one. Optional: { variant: "primary" } for the platform's blue box,
 //   { id } for an anchor on the section.
 // - The text between the tags is the one paragraph, and every box has one.
+//   At most 150 characters, so it stays within two or three lines.
 //
 // Every box has the same parts in the same places: the label and the title on
 // the left; the paragraph and the buttons on the right. Nothing else goes in.
@@ -36,6 +37,7 @@ const BUTTONS = {
     uopfordret: { label: "Søg uopfordret", href: JOB + "#uopfordret" },
 };
 
+const MAX_TEXT = 150;
 const VARIANTS = { "": "cta", primary: "cta cta--primary" };
 const OPTIONS = ["eyebrow", "variant", "id"];
 
@@ -69,6 +71,9 @@ function cta(content, title, first, second, options = {}) {
 
     const text = (content || "").trim();
     if (!text) throw new Error(`cta "${title}": the text is missing`);
+    // Two or three lines beside the title on a desktop screen, never a block.
+    const length = text.replace(/&[a-z#0-9]+;/gi, "x").length;
+    if (length > MAX_TEXT) throw new Error(`cta "${title}": the text is ${length} characters; keep it to ${MAX_TEXT} (two or three lines)`);
     if (typeof options.eyebrow !== "string" || !options.eyebrow.trim()) throw new Error(`cta "${title}": the label is missing; add { eyebrow: "…" }`);
 
     return `<section class="section"${options.id ? ` id="${esc(options.id)}"` : ""}><div class="container"><div class="${VARIANTS[variant]}">` +

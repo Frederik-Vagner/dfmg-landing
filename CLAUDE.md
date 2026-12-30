@@ -88,7 +88,7 @@ Never delete or rename images, pages or articles. A removal is a request in the 
 
 - A page for customers ends with the contact box. Its content is the same everywhere; the page names only what it is about: `{% kontakt "vores løsninger" %}` gives "Vil I høre mere om vores løsninger?", `{% kontakt "vinduespudsning" %}` gives "Vil I høre mere om vinduespudsning?". Change the label, text or buttons in `tools/cta.js`, never in a page.
 - A page for job seekers or the platform writes its own: `{% cta "Title", "job", none, { eyebrow: "Job hos DFMG" } %}text{% endcta %}`. The first button is green: `"job"` (Søg job her), `"uopfordret"` (Søg uopfordret) or `{ label: "…", href: "…" }`. A second, white button is optional and must lead somewhere else; the build fails on two buttons with the same address.
-- Every box has the same parts in the same places: a label and the title on the left, one paragraph and the buttons on the right. Nothing else goes in it (no steps, lists or icons).
+- Every box has the same parts in the same places: a label and the title on the left, one paragraph and the buttons on the right. Nothing else goes in it (no steps, lists or icons). The paragraph is at most 150 characters (two or three lines); the build fails on a longer one.
 - One box per page, at the end. Don't write the box's markup by hand and don't add icons to its buttons.
 - See every box on one page: `npm run preview` and open `/internal/cta/` (local only, never deployed).
 

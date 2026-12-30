@@ -161,9 +161,18 @@
     color: var(--text-on-dark);
 }
 
-@media (max-width: 768px) {
+/* A small laptop, a tablet or a phone: the two halves stack, so the
+   paragraph never runs past three lines beside the title. */
+@media (max-width: 1100px) {
     .cta {
         grid-template-columns: 1fr;
+        gap: var(--space-lg);
+        padding: var(--space-xl) var(--space-lg);
+    }
+}
+
+@media (max-width: 768px) {
+    .cta {
         padding: var(--space-xl) var(--space-md);
     }
 }
