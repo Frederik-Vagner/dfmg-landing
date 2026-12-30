@@ -2,7 +2,8 @@
 // Page overview. Every built page of the site on one board, /internal/pages/,
 // as a live, scaled preview, in rows that follow the main menu. The board is
 // panned by dragging and zoomed like a design tool; a toggle switches between
-// phone (390 px) and desktop (1440 px) previews. A click opens the page full
+// phone (390 px) and desktop (1440 px) previews, another between the English
+// and the Danish platform pages. A click opens the page full
 // size. A flag per page keeps a short note in the browser (localStorage);
 // "Copy all flags" gives one text to paste into a task.
 //
@@ -23,6 +24,7 @@ const DESKTOP = { width: 1440, height: 900, scale: 0.5 };
 // The groups. The first test that fits wins; ORDER is how they are shown,
 // which follows the main menu.
 const F = "/pages/facility/";
+const PLATFORM_PREFIX = "/pages/software/";
 const GROUPS = [
     ["Front page", (u) => u === "/index.html"],
     ["Legal", (u) => /politik\.html$/.test(u)],
@@ -32,12 +34,18 @@ const GROUPS = [
     ["Careers and jobs", (u) => /^\/pages\/facility\/indblik\/(jobs\/|karriereomraader|soeg-job|hvorfor-dfmg)/.test(u)],
     ["ESG", (u) => u.startsWith(F + "sustainability/")],
     ["About and contact", (u) => u.startsWith(F + "indblik/") || u === F + "kontakt.html"],
-    ["Platform (English)", (u) => u.startsWith("/pages/software/") && !u.startsWith("/pages/software/da/")],
-    ["Platform (dansk)", (u) => u.startsWith("/pages/software/da/")],
+    ["Platform", (u) => u.startsWith(PLATFORM_PREFIX)],
     ["Other", () => true],
 ];
 const ORDER = ["Front page", "Services", "Customer pages", "Articles", "Careers and jobs", "ESG", "About and contact",
-    "Platform (English)", "Platform (dansk)", "Legal", "Other"];
+    "Platform", "Legal", "Other"];
+
+// The platform exists in two languages at matching paths. The board shows one
+// at a time (the English / Dansk toggle), so a page and its translation take
+// the same place. Pages in one language only (the facility side) always show.
+const PLATFORM = PLATFORM_PREFIX;
+const langOf = (u) => (!u.startsWith(PLATFORM) ? "" : u.startsWith(PLATFORM + "da/") ? "da" : "en");
+const sortKey = (u) => u.replace(PLATFORM + "da/", PLATFORM) + (langOf(u) === "da" ? " 2" : " 1");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
@@ -58,24 +66,26 @@ function writePageOverview(site, urls) {
     if (process.env.NETLIFY === "true") return 0;
     const list = (urls && urls.length ? urls : htmlFiles(site).map((f) => "/" + path.relative(site, f).split(path.sep).join("/")))
         .filter((u) => u.endsWith(".html") && !u.startsWith("/internal/"))
-        .sort();
+        .sort((a, b) => (sortKey(a) < sortKey(b) ? -1 : 1));
 
     const pages = list.map((url) => {
         const file = path.join(site, url);
         const html = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
         const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || url;
-        return { url, title, group: GROUPS.find(([, test]) => test(url))[0] };
+        return { url, title, lang: langOf(url), group: GROUPS.find(([, test]) => test(url))[0] };
     });
 
     const frame = (p, kind, size) =>
         `<a class="shot shot--${kind}" href="${esc(p.url)}" target="_blank" rel="noopener" draggable="false" title="Open ${esc(p.url)} full size">` +
         `<iframe data-src="${esc(p.url)}" width="${size.width}" height="${size.height}" tabindex="-1" title="${kind}: ${esc(p.url)}"></iframe></a>`;
 
+    // A group in two languages is counted once: its pages, not its files.
+    const count = (l) => (l.some((p) => p.lang) ? `${l.filter((p) => p.lang !== "da").length} · English and dansk` : l.length);
     const groups = ORDER.map((name) => [name, pages.filter((p) => p.group === name)]).filter(([, l]) => l.length);
     const body = groups.map(([name, l]) =>
-        `<section class="group" id="${slug(name)}"><h2>${esc(name)} <small>${l.length}</small></h2><div class="row">` +
+        `<section class="group" id="${slug(name)}"><h2>${esc(name)} <small>${count(l)}</small></h2><div class="row">` +
         l.map((p) =>
-            `<article class="page" data-path="${esc(p.url)}">` +
+            `<article class="page" data-path="${esc(p.url)}"${p.lang ? ` data-lang="${p.lang}"` : ""}>` +
             `<header class="page__head"><div class="page__name"><h3>${p.title}</h3><code>${esc(p.url)}</code></div>` +
             `<button type="button" class="flag">Flag</button></header>` +
             `<p class="page__note" hidden></p>` +
@@ -140,6 +150,7 @@ body[data-kind="phone"] .row { grid-template-columns: repeat(12, max-content); }
 .shot--desktop iframe { transform: scale(${DESKTOP.scale}); }
 .shot:hover, .shot:focus-visible { outline: 3px solid #4285f4; outline-offset: 3px; }
 body[data-kind="phone"] .shot--desktop, body[data-kind="desktop"] .shot--phone { display: none; }
+body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang="en"] { display: none; }
 
 .panel { position: fixed; right: 1rem; bottom: 1rem; z-index: 5; width: 26rem; max-width: calc(100vw - 2rem); padding: 1rem; background: #fff; border: 1px solid #94a3b8; border-radius: 10px; box-shadow: 0 8px 30px rgba(15, 23, 42, .25); }
 .panel code { display: block; margin-bottom: .5rem; font-size: .8125rem; overflow-wrap: anywhere; }
@@ -150,19 +161,22 @@ body[data-kind="phone"] .shot--desktop, body[data-kind="desktop"] .shot--phone {
 .hint { margin: 0; font-size: .8125rem; color: #64748b; }
 </style>
 </head>
-<body data-kind="desktop">
+<body data-kind="desktop" data-lang="en">
 <div class="bar">
 <h1>Page overview <small>${pages.length} pages · local only</small></h1>
 <p class="hint">Drag to pan · scroll to move · pinch or Ctrl + scroll to zoom</p>
 <div class="set" id="kinds" role="group" aria-label="Which preview to show">
 <button type="button" data-kind="phone" aria-pressed="false">Phone</button><button type="button" data-kind="desktop" aria-pressed="true">Desktop</button>
 </div>
+<div class="set" id="langs" role="group" aria-label="Language of the platform pages" title="The platform pages; the rest of the site is in Danish only">
+<button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="da" aria-pressed="false">Dansk</button>
+</div>
 <div class="set" role="group" aria-label="Zoom">
 <button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="zoom" title="Back to 100%">100%</button><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="fit">Fit all</button>
 </div>
 <span class="count">Flags <span id="count">0</span></span>
 <button type="button" id="copy">Copy all flags</button>
-<nav aria-label="Go to a group">${groups.map(([name, l]) => `<button type="button" data-go="${slug(name)}">${esc(name)} (${l.length})</button>`).join("")}</nav>
+<nav aria-label="Go to a group">${groups.map(([name, l]) => `<button type="button" data-go="${slug(name)}">${esc(name)} (${l.some((p) => p.lang) ? l.filter((p) => p.lang !== "da").length : l.length})</button>`).join("")}</nav>
 </div>
 <div class="view" id="view"><div class="board" id="board">${body}</div></div>
 <div class="panel" id="panel" hidden>
@@ -185,7 +199,7 @@ body[data-kind="phone"] .shot--desktop, body[data-kind="desktop"] .shot--phone {
         board.style.transform = "translate(" + x + "px," + y + "px) scale(" + z + ")";
         document.getElementById("zoom").textContent = Math.round(z * 100) + "%";
         clearTimeout(apply.t);
-        apply.t = setTimeout(function () { localStorage.setItem(STATE, JSON.stringify({ x: x, y: y, z: z, kind: document.body.dataset.kind })); }, 200);
+        apply.t = setTimeout(function () { localStorage.setItem(STATE, JSON.stringify({ x: x, y: y, z: z, kind: document.body.dataset.kind, lang: document.body.dataset.lang })); }, 200);
     }
     // Zoom so that the point (cx, cy) of the view stays where it is.
     function zoomTo(nz, cx, cy) {
@@ -262,6 +276,16 @@ body[data-kind="phone"] .shot--desktop, body[data-kind="desktop"] .shot--phone {
         var b = e.target.closest("button[data-kind]"); if (b) setKind(b.dataset.kind);
     });
 
+    // ── English or Danish (the platform pages) ──
+    function setLang(lang) {
+        document.body.dataset.lang = lang;
+        document.querySelectorAll("#langs button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+        apply();
+    }
+    document.getElementById("langs").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-lang]"); if (b) setLang(b.dataset.lang);
+    });
+
     // ── Previews load when they come into the view, a few at a time ──
     var queue = [], busy = 0;
     function next() {
@@ -333,6 +357,7 @@ body[data-kind="phone"] .shot--desktop, body[data-kind="desktop"] .shot--phone {
     });
 
     if (state.kind === "phone") setKind("phone");
+    if (state.lang === "da") setLang("da");
     paint();
     if (state.z) apply(); else { x = 24; y = 24; apply(); }
 })();
