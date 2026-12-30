@@ -69,10 +69,12 @@ En ordning fungerer, når forventningerne er skrevet ned:
 - **Tidsrummet.** Hvilke dage og hvornår på dagen?
 - **Bestillinger.** Må piccolinen selv bestille, når noget mangler, og hos hvem?
 - **Kontakten.** Hvem hos jer giver beskeder i hverdagen, og hvem taler I med hos leverandøren?
-- **Fravær.** Hvad sker der ved sygdom og ferie?
+- **Fravær.** Hvad sker der ved sygdom og ferie? Kommer der en afløser, og kender afløseren opgaverne?
 
 ## Sådan gør vi
 
 Vores [piccoline-ordning](/pages/facility/services/picoline.html) dækker de faste daglige og ugentlige opgaver og de opgaver, der opstår undervejs. Den kan stå alene eller være en del af en samlet aftale med rengøring og supplies, så I har én kontakt til det hele.
+
+Er jeres piccoline syg eller på ferie, sætter vi en afløser ind, så opgaverne stadig bliver løst.
 
 **Vil I høre, hvordan en piccoline-ordning kunne se ud hos jer?** [Kontakt os](/pages/facility/kontakt.html), så får I et fast tilbud {{ facts.quoteTime }}.
