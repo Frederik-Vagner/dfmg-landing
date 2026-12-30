@@ -48,6 +48,8 @@ const jobPosting = (job, data) => {
 
 module.exports = {
   layout: "base.html",
+  shell: "jobs", // the job pages' own top bar (partials/header-jobs.html)
+  chatbot: false,
   permalink: (data) => `/pages/facility/indblik/jobs/${data.job.id}.html`,
   eleventyComputed: {
     title: (data) => `${data.job.title}, ${({ FULL_TIME: "fuldtid", PART_TIME: "deltid" })[data.job.employmentType] || "job"} | Job hos DFMG`,

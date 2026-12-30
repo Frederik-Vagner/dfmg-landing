@@ -555,6 +555,66 @@
     }
 }
 
+/* --- Job pages bar (shell: "jobs", partials/header-jobs.html) ---
+   One white bar across the top of the window in place of the floating menu,
+   so Søg job, the job pages and the career areas read as a place of their own. */
+.header--bar {
+    top: 0;
+    max-width: none;
+    padding: 0;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.header--bar .header__inner,
+.header--bar .header__inner:has(.nav__item.is-open) {
+    position: relative;
+    width: 100%;
+    max-width: var(--container-width-normal);
+    margin: 0 auto;
+    padding: var(--space-2xs) var(--space-sm);
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.header--bar .logo,
+.header--bar .menu-btn,
+.header--bar .nav {
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.header--bar .logo {
+    padding-left: 0;
+}
+
+.header--bar .nav {
+    padding-right: 0;
+}
+
+.header--bar .logo__suffix {
+    color: var(--primary-text);
+}
+
+/* The dropdown hangs under its own item, one name per row. */
+.header--bar .nav__item {
+    position: relative;
+}
+
+.header--bar .dropdown {
+    top: calc(100% + var(--space-2xs));
+    left: calc(-1 * var(--space-sm));
+    right: auto;
+    width: 22rem;
+    grid-template-columns: 1fr;
+    padding: var(--space-2xs);
+    border-radius: var(--radius-normal);
+    clip-path: none;
+}
+
 }
 
 /* Header rules that sit in the components layer, moved here from shared.css
