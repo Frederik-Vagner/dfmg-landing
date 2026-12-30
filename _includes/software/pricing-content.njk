@@ -123,6 +123,6 @@
        attributed to "[Name], [Company], [X] employees". Re-add with a real, attributed quote. #}
 
     <!-- CTA -->
-    {% cta t.cta.title, { label: t.cta.cta_demo, href: prefix + "/demo.html" }, { label: t.cta.cta_sales, href: prefix + "/demo.html#request" }, { variant: "primary" } %}
+    {% cta t.cta.title, { label: t.cta.cta_demo, href: prefix + "/demo.html" }, { label: t.cta.cta_sales, href: prefix + "/demo.html#request" }, { variant: "primary", eyebrow: ("Kom i gang" if prefix == "/pages/software/da" else "Get started") } %}
     {{ t.cta.body }}
     {% endcta %}

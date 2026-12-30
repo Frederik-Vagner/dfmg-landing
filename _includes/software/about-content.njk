@@ -65,6 +65,6 @@
     </section>
 
     <!-- Link to service company -->
-    {% cta t.cta.title, { label: t.cta.btn_demo, href: prefix + "/demo.html" }, { label: t.cta.btn_team, href: "/pages/facility/indblik/om.html" }, { variant: "primary" } %}
+    {% cta t.cta.title, { label: t.cta.btn_demo, href: prefix + "/demo.html" }, { label: t.cta.btn_team, href: "/pages/facility/indblik/om.html" }, { variant: "primary", eyebrow: ("Kom i gang" if prefix == "/pages/software/da" else "Get started") } %}
     {{ t.cta.body }}
     {% endcta %}

@@ -199,6 +199,6 @@
     </section>
 
     <!-- Final CTA -->
-    {% cta t.cta.title, { label: t.cta.cta_demo, href: prefix + "/demo.html" }, { label: t.cta.cta_pricing, href: prefix + "/pricing.html" }, { variant: "primary", steps: t.cta.steps, trust: [t.cta.trust1, t.cta.trust2, t.cta.trust3] } %}
+    {% cta t.cta.title, { label: t.cta.cta_demo, href: prefix + "/demo.html" }, { label: t.cta.cta_pricing, href: prefix + "/pricing.html" }, { variant: "primary", eyebrow: ("Kom i gang" if prefix == "/pages/software/da" else "Get started") } %}
     {{ t.cta.body }}
     {% endcta %}

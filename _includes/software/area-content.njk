@@ -140,6 +140,6 @@
 
     <!-- CTA: the page's own, or the shared "Bring your week" offer -->
     {% set cta = t.cta or i18n.softwareOffer[lang] %}
-    {% cta cta.title, { label: cta.cta_demo, href: prefix + "/demo.html" }, { label: cta.cta_overview, href: prefix + "/" + (cta.overviewLink or "features.html") }, { variant: "primary", steps: cta.steps } %}
+    {% cta cta.title, { label: cta.cta_demo, href: prefix + "/demo.html" }, { label: cta.cta_overview, href: prefix + "/" + (cta.overviewLink or "features.html") }, { variant: "primary", eyebrow: ("Kom i gang" if prefix == "/pages/software/da" else "Get started") } %}
     {{ cta.body }}
     {% endcta %}

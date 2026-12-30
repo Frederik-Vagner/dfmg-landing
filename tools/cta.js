@@ -16,13 +16,13 @@
 //   { label, href } for a button of the page's own.
 // - second (optional): the white button, written the same way. It must lead
 //   somewhere else than the first.
-// - options (optional): { eyebrow } for the small label above the title,
-//   { variant: "primary" } for the platform's blue box, { steps: [...] } for
-//   numbered steps, { trust: [...] } for the ticked lines under the buttons,
+// - options: { eyebrow } is the small label above the title, and every box
+//   has one. Optional: { variant: "primary" } for the platform's blue box,
 //   { id } for an anchor on the section.
-// - The text between the tags is the one paragraph; leave it empty for none.
-//   It sits beside the title, above the buttons; in a box with steps it sits
-//   under the title, and the steps take its place.
+// - The text between the tags is the one paragraph, and every box has one.
+//
+// Every box has the same parts in the same places: the label and the title on
+// the left; the paragraph and the buttons on the right. Nothing else goes in.
 //
 // The buttons carry no icons. The styles are .cta in css/sections.css: the
 // title on the left, the text and buttons on the right, stacked on a phone.
@@ -37,7 +37,7 @@ const BUTTONS = {
 };
 
 const VARIANTS = { "": "cta", primary: "cta cta--primary" };
-const OPTIONS = ["eyebrow", "variant", "steps", "trust", "id"];
+const OPTIONS = ["eyebrow", "variant", "id"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -56,12 +56,6 @@ function link(button, colour) {
     return `<a href="${esc(button.href)}" class="btn btn--${colour} btn--md">${esc(button.label)}</a>`;
 }
 
-function list(value, name) {
-    if (value == null) return [];
-    if (!Array.isArray(value) || value.some((v) => typeof v !== "string" || !v.trim())) throw new Error(`cta: ${name} must be a list of texts`);
-    return value;
-}
-
 function cta(content, title, first, second, options = {}) {
     if (typeof title !== "string" || !title.trim()) throw new Error("cta: the title is missing");
     const unknown = Object.keys(options).filter((k) => !OPTIONS.includes(k));
@@ -74,28 +68,15 @@ function cta(content, title, first, second, options = {}) {
     if (b && b.href === a.href) throw new Error(`cta "${title}": both buttons lead to ${a.href}; keep one`);
 
     const text = (content || "").trim();
-    const steps = list(options.steps, "steps");
-    const trust = list(options.trust, "trust");
-
-    const para = `<p class="cta__text">${text}</p>`;
-    const buttons = `<div class="cluster">${link(a, "success")}${b ? link(b, "ghost") : ""}</div>`;
-    const foot = buttons + (trust.length
-        ? `<div class="trust-row trust-row--on-dark cta__trust">` +
-          trust.map((t) => `<div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> ${esc(t)}</div>`).join("") +
-          `</div>`
-        : "");
+    if (!text) throw new Error(`cta "${title}": the text is missing`);
+    if (typeof options.eyebrow !== "string" || !options.eyebrow.trim()) throw new Error(`cta "${title}": the label is missing; add { eyebrow: "…" }`);
 
     return `<section class="section"${options.id ? ` id="${esc(options.id)}"` : ""}><div class="container"><div class="${VARIANTS[variant]}">` +
-        `<div class="cta__head">` +
-        (options.eyebrow ? `<div class="subtitle subtitle--bold cta__eyebrow">${esc(options.eyebrow)}</div>` : "") +
-        `<h2 class="cta__title">${esc(title)}</h2>` +
-        // With steps the right half is full, so the text goes under the title.
-        (text && steps.length ? para : "") +
-        `</div><div class="cta__body">` +
-        (text && !steps.length ? para : "") +
-        (steps.length ? `<ol class="cta__steps">${steps.map((s) => `<li class="cta__step">${esc(s)}</li>`).join("")}</ol>` : "") +
-        foot +
-        `</div></div></div></section>`;
+        `<div class="cta__head"><div class="subtitle subtitle--bold cta__eyebrow">${esc(options.eyebrow)}</div>` +
+        `<h2 class="cta__title">${esc(title)}</h2></div>` +
+        `<div class="cta__body"><p class="cta__text">${text}</p>` +
+        `<div class="cluster">${link(a, "success")}${b ? link(b, "ghost") : ""}</div></div>` +
+        `</div></div></section>`;
 }
 
 // The contact box: one content for every customer page. `about` finishes the
