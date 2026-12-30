@@ -41,10 +41,16 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "
 // The top bar. key: this overview. summary: the short line after the title.
 // groups (boards only): [{ name, side, count }] become the buttons that jump
 // to a group.
-function bar({ key, summary = "", groups = [], board = true }) {
+//
+// Below the main bar lies a second one, for what only this overview has: the
+// group buttons of a board, or the overview's own controls (sub, as HTML).
+function bar({ key, summary = "", groups = [], board = true, sub = "" }) {
+    const second = groups.length
+        ? `<nav class="ix-nav" aria-label="Go to a group">${groups.map((g) => `<button type="button" data-ix-go="${slug(g.name)}" data-side="${g.side}">${esc(g.name)} (${g.count})</button>`).join("")}</nav>`
+        : sub;
     const label = OVERVIEWS.find(([k]) => k === key);
     if (!label) throw new Error(`internal-shell: unknown overview "${key}"`);
-    return `<div class="ix-bar">
+    return `<div class="ix-top"><div class="ix-bar">
 <strong class="ix-brand">DFMG internal</strong>
 <select class="ix-switch" aria-label="Switch overview" onchange="location.href=this.value">${OVERVIEWS.map(([k, l, href]) => `<option value="${href}"${k === key ? " selected" : ""}>${l}</option>`).join("")}</select>
 <span class="ix-summary">${esc(summary)}</span>
@@ -54,8 +60,8 @@ function bar({ key, summary = "", groups = [], board = true }) {
 <div class="ix-set" role="group" aria-label="Zoom"><button type="button" id="ix-out" aria-label="Zoom out">−</button><button type="button" id="ix-zoom" title="Back to 100%">100%</button><button type="button" id="ix-in" aria-label="Zoom in">+</button>${board ? `<button type="button" id="ix-fit">Fit all</button>` : ""}</div>
 <span class="ix-count">Flags <span id="ix-count">0</span></span>
 <button type="button" id="ix-copy">Copy all flags</button>
-${groups.length ? `<nav class="ix-nav" aria-label="Go to a group">${groups.map((g) => `<button type="button" data-ix-go="${slug(g.name)}" data-side="${g.side}">${esc(g.name)} (${g.count})</button>`).join("")}</nav>` : ""}
-</div>
+</div>${second ? `
+<div class="ix-sub">${second}</div>` : ""}</div>
 <div class="ix-panel" id="ix-panel" hidden>
 <code id="ix-panel-id"></code>
 <textarea id="ix-panel-text" rows="3" maxlength="500" placeholder="What is wrong here?" aria-label="Note for the flag"></textarea>
@@ -65,9 +71,12 @@ ${groups.length ? `<nav class="ix-nav" aria-label="Go to a group">${groups.map((
 
 // The bar, the flag parts and the side / language rules: for every overview.
 const BAR_CSS = `
-.ix-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .625rem 1rem; background: #fff; border-bottom: 1px solid #cbd5e1; font: 15px/1.5 system-ui, sans-serif; color: #1e293b; }
-.ix-bar button, .ix-panel button, .ix-flag, .ix-switch { font: inherit; cursor: pointer; padding: .375rem .75rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: #1e293b; }
-.ix-bar button:hover, .ix-panel button:hover, .ix-flag:hover { background: #f1f5f9; }
+.ix-top { position: sticky; top: 0; z-index: 50; font: 15px/1.5 system-ui, sans-serif; color: #1e293b; }
+.ix-bar, .ix-sub { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .625rem 1rem; background: #fff; border-bottom: 1px solid #cbd5e1; }
+/* The second bar: what only this overview has. */
+.ix-sub { padding-block: .5rem; background: #f8fafc; font-size: .875rem; }
+.ix-top button, .ix-panel button, .ix-flag, .ix-switch { font: inherit; cursor: pointer; padding: .375rem .75rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: #1e293b; }
+.ix-top button:hover, .ix-panel button:hover, .ix-flag:hover { background: #f1f5f9; }
 .ix-brand { font-size: 1.0625rem; }
 .ix-switch { padding: .375rem .5rem; font-weight: 600; }
 .ix-summary { margin-right: auto; font-size: .875rem; color: #64748b; }
@@ -76,11 +85,12 @@ const BAR_CSS = `
 .ix-set button { border-radius: 0; margin-left: -1px; }
 .ix-set button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
 .ix-set button:last-child { border-radius: 0 6px 6px 0; }
-.ix-bar .ix-set button[aria-pressed="true"], .ix-flag[data-on] { background: #344767; border-color: #344767; color: #fff; }
+.ix-top .ix-set button[aria-pressed="true"], .ix-flag[data-on] { background: #344767; border-color: #344767; color: #fff; }
 #ix-zoom { min-width: 4.25rem; }
 .ix-count { font-weight: 600; }
-.ix-nav { display: flex; flex-wrap: wrap; gap: .25rem .5rem; width: 100%; font-size: .8125rem; }
-.ix-bar .ix-nav button { padding: .125rem .5rem; }
+.ix-nav { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+.ix-top .ix-sub button { padding: .25rem .625rem; }
+.ix-sub input { font: inherit; margin-left: auto; width: 20rem; max-width: 100%; padding: .25rem .625rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: #1e293b; }
 .ix-flag { flex: none; padding: 2px 10px; font: 13px/1.5 system-ui, sans-serif; }
 .ix-note { margin: 0 0 8px; padding: 6px 10px; font: 13px/1.5 system-ui, sans-serif; color: #1e293b; background: #fef3c7; border-left: 4px solid #b45309; overflow-wrap: anywhere; }
 .ix-note[hidden] { display: none; }
@@ -100,7 +110,7 @@ const BOARD_CSS = `
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; display: flex; flex-direction: column; font: 15px/1.5 system-ui, sans-serif; color: #1e293b; background: #e2e8f0; overflow: hidden; }
-.ix-bar { position: static; flex: none; }
+.ix-top { position: static; flex: none; }
 .ix-view { flex: 1; position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
     background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
 .ix-view[data-panning] { cursor: grabbing; }

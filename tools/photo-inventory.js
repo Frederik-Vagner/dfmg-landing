@@ -261,7 +261,10 @@ function page(slots, built) {
     }).join("\n");
 
     const chip = (st, label, n) =>
-        `<button type="button" class="chip chip--${st}" data-filter-status="${st}" aria-pressed="false"><span class="chip__dot"></span>${label} <strong>${n}</strong></button>`;
+        `<button type="button" data-filter-status="${st}" aria-pressed="false">${label} (${n})</button>`;
+    // The second bar: what only this overview has (the status filter and the search).
+    const sub = `<div class="ix-set" role="group" aria-label="Status">${chip("missing", "Missing", count("missing"))}${chip("stand-in", "Stand-in", count("stand-in"))}${chip("real", "Real", count("real"))}${chip("all", "All", slots.length)}</div>` +
+        `<input class="search" type="search" placeholder="Search slots" aria-label="Search slots">`;
 
     return `<!doctype html>
 <html lang="en">
@@ -287,20 +290,9 @@ a{color:var(--blue)}
 h1{margin:0 0 8px;font-size:34px;letter-spacing:-.01em}
 .intro p{margin:0;color:var(--muted);line-height:1.5;max-width:680px}
 .btn{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px Montserrat,system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
-.chip__dot{width:8px;height:8px;border-radius:4px;margin-right:6px;background:var(--ink)}
-.chip--missing .chip__dot{background:var(--miss)}.chip--stand-in .chip__dot{background:var(--stand)}.chip--real .chip__dot{background:var(--real)}
-.chip[aria-pressed=true]{border-width:2px}
-.chip--missing[aria-pressed=true]{border-color:var(--miss);background:var(--miss-bg);color:var(--miss)}
-.chip--stand-in[aria-pressed=true]{border-color:var(--stand);background:var(--stand-bg);color:var(--stand)}
-.chip--real[aria-pressed=true]{border-color:var(--real);background:var(--real-bg);color:var(--real)}
-.chip--all[aria-pressed=true]{border-color:var(--ink);background:#f1f5f9}
 .seg{display:flex;gap:4px;background:#f1f5f9;border-radius:10px;padding:4px}
 .seg button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
-.search{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:14px Montserrat,system-ui,sans-serif;min-width:220px;flex:1;max-width:320px}
 button:focus-visible,a:focus-visible,.search:focus-visible{outline:3px solid #4285f4;outline-offset:2px}
 .group{display:flex;flex-direction:column;gap:14px}
 .group__head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
@@ -367,21 +359,12 @@ ${shell.BAR_CSS}
 </style>
 </head>
 <body>
-${shell.bar({ key: "photos", summary: `${slots.length} slots · ${built}`, board: false })}
+${shell.bar({ key: "photos", summary: `${slots.length} slots · ${built}`, board: false, sub })}
 <main class="main">
 <div class="intro">
 <div><h1>Every photo slot on dfmg.dk</h1>
 <p>One card per slot, with the section it sits in. Rebuilt on every deploy from the live pages. Platform: ${count("missing", "Platform")} missing, ${count("real", "Platform")} real. Facility: ${count("missing", "Facility")} missing, ${count("stand-in", "Facility")} stand-in, ${count("real", "Facility")} real.</p></div>
 <a class="btn" href="shotlist.csv" download><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>Download shot list (CSV)</a>
-</div>
-<div class="bar">
-<div class="chips" role="group" aria-label="Status">
-${chip("missing", "Missing", count("missing"))}
-${chip("stand-in", "Stand-in", count("stand-in"))}
-${chip("real", "Real", count("real"))}
-${chip("all", "All", slots.length)}
-</div>
-<input class="search" type="search" placeholder="Search slots" aria-label="Search slots">
 </div>
 <p class="empty" hidden>Nothing matches these filters.</p>
 <div class="slots">
