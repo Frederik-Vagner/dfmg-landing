@@ -1,0 +1,52 @@
+{#- The header of the job pages (shell: "jobs"): Søg job, each job and the
+    career areas. One bar across the top with its own short menu, so these
+    pages read as a job portal. The classes are the main header's, so
+    js/components.js opens the dropdown and the mobile menu the same way;
+    css/header.css (.header--bar) gives the bar its shape. -#}
+{%- set chevron %}<svg class="nav__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>{% endset -%}
+<header class="header header--light header--bar">
+    <div class="header__inner">
+        <a href="/pages/facility/indblik/soeg-job.html" class="logo" aria-label="DFMG job">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span>DFMG</span>
+            <span class="logo__suffix">Job</span>
+        </a>
+
+        <nav class="nav" aria-label="Job">
+            <a href="/pages/facility/indblik/soeg-job.html">Ledige job</a>
+            <div class="nav__item">
+                <button type="button" class="nav__trigger" aria-expanded="false">Karriereområder{{ chevron | safe }}</button>
+                <div class="dropdown">
+                    {%- for area in jobAreas %}
+                    <a href="/pages/facility/indblik/karriereomraader/{{ area.id }}.html"><strong>{{ area.title }}</strong><small>{{ area.short }}</small></a>
+                    {%- endfor %}
+                </div>
+            </div>
+            <a href="/pages/facility/indblik/soeg-job.html#uopfordret">Uopfordret ansøgning</a>
+            <a href="/pages/facility/indblik/hvorfor-dfmg.html">Hvorfor DFMG?</a>
+            <a href="/" class="nav__cta">Til dfmg.dk</a>
+        </nav>
+
+        <!-- Mobile menu: js/components.js toggles it and closes it on Escape -->
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Åbn menu" data-label-open="Åbn menu" data-label-close="Luk menu">
+            <svg class="menu-btn__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="menu-btn__bars" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-btn__close" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobilnavigation">
+            <div class="mobile-nav__group">
+                <a href="/pages/facility/indblik/soeg-job.html">Ledige job</a>
+                <a href="/pages/facility/indblik/soeg-job.html#uopfordret">Uopfordret ansøgning</a>
+            </div>
+            <div class="mobile-nav__group">
+                <div class="mobile-nav__label">Karriereområder</div>
+                {%- for area in jobAreas %}
+                <a href="/pages/facility/indblik/karriereomraader/{{ area.id }}.html">{{ area.title }}</a>
+                {%- endfor %}
+            </div>
+            <div class="mobile-nav__group">
+                <a href="/pages/facility/indblik/hvorfor-dfmg.html">Hvorfor DFMG?</a>
+                <a href="/">Til dfmg.dk</a>
+            </div>
+        </nav>
+    </div>
+</header>
