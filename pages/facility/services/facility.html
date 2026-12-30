@@ -8,29 +8,31 @@ componentCss:
 
 <h1 class="sr-only">Komplet facility service</h1>
 
+<!-- The photo of each column is an img, as on the front page. Its alt is
+     empty because the column itself carries the name (role="img"). -->
 <section class="panels">
     <div class="panels__item" data-service="cleaning" role="img" aria-label="Erhvervsrengøring">
-        <div class="panels__bg panels__bg--wiping"></div>
+        <img class="panels__bg cover-image" src="/images/service/cleaning.webp" alt="" width="{{ "/images/service/cleaning.webp" | imgWidth }}" height="{{ "/images/service/cleaning.webp" | imgHeight }}" decoding="async">
         <div class="panels__overlay"></div>
     </div>
 
     <div class="panels__item" data-service="supplies" role="img" aria-label="Supplies &amp; Produkter">
-        <div class="panels__bg panels__bg--delivery"></div>
+        <img class="panels__bg cover-image" src="/images/service/delivery.webp" alt="" width="{{ "/images/service/delivery.webp" | imgWidth }}" height="{{ "/images/service/delivery.webp" | imgHeight }}" decoding="async">
         <div class="panels__overlay"></div>
     </div>
 
     <div class="panels__item" data-service="handyman" role="img" aria-label="Pedel- og håndværkerservice">
-        <div class="panels__bg panels__bg--handyman"></div>
+        <img class="panels__bg cover-image" src="/images/service/handyman.webp" alt="" width="{{ "/images/service/handyman.webp" | imgWidth }}" height="{{ "/images/service/handyman.webp" | imgHeight }}" decoding="async">
         <div class="panels__overlay"></div>
     </div>
 
     <div class="panels__item" data-service="piccoline" role="img" aria-label="Piccoline Ordning">
-        <div class="panels__bg panels__bg--picoline"></div>
+        <img class="panels__bg cover-image" src="/images/service/picoline.webp" alt="" width="{{ "/images/service/picoline.webp" | imgWidth }}" height="{{ "/images/service/picoline.webp" | imgHeight }}" decoding="async">
         <div class="panels__overlay"></div>
     </div>
 
     <div class="panels__item" data-service="windows" role="img" aria-label="Vinduespudsning">
-        <div class="panels__bg panels__bg--windowcleaning"></div>
+        <img class="panels__bg cover-image" src="/images/service/windowcleaning.webp" alt="" width="{{ "/images/service/windowcleaning.webp" | imgWidth }}" height="{{ "/images/service/windowcleaning.webp" | imgHeight }}" decoding="async">
         <div class="panels__overlay"></div>
     </div>
 </section>

@@ -375,13 +375,6 @@
 /* Migrated rules (see the layer order in tokens.css). */
 @layer components {
 
-/* Photo behind each column on facility.html (the front page uses img). */
-.panels__bg--wiping { background-image: url('/images/service/cleaning.webp'); }
-.panels__bg--handyman { background-image: url('/images/service/handyman.webp'); }
-.panels__bg--delivery { background-image: url('/images/service/delivery.webp'); }
-.panels__bg--picoline { background-image: url('/images/service/picoline.webp'); }
-.panels__bg--windowcleaning { background-image: url('/images/service/windowcleaning.webp'); }
-
 /* The panels__item--open service panel, built by js/services.js (formerly utility classes). */
 /* generated:start */
 .panels__detail-title {

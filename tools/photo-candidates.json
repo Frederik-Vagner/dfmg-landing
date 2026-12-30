@@ -55,71 +55,6 @@
             }
         ]
     },
-    "klima-bilfri": {
-        "brief": "Goods delivered by bike in the city: a rider with a delivery backpack or bags, urban street. Best of all: your own cargo bike loaded with DFMG supplies; stock is a stand-in until then.",
-        "candidates": [
-            {
-                "title": "Courier on a bike with a delivery backpack by an office building",
-                "page": "https://www.pexels.com/photo/woman-in-white-long-sleeve-shirt-and-blue-denim-jeans-riding-on-black-city-bike-during-4604599/",
-                "image": "https://images.pexels.com/photos/4604599/pexels-photo-4604599.jpeg"
-            },
-            {
-                "title": "Delivery rider with a full bike basket",
-                "page": "https://www.pexels.com/photo/a-woman-in-white-shirt-riding-a-bike-while-carrying-a-backpack-and-vegetables-6868933/",
-                "image": "https://images.pexels.com/photos/6868933/pexels-photo-6868933.jpeg"
-            },
-            {
-                "title": "Courier with a yellow bag walking a bike in the city",
-                "page": "https://www.pexels.com/photo/man-carrying-a-yellow-bag-7706590/",
-                "image": "https://images.pexels.com/photos/7706590/pexels-photo-7706590.jpeg"
-            }
-        ]
-    },
-    "klima-kbh-1": {
-        "brief": "Copenhagen as a bike city: recognisable streets or harbour, bikes in the picture. Pairs with klima-kbh-2, so pick two that differ (one wide, one close).",
-        "candidates": [
-            {
-                "title": "Nyhavn harbour, Copenhagen",
-                "page": "https://www.pexels.com/photo/nyhavn-denmark-416024/",
-                "image": "https://images.pexels.com/photos/416024/pexels-photo-416024.jpeg"
-            },
-            {
-                "title": "Cargo bike on a Copenhagen street (black and white)",
-                "page": "https://www.pexels.com/photo/man-and-children-on-cargo-bike-in-copenhagen-33548648/",
-                "image": "https://images.pexels.com/photos/33548648/pexels-photo-33548648.jpeg"
-            }
-        ]
-    },
-    "klima-kbh-2": {
-        "brief": "Second Copenhagen bike picture, closer in: parked bikes or cyclists at a crossing.",
-        "candidates": [
-            {
-                "title": "Row of parked city bikes",
-                "page": "https://www.pexels.com/photo/baskets-bicycles-bikes-outdoors-170379/",
-                "image": "https://images.pexels.com/photos/170379/pexels-photo-170379.jpeg"
-            },
-            {
-                "title": "Cyclists waiting at a city crossing",
-                "page": "https://www.pexels.com/photo/cyclists-in-city-23882589/",
-                "image": "https://images.pexels.com/photos/23882589/pexels-photo-23882589.jpeg"
-            }
-        ]
-    },
-    "klima-instruktion-1": {
-        "brief": "Staff being shown how to clean well with less waste: a team at work, correct use of cloths and products. Your own training photos would be best.",
-        "candidates": [
-            {
-                "title": "Cleaning team at work in a dining room",
-                "page": "https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/",
-                "image": "https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg"
-            },
-            {
-                "title": "Microfiber cloth on a tiled wall, close-up",
-                "page": "https://www.pexels.com/photo/crop-person-cleaning-white-tile-wall-with-microfiber-cloth-4239039/",
-                "image": "https://images.pexels.com/photos/4239039/pexels-photo-4239039.jpeg"
-            }
-        ]
-    },
     "klima-instruktion-2": {
         "brief": "Reuse and the right amount of product: refill bottles, reusable cloths, eco-labelled cleaners.",
         "candidates": [
@@ -150,21 +85,6 @@
             }
         ]
     },
-    "social-hjerne-2": {
-        "brief": "Second 'smart work' picture: talking through a plan, learning from each other.",
-        "candidates": [
-            {
-                "title": "Colleagues at a whiteboard with sticky notes",
-                "page": "https://www.pexels.com/photo/colleagues-standing-by-whiteboard-17724731/",
-                "image": "https://images.pexels.com/photos/17724731/pexels-photo-17724731.jpeg"
-            },
-            {
-                "title": "Coworkers with a laptop and a book",
-                "page": "https://www.pexels.com/photo/smiling-male-coworker-with-laptop-and-female-colleague-with-book-4148901/",
-                "image": "https://images.pexels.com/photos/4148901/pexels-photo-4148901.jpeg"
-            }
-        ]
-    },
     "social-faellesskab": {
         "brief": "Community and warmth: the cleaning team as people, smiling, together. Your own team photo would beat any stock photo here.",
         "candidates": [
@@ -182,51 +102,6 @@
                 "title": "Colleagues smiling and having fun",
                 "page": "https://www.pexels.com/photo/colleagues-smiling-and-having-fun-7793667/",
                 "image": "https://images.pexels.com/photos/7793667/pexels-photo-7793667.jpeg"
-            }
-        ]
-    },
-    "social-leading-1": {
-        "brief": "Bodies that last a working life: lifting and carrying the right way.",
-        "candidates": [
-            {
-                "title": "Two workers carrying boxes together",
-                "page": "https://www.pexels.com/photo/warehouse-workers-carrying-boxes-4487361/",
-                "image": "https://images.pexels.com/photos/4487361/pexels-photo-4487361.jpeg"
-            },
-            {
-                "title": "Lifting a heavy box",
-                "page": "https://www.pexels.com/photo/woman-lifting-heavy-cardboard-box-while-standing-near-floor-lamp-4245978/",
-                "image": "https://images.pexels.com/photos/4245978/pexels-photo-4245978.jpeg"
-            }
-        ]
-    },
-    "social-leading-2": {
-        "brief": "Working safely at height and reach: a ladder, a shelf, the right tool for the job.",
-        "candidates": [
-            {
-                "title": "Cleaner on a ladder cleaning a wall",
-                "page": "https://www.pexels.com/photo/woman-cleaning-the-wall-with-a-mop-6195284/",
-                "image": "https://images.pexels.com/photos/6195284/pexels-photo-6195284.jpeg"
-            },
-            {
-                "title": "Taking a box from a shelf",
-                "page": "https://www.pexels.com/photo/person-pulling-box-from-a-shelf-7019313/",
-                "image": "https://images.pexels.com/photos/7019313/pexels-photo-7019313.jpeg"
-            }
-        ]
-    },
-    "gov-digital-kontrakter": {
-        "brief": "Contracts signed digitally: a stylus on a tablet, not a pen on paper.",
-        "candidates": [
-            {
-                "title": "Signing on a tablet with a stylus",
-                "page": "https://www.pexels.com/photo/man-using-a-tablet-9929279/",
-                "image": "https://images.pexels.com/photos/9929279/pexels-photo-9929279.jpeg"
-            },
-            {
-                "title": "Signing with a client at a table",
-                "page": "https://www.pexels.com/photo/a-woman-explaining-to-her-client-7734579/",
-                "image": "https://images.pexels.com/photos/7734579/pexels-photo-7734579.jpeg"
             }
         ]
     },
@@ -275,38 +150,43 @@
             }
         ]
     },
-    "sust-miljoe": {
-        "brief": "Replaces the green gradient box: getting to work by bike in the city, the 100% car-free point in one picture.",
+    "artikel-hvad-betyder-svanemaerket": {
+        "brief": "A cleaning product in use or on its own, with no brand and no readable label: the article is about what is in the bottle. The Nordic Swan logo itself must not be in the photo.",
         "candidates": [
             {
-                "title": "Cyclist with a backpack in city traffic",
-                "page": "https://www.pexels.com/photo/woman-riding-on-bicycle-10709367/",
-                "image": "https://images.pexels.com/photos/10709367/pexels-photo-10709367.jpeg"
+                "title": "Hand holding a plain white spray bottle",
+                "page": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-spray-bottle-6612168/",
+                "image": "https://images.pexels.com/photos/6612168/pexels-photo-6612168.jpeg"
             },
             {
-                "title": "Cyclist crossing a city street",
-                "page": "https://www.pexels.com/photo/a-side-view-of-a-man-riding-a-bicycle-on-the-street-12673426/",
-                "image": "https://images.pexels.com/photos/12673426/pexels-photo-12673426.jpeg"
+                "title": "Unlabelled soap bottle and a wooden brush",
+                "page": "https://www.pexels.com/photo/bottle-of-soap-and-brush-on-white-background-10574049/",
+                "image": "https://images.pexels.com/photos/10574049/pexels-photo-10574049.jpeg"
             },
             {
-                "title": "Courier on a bike by an office building",
-                "page": "https://www.pexels.com/photo/woman-in-white-long-sleeve-shirt-and-blue-denim-jeans-riding-on-black-city-bike-during-4604599/",
-                "image": "https://images.pexels.com/photos/4604599/pexels-photo-4604599.jpeg"
+                "title": "Gloved hand with a spray bottle on marble",
+                "page": "https://www.pexels.com/photo/detergent-in-bottle-in-hand-4440539/",
+                "image": "https://images.pexels.com/photos/4440539/pexels-photo-4440539.jpeg"
             }
         ]
     },
-    "sust-social": {
-        "brief": "Replaces the blue gradient box: the people behind the service, as a team.",
+    "artikel-hvad-laver-en-piccoline": {
+        "brief": "The everyday work of an office host: the coffee station kept running, a kitchen in order, a meeting room made ready. An office, not a cafe or a home.",
         "candidates": [
             {
-                "title": "Cleaning team in uniform",
-                "page": "https://www.pexels.com/photo/people-looking-at-the-camera-6195121/",
-                "image": "https://images.pexels.com/photos/6195121/pexels-photo-6195121.jpeg"
+                "title": "Two colleagues at the office coffee station",
+                "page": "https://www.pexels.com/photo/a-man-and-woman-having-conversation-while-standing-near-the-coffee-machine-5990160/",
+                "image": "https://images.pexels.com/photos/5990160/pexels-photo-5990160.jpeg"
             },
             {
-                "title": "Cleaners with vacuum and mop in a living room",
-                "page": "https://www.pexels.com/photo/cleaners-in-orange-uniform-6195125/",
-                "image": "https://images.pexels.com/photos/6195125/pexels-photo-6195125.jpeg"
+                "title": "Coffee being made in the office kitchen",
+                "page": "https://www.pexels.com/photo/a-person-making-coffee-7719176/",
+                "image": "https://images.pexels.com/photos/7719176/pexels-photo-7719176.jpeg"
+            },
+            {
+                "title": "Meeting room made ready, water on the table",
+                "page": "https://www.pexels.com/photo/water-bottles-on-wooden-table-7648016/",
+                "image": "https://images.pexels.com/photos/7648016/pexels-photo-7648016.jpeg"
             }
         ]
     }
