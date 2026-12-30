@@ -110,27 +110,40 @@
 }
 
 /* ── Call to action: the box that closes a page ──
-   One design: a centred title, one paragraph (or numbered steps) and a row of
-   buttons, the green one first. Charcoal; --primary is the platform's blue. */
+   One design, written by tools/cta.js: the title on the left; on the right
+   one paragraph (or numbered steps) and the buttons, the green one first.
+   On a phone the two halves stack. Charcoal; --primary is the platform's blue. */
 .cta {
-    padding: var(--space-xl);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-lg) var(--space-2xl);
+    padding: var(--space-2xl) var(--space-xl);
     border-radius: var(--radius-normal);
     background: var(--bg-gradient-charcoal);
-    text-align: center;
     color: var(--white);
 }
 
 .cta--primary { background: var(--bg-gradient-primary); }
 
 .cta__title {
-    margin-bottom: var(--space-sm);
-    font-size: var(--heading-2);
-    font-weight: var(--font-weight-medium);
+    margin: 0;
+    font-size: var(--heading-1);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-snug);
+    text-wrap: balance;
+}
+
+/* The right half: its parts one under the other, evenly spaced. */
+.cta__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
 }
 
 .cta__text {
-    max-width: 600px;
-    margin: 0 auto var(--space-lg);
+    margin: 0;
     font-size: var(--text-lg);
     font-weight: var(--font-weight-light);
     color: var(--text-on-dark);
@@ -139,10 +152,9 @@
 /* The path in numbered steps (Book a demo → Bring your week → paid pilot). */
 .cta__steps {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-sm) var(--space-lg);
-    margin: 0 0 var(--space-lg);
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
     padding: 0;
     list-style: none;
     counter-reset: cta-step;
@@ -151,9 +163,23 @@
 .cta__step {
     display: flex;
     align-items: center;
-    gap: var(--space-2xs);
+    gap: var(--space-xs);
     counter-increment: cta-step;
     font-weight: var(--font-weight-medium);
+}
+
+/* The ticked lines under the buttons: the trust row, from the left. */
+.trust-row.cta__trust {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--space-2xs) var(--space-md);
+}
+
+@media (max-width: 768px) {
+    .cta {
+        grid-template-columns: 1fr;
+        padding: var(--space-xl) var(--space-md);
+    }
 }
 
 .cta__step::before {

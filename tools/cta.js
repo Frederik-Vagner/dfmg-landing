@@ -17,7 +17,8 @@
 //   lines under the buttons, { id } for an anchor on the section.
 // - The text between the tags is the one paragraph; leave it empty for none.
 //
-// The buttons carry no icons. The styles are .cta in css/sections.css.
+// The buttons carry no icons. The styles are .cta in css/sections.css: the
+// title on the left, the text and buttons on the right, stacked on a phone.
 
 const KONTAKT = "/pages/facility/kontakt.html";
 const JOB = "/pages/facility/indblik/soeg-job.html";
@@ -71,19 +72,19 @@ function cta(content, title, first, second, options = {}) {
     const steps = list(options.steps, "steps");
     const trust = list(options.trust, "trust");
 
-    const buttons = `<div class="cluster cluster--center">${link(a, "success")}${b ? link(b, "ghost") : ""}</div>`;
-    const foot = trust.length
-        ? `<div class="stack">${buttons}<div class="trust-row trust-row--on-dark">` +
+    const buttons = `<div class="cluster">${link(a, "success")}${b ? link(b, "ghost") : ""}</div>`;
+    const foot = buttons + (trust.length
+        ? `<div class="trust-row trust-row--on-dark cta__trust">` +
           trust.map((t) => `<div class="trust-item"><iconify-icon icon="fluent:checkmark-circle-20-filled" inline></iconify-icon> ${esc(t)}</div>`).join("") +
-          `</div></div>`
-        : buttons;
+          `</div>`
+        : "");
 
     return `<section class="section"${options.id ? ` id="${esc(options.id)}"` : ""}><div class="container"><div class="${VARIANTS[variant]}">` +
-        `<h2 class="cta__title">${esc(title)}</h2>` +
+        `<h2 class="cta__title">${esc(title)}</h2><div class="cta__body">` +
         (text ? `<p class="cta__text">${text}</p>` : "") +
         (steps.length ? `<ol class="cta__steps">${steps.map((s) => `<li class="cta__step">${esc(s)}</li>`).join("")}</ol>` : "") +
         foot +
-        `</div></div></section>`;
+        `</div></div></div></section>`;
 }
 
 // ── The overview: every box on the site on one page, /internal/cta/ ──
