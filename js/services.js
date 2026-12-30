@@ -50,7 +50,7 @@ const serviceDetails = {
         ]
     },
     handyman: {
-        title: "Handyman services",
+        title: "Pedel- og håndværkerservice",
         image: "handyman",
         url: "/pages/facility/services/handyman.html",
         description: "Reparationer, vedligeholdelse og møbelmontering.",
@@ -112,7 +112,7 @@ const serviceDetails = {
         ]
     },
     windows: {
-        title: "Vinduespolering",
+        title: "Vinduespudsning",
         image: "windowcleaning",
         url: "/pages/facility/services/vinduespudsning.html",
         description: "Vinduespolering indvendigt og udvendigt.",
