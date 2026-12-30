@@ -11,6 +11,7 @@ const { validateJobsFile, validateSegmentsFile, validateCleaningPlanFile, liveJo
 const { organisation } = require("./tools/jsonld");
 const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
 const { cta, kontakt, writeOverview } = require("./tools/cta");
+const { writePageOverview } = require("./tools/page-overview");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -229,8 +230,14 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode("kontakt", (about) => kontakt(about, { facts: readData("facts"), site: readData("site") }));
   // /internal/cta/ shows every box on one page. npm run build writes it as
   // its last step; the --serve site has no such step, so it is written here.
+  // /internal/pages/ shows every page as a phone and a desktop preview
+  // (tools/page-overview.js), from the pages of this build.
   if (process.argv.includes("--serve")) {
-    eleventyConfig.on("eleventy.after", ({ dir } = {}) => { writeOverview(path.resolve((dir && dir.output) || "_site")); });
+    eleventyConfig.on("eleventy.after", ({ dir, results } = {}) => {
+      const site = path.resolve((dir && dir.output) || "_site");
+      writeOverview(site);
+      writePageOverview(site, (results || []).filter((r) => r.outputPath).map((r) => "/" + path.relative(site, path.resolve(r.outputPath)).split(path.sep).join("/")));
+    });
   }
 
   // Ignores are defined in .eleventyignore. Markdown files are ignored by
