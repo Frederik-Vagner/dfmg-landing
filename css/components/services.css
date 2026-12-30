@@ -82,20 +82,22 @@
     top: 70%;
 }
 
+/* The title may use the whole column (it reaches into the column's side
+   padding), and a name that is still too long breaks onto a second line
+   instead of being cut off. */
 .panels__title {
     font-size: var(--text-xl);
     font-weight: var(--font-weight-medium);
-    white-space: nowrap;
+    text-wrap: balance;
     transition: transform 0.4s ease;
     text-align: center;
-    margin: 0 auto;
+    margin: 0 calc(-1 * var(--space-lg));
     line-height: var(--leading-tight);
     min-height: 1.44rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 200px;
-    max-width: 100%;
+    width: calc(100% + 2 * var(--space-lg));
     color: var(--white);
 }
 
@@ -194,13 +196,15 @@
     margin-bottom: var(--space-sm);
 }
 
-/* Six columns on a tablet are ~130px each: let the titles wrap and shrink
-   instead of running into the next column on one line. (On a phone the
+/* Six columns on a tablet are ~130px each: the titles shrink, and a long
+   word may break, instead of running into the next column. (On a phone the
    columns stack full width and keep the large title.) */
 @media (min-width: 769px) and (max-width: 1100px) {
     .panels__title {
-        white-space: normal;
         font-size: var(--text-base);
+        /* A single word can be wider than the column here. */
+        hyphens: auto;
+        overflow-wrap: anywhere;
     }
 
     /* The open panel is too narrow for two halves side by side: stack them,
@@ -247,8 +251,8 @@
     }
 
     .panels__title {
-        white-space: normal;
         width: auto;
+        margin: 0 auto;
         color: var(--white);
     }
 
