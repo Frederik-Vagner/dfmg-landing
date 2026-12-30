@@ -683,10 +683,13 @@ function run(files) {
     // Briefs and stock candidates kept by hand in tools/photo-candidates.json.
     const candFile = path.join(__dirname, "photo-candidates.json");
     const extra = fs.existsSync(candFile) ? JSON.parse(read(candFile)) : {};
+    // What is wrong with the file itself; /internal/problems/ lists it too.
+    const warnings = [];
     for (const [id, c] of Object.entries(extra)) {
         if (id.startsWith("_")) continue;
         const s = list.find((s) => s.id === id);
         if (!s) {
+            warnings.push({ id, text: `tools/photo-candidates.json names "${id}", which is no slot on the site. Remove the entry, or give it the slot's new id.` });
             console.warn(`photo-inventory: photo-candidates.json names "${id}", which is no slot on the site`);
             continue;
         }
@@ -696,6 +699,7 @@ function run(files) {
     const built = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, "index.html"), page(list, built));
+    fs.writeFileSync(path.join(OUT, "warnings.json"), JSON.stringify(warnings, null, 2));
 
     const rows = [["id", "status", "side", "page", "section", "brief", "languages", "current image", "candidates"]];
     for (const s of list.filter((s) => s.status !== "real")) {

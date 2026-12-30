@@ -99,12 +99,14 @@ function photoRows(site) {
     // id, status, side, page, section, … (photo-inventory.js); quoted fields.
     const rows = fs.readFileSync(file, "utf8").split(/\r?\n/).slice(1).filter(Boolean)
         .map((line) => [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].map((m) => m[1].replace(/^"|"$/g, "").replace(/""/g, '"')));
-    return rows.filter((r) => r[1] === "missing" || r[1] === "stand-in").map((r) => row({
+    // What the photo inventory warns about (written next to its shot list).
+    const warnings = (json(path.join(site, "internal", "photos", "warnings.json")) || []).map((w) => row({ id: w.id, text: w.text }));
+    return [...warnings, ...rows.filter((r) => r[1] === "missing" || r[1] === "stand-in").map((r) => row({
         id: r[0], text: `${r[1] === "missing" ? "No photo" : "Stand-in photo"}: ${r[4] || r[0]}`, detail: r[5], url: r[3],
         link: "/internal/photos/#slot=" + encodeURIComponent(r[0]),
         // The photo in the slot now, or the page where the photo is missing.
         visual: r[7] ? picture(r[7]) : r[3] ? shell.frame(r[3], "", WIDE) : "",
-    }));
+    }))];
 }
 
 function writeProblemsOverview(site) {
@@ -143,7 +145,7 @@ function writeProblemsOverview(site) {
         ];
         add("Styling", "The counts of check-css.js that are above zero (tools/css-baseline.json). They may only go down.", [...counts, ...classes]);
     }
-    add("Photos", "Slots without a real photo. The photo inventory has the briefs and the candidates.", photoRows(site));
+    add("Photos", "Slots without a real photo, and what the photo inventory warns about. The inventory has the briefs and the candidates.", photoRows(site));
     if (content) add("Screenshot placeholders", "Allowed on a deploy preview; a production build fails on them.", content.shots.map((s) => row({ id: s.id, text: `Screenshot placeholder: ${s.id}`, url: s.url, visual: shell.frame(s.url, `[data-shot-placeholder="${s.id}"]`, WIDE) })));
     add("Fixed since the baseline", "Run the baseline command so these cannot come back.", [
         ...(content ? content.fixed.map((id) => row({ id, text: `Fixed: ${id}`, detail: "npm run content:baseline", url: pageIn(id) })) : []),
