@@ -59,7 +59,7 @@
     },
     "services": {
       "question": "Hvilke services tilbyder I?",
-      "answer": "Erhvervsrengøring, ejendomsservice, handyman service, vinduespolering, supplies og piccoline-ordning til virksomheder i {facts.area}."
+      "answer": "Erhvervsrengøring, ejendomsservice, pedel- og håndværkerservice, vinduespudsning, supplies og piccoline-ordning til virksomheder i {facts.area}."
     },
     "vinduer-hoejde": {
       "question": "Hvem pudser vinduer i højden?",
@@ -67,7 +67,7 @@
     },
     "vinduer-aftale": {
       "question": "Kan vinduerne komme med i rengøringsaftalen?",
-      "answer": "Ja. Vinduespolering kan stå alene eller være en del af en <a href=\"/pages/facility/services/facility.html\">samlet aftale</a> med rengøring og ejendomsservice."
+      "answer": "Ja. Vinduespudsning kan stå alene eller være en del af en <a href=\"/pages/facility/services/facility.html\">samlet aftale</a> med rengøring og ejendomsservice."
     },
     "dokumentation": {
       "question": "Hvordan ved vi, at det er gjort?",

@@ -15,15 +15,15 @@
   },
   {
     "slug": "handyman",
-    "name": "Handyman service",
-    "type": "Handyman service",
+    "name": "Pedel- og håndværkerservice",
+    "type": "Pedel- og håndværkerservice",
     "short": "Møbler, maling og små reparationer.",
     "icon": "wrench-screwdriver-20-filled"
   },
   {
     "slug": "vinduespudsning",
-    "name": "Vinduespolering",
-    "type": "Vinduespolering",
+    "name": "Vinduespudsning",
+    "type": "Vinduespudsning",
     "short": "Vinduer indvendigt og udvendigt.",
     "icon": "broom-sparkle-20-filled"
   },
