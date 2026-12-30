@@ -2,8 +2,9 @@
 // Page overview. Every built page of the site on one board, /internal/pages/,
 // as a live, scaled preview, in rows that follow the main menu. The board is
 // panned by dragging and zoomed like a design tool; a toggle switches between
-// phone (390 px) and desktop (1440 px) previews, another between the English
-// and the Danish platform pages. A click opens the page full
+// the facility side and the platform, another between phone (390 px) and
+// desktop (1440 px) previews, a third between the English and the Danish
+// platform pages. A click opens the page full
 // size. A flag per page keeps a short note in the browser (localStorage);
 // "Copy all flags" gives one text to paste into a task.
 //
@@ -81,9 +82,11 @@ function writePageOverview(site, urls) {
 
     // A group in two languages is counted once: its pages, not its files.
     const count = (l) => (l.some((p) => p.lang) ? `${l.filter((p) => p.lang !== "da").length} · English and dansk` : l.length);
+    // The two sides of the site: the board shows one at a time.
+    const sideOf = (name) => (name === "Platform" ? "platform" : "facility");
     const groups = ORDER.map((name) => [name, pages.filter((p) => p.group === name)]).filter(([, l]) => l.length);
     const body = groups.map(([name, l]) =>
-        `<section class="group" id="${slug(name)}"><h2>${esc(name)} <small>${count(l)}</small></h2><div class="row">` +
+        `<section class="group" id="${slug(name)}" data-side="${sideOf(name)}"><h2>${esc(name)} <small>${count(l)}</small></h2><div class="row">` +
         l.map((p) =>
             `<article class="page" data-path="${esc(p.url)}"${p.lang ? ` data-lang="${p.lang}"` : ""}>` +
             `<header class="page__head"><div class="page__name"><h3>${p.title}</h3><code>${esc(p.url)}</code></div>` +
@@ -150,6 +153,9 @@ body[data-kind="phone"] .row { grid-template-columns: repeat(12, max-content); }
 .shot--desktop iframe { transform: scale(${DESKTOP.scale}); }
 .shot:hover, .shot:focus-visible { outline: 3px solid #4285f4; outline-offset: 3px; }
 body[data-kind="phone"] .shot--desktop, body[data-kind="desktop"] .shot--phone { display: none; }
+body[data-side="facility"] :is(.group, nav button)[data-side="platform"],
+body[data-side="platform"] :is(.group, nav button)[data-side="facility"],
+body[data-side="facility"] #langs { display: none; }
 body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang="en"] { display: none; }
 
 .panel { position: fixed; right: 1rem; bottom: 1rem; z-index: 5; width: 26rem; max-width: calc(100vw - 2rem); padding: 1rem; background: #fff; border: 1px solid #94a3b8; border-radius: 10px; box-shadow: 0 8px 30px rgba(15, 23, 42, .25); }
@@ -161,10 +167,13 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
 .hint { margin: 0; font-size: .8125rem; color: #64748b; }
 </style>
 </head>
-<body data-kind="desktop" data-lang="en">
+<body data-side="facility" data-kind="desktop" data-lang="en">
 <div class="bar">
 <h1>Page overview <small>${pages.length} pages · local only</small></h1>
 <p class="hint">Drag to pan · scroll to move · pinch or Ctrl + scroll to zoom</p>
+<div class="set" id="sides" role="group" aria-label="Which side of the site to show">
+<button type="button" data-side="facility" aria-pressed="true">Facility</button><button type="button" data-side="platform" aria-pressed="false">Platform</button>
+</div>
 <div class="set" id="kinds" role="group" aria-label="Which preview to show">
 <button type="button" data-kind="phone" aria-pressed="false">Phone</button><button type="button" data-kind="desktop" aria-pressed="true">Desktop</button>
 </div>
@@ -176,7 +185,7 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
 </div>
 <span class="count">Flags <span id="count">0</span></span>
 <button type="button" id="copy">Copy all flags</button>
-<nav aria-label="Go to a group">${groups.map(([name, l]) => `<button type="button" data-go="${slug(name)}">${esc(name)} (${l.some((p) => p.lang) ? l.filter((p) => p.lang !== "da").length : l.length})</button>`).join("")}</nav>
+<nav aria-label="Go to a group">${groups.map(([name, l]) => `<button type="button" data-go="${slug(name)}" data-side="${sideOf(name)}">${esc(name)} (${l.some((p) => p.lang) ? l.filter((p) => p.lang !== "da").length : l.length})</button>`).join("")}</nav>
 </div>
 <div class="view" id="view"><div class="board" id="board">${body}</div></div>
 <div class="panel" id="panel" hidden>
@@ -199,7 +208,7 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
         board.style.transform = "translate(" + x + "px," + y + "px) scale(" + z + ")";
         document.getElementById("zoom").textContent = Math.round(z * 100) + "%";
         clearTimeout(apply.t);
-        apply.t = setTimeout(function () { localStorage.setItem(STATE, JSON.stringify({ x: x, y: y, z: z, kind: document.body.dataset.kind, lang: document.body.dataset.lang })); }, 200);
+        apply.t = setTimeout(function () { localStorage.setItem(STATE, JSON.stringify({ x: x, y: y, z: z, kind: document.body.dataset.kind, lang: document.body.dataset.lang, side: document.body.dataset.side })); }, 200);
     }
     // Zoom so that the point (cx, cy) of the view stays where it is.
     function zoomTo(nz, cx, cy) {
@@ -274,6 +283,18 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
     }
     document.getElementById("kinds").addEventListener("click", function (e) {
         var b = e.target.closest("button[data-kind]"); if (b) setKind(b.dataset.kind);
+    });
+
+    // ── Facility or platform ──
+    // The two sides are different boards, so a switch starts at the top left.
+    function setSide(side, keepPlace) {
+        document.body.dataset.side = side;
+        document.querySelectorAll("#sides button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.side === side)); });
+        if (!keepPlace) { x = 24; y = 24; }
+        apply();
+    }
+    document.getElementById("sides").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-side]"); if (b) setSide(b.dataset.side);
     });
 
     // ── English or Danish (the platform pages) ──
@@ -358,6 +379,7 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
 
     if (state.kind === "phone") setKind("phone");
     if (state.lang === "da") setLang("da");
+    if (state.side === "platform") setSide("platform", true);
     paint();
     if (state.z) apply(); else { x = 24; y = 24; apply(); }
 })();
