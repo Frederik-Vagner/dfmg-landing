@@ -149,5 +149,45 @@
                 "image": "https://images.pexels.com/photos/7693103/pexels-photo-7693103.jpeg"
             }
         ]
+    },
+    "artikel-hvad-betyder-svanemaerket": {
+        "brief": "A cleaning product in use or on its own, with no brand and no readable label: the article is about what is in the bottle. The Nordic Swan logo itself must not be in the photo.",
+        "candidates": [
+            {
+                "title": "Hand holding a plain white spray bottle",
+                "page": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-spray-bottle-6612168/",
+                "image": "https://images.pexels.com/photos/6612168/pexels-photo-6612168.jpeg"
+            },
+            {
+                "title": "Unlabelled soap bottle and a wooden brush",
+                "page": "https://www.pexels.com/photo/bottle-of-soap-and-brush-on-white-background-10574049/",
+                "image": "https://images.pexels.com/photos/10574049/pexels-photo-10574049.jpeg"
+            },
+            {
+                "title": "Gloved hand with a spray bottle on marble",
+                "page": "https://www.pexels.com/photo/detergent-in-bottle-in-hand-4440539/",
+                "image": "https://images.pexels.com/photos/4440539/pexels-photo-4440539.jpeg"
+            }
+        ]
+    },
+    "artikel-hvad-laver-en-piccoline": {
+        "brief": "The everyday work of an office host: the coffee station kept running, a kitchen in order, a meeting room made ready. An office, not a cafe or a home.",
+        "candidates": [
+            {
+                "title": "Two colleagues at the office coffee station",
+                "page": "https://www.pexels.com/photo/a-man-and-woman-having-conversation-while-standing-near-the-coffee-machine-5990160/",
+                "image": "https://images.pexels.com/photos/5990160/pexels-photo-5990160.jpeg"
+            },
+            {
+                "title": "Coffee being made in the office kitchen",
+                "page": "https://www.pexels.com/photo/a-person-making-coffee-7719176/",
+                "image": "https://images.pexels.com/photos/7719176/pexels-photo-7719176.jpeg"
+            },
+            {
+                "title": "Meeting room made ready, water on the table",
+                "page": "https://www.pexels.com/photo/water-bottles-on-wooden-table-7648016/",
+                "image": "https://images.pexels.com/photos/7648016/pexels-photo-7648016.jpeg"
+            }
+        ]
     }
 }
