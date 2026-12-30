@@ -105,6 +105,7 @@ function kontakt(about, { facts, site }) {
 
 const fs = require("fs");
 const path = require("path");
+const { switcher } = require("./internal-nav");
 
 function htmlFiles(dir, out = []) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -170,6 +171,7 @@ html, body { background: #fff; }
 <body>
 <div class="overview">
 <h1>Call-to-action boxes</h1>
+<p>${switcher("cta")}</p>
 <p>${boxes.length} boxes, read from the built pages. Each one comes from the <code>cta</code> shortcode (tools/cta.js). Local only; never deployed.</p>
 </div>
 ${body}

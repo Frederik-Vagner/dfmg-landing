@@ -17,6 +17,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { switcher } = require("./internal-nav");
 
 // A preview is as wide as the device and shows the whole page, at half size on
 // the board; height is one screen, until the page has loaded and is measured.
@@ -111,7 +112,8 @@ function writePageOverview(site, urls) {
 html, body { height: 100%; }
 body { margin: 0; display: flex; flex-direction: column; font: 15px/1.5 system-ui, sans-serif; color: #1e293b; background: #e2e8f0; overflow: hidden; }
 .bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .625rem 1rem; background: #fff; border-bottom: 1px solid #cbd5e1; }
-.bar h1 { margin: 0 auto 0 0; font-size: 1.125rem; }
+.bar h1 { margin: 0; font-size: 1.125rem; }
+.bar .hint { margin-right: auto; }
 .bar h1 small { font-weight: 400; color: #64748b; }
 .bar nav { display: flex; flex-wrap: wrap; gap: .25rem .5rem; width: 100%; font-size: .8125rem; }
 button { font: inherit; cursor: pointer; padding: .375rem .75rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: #1e293b; }
@@ -171,6 +173,7 @@ body[data-lang="en"] .page[data-lang="da"], body[data-lang="da"] .page[data-lang
 <body data-side="facility" data-kind="desktop" data-lang="en">
 <div class="bar">
 <h1>Page overview <small>${pages.length} pages · local only</small></h1>
+${switcher("pages")}
 <p class="hint">Drag to pan · scroll to move · pinch or Ctrl + scroll to zoom</p>
 <div class="set" id="sides" role="group" aria-label="Which side of the site to show">
 <button type="button" data-side="facility" aria-pressed="true">Facility</button><button type="button" data-side="platform" aria-pressed="false">Platform</button>

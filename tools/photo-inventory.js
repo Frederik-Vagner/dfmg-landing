@@ -37,6 +37,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
+const { switcher } = require("./internal-nav");
 const SITE = path.join(ROOT, "_site");
 const OUT = path.join(SITE, "internal", "photos");
 const VIEW_URL = "/internal/photos/view";
@@ -369,7 +370,7 @@ button:focus-visible,a:focus-visible,.search:focus-visible{outline:3px solid #42
 </head>
 <body>
 <header class="top"><div class="top__in">
-<div class="top__brand"><b>DFMG</b><span>Photo inventory</span><span class="badge">Internal</span></div>
+<div class="top__brand"><b>DFMG</b><span>Photo inventory</span><span class="badge">Internal</span>${switcher("photos")}</div>
 <code>generated ${esc(built)}</code>
 </div></header>
 <main class="main">
@@ -655,25 +656,26 @@ ${sections}
 `;
 }
 
-function main() {
-    if (!fs.existsSync(SITE)) {
-        console.error("photo-inventory: no _site; run the Eleventy build first");
-        process.exit(1);
-    }
+// files: the built pages of this run. Given by the --serve site after each
+// build (.eleventy.js), whose _site keeps old files and is built again and
+// again; without it (npm run build) every page of a fresh _site is read once.
+function run(files) {
+    const serve = Array.isArray(files);
+    if (!fs.existsSync(SITE)) throw new Error("photo-inventory: no _site; run the Eleventy build first");
     // The markers are stripped after a run, so a second run on the same build
     // would report every slot as real. A stamp file marks a processed build;
     // npm run build starts from an empty _site, so it never sees an old one.
     const stamp = path.join(SITE, ".photo-inventory-done");
-    if (fs.existsSync(stamp)) {
-        console.error("photo-inventory: _site was already processed. Rebuild with npm run build.");
-        process.exit(1);
-    }
-    fs.rmSync(path.join(SITE, "internal"), { recursive: true, force: true });
+    if (fs.existsSync(stamp) && !serve) throw new Error("photo-inventory: _site was already processed. Rebuild with npm run build.");
+    // Only this overview's own folder: the other overviews under /internal/
+    // are written by their own tools.
+    fs.rmSync(OUT, { recursive: true, force: true });
 
     const bgMap = backgroundPhotos();
     const slots = new Map();
     // English first, so a shared platform slot takes its headings from the EN page.
-    const pages = walk(SITE, ".html").sort((a, b) => a.includes("/software/da/") - b.includes("/software/da/"));
+    const internal = path.join(SITE, "internal") + path.sep;
+    const pages = (serve ? files : walk(SITE, ".html")).filter((f) => f.endsWith(".html") && !f.startsWith(internal)).sort((a, b) => a.includes("/software/da/") - b.includes("/software/da/"));
     for (const file of pages) collect(file, bgMap, slots);
     for (const file of pages) strip(file);
     fs.writeFileSync(stamp, "");
@@ -708,7 +710,11 @@ function main() {
     }
     fs.writeFileSync(path.join(OUT, "shotlist.csv"), rows.map((r) => r.map(csvCell).join(",")).join("\n") + "\n");
 
-    console.log(`photos: ${n("real")} real · ${n("stand-in")} stand-in · ${n("missing")} missing  → /internal/photos/`);
+    if (!serve) console.log(`photos: ${n("real")} real · ${n("stand-in")} stand-in · ${n("missing")} missing  → /internal/photos/`);
 }
 
-main();
+module.exports = { run };
+
+if (require.main === module) {
+    try { run(); } catch (e) { console.error(e.message); process.exit(1); }
+}

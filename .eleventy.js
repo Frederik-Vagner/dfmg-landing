@@ -12,6 +12,7 @@ const { organisation } = require("./tools/jsonld");
 const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
 const { cta, kontakt, writeOverview } = require("./tools/cta");
 const { writePageOverview } = require("./tools/page-overview");
+const { run: writePhotoInventory } = require("./tools/photo-inventory");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -235,8 +236,17 @@ module.exports = function (eleventyConfig) {
   if (process.argv.includes("--serve")) {
     eleventyConfig.on("eleventy.after", ({ dir, results } = {}) => {
       const site = path.resolve((dir && dir.output) || "_site");
-      writeOverview(site);
-      writePageOverview(site, (results || []).filter((r) => r.outputPath).map((r) => "/" + path.relative(site, path.resolve(r.outputPath)).split(path.sep).join("/")));
+      const built = (results || []).filter((r) => r.outputPath).map((r) => path.resolve(r.outputPath));
+      // The photo inventory first: it reads the photo markers and takes them
+      // out of the built pages, as npm run build does. A problem in an
+      // overview is reported and never stops the local site.
+      for (const write of [
+        () => writePhotoInventory(built),
+        () => writeOverview(site),
+        () => writePageOverview(site, built.map((f) => "/" + path.relative(site, f).split(path.sep).join("/"))),
+      ]) {
+        try { write(); } catch (e) { console.warn("[internal] " + e.message); }
+      }
     });
   }
 
