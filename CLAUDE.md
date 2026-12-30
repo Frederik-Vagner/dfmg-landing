@@ -17,6 +17,7 @@ Read before writing copy:
 - `npm run new` starts an article, case or job; `npm run photo` adds a photo. See below.
 - `npm run check:paths` runs the PR guard locally on your branch.
 - `npm run preview` builds and serves `_site` on port 8080.
+- Five overviews are built locally only and never deployed; open them after `npm run preview`: `/internal/pages/` (every page as a live preview on a board you can pan and zoom), `/internal/cta/` (every closing box), `/internal/photos/` (the photo inventory), `/internal/styling/` (the tokens and a live sample of every class) and `/internal/problems/` (what the checks know: the baselines' known problems, in words). They share one top bar (`tools/internal-shell.js`): a menu to switch between them, Facility / Platform, Phone / Desktop, zoom, and flags you can copy as one text.
 - The checks compare against baselines (`tools/css-baseline.json`, `tools/content-baseline.json`). Never add to a baseline to make a check pass; fix the problem. If you fix a known problem, run `npm run content:baseline` (or `css:baseline`) so the fix stays fixed.
 
 ## Scope

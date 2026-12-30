@@ -11,6 +11,10 @@ const { validateJobsFile, validateSegmentsFile, validateCleaningPlanFile, liveJo
 const { organisation } = require("./tools/jsonld");
 const { PLACES, fillAll, faqFor, validateFaqFile } = require("./tools/faq");
 const { cta, kontakt, writeOverview } = require("./tools/cta");
+const { writePageOverview } = require("./tools/page-overview");
+const { run: writePhotoInventory } = require("./tools/photo-inventory");
+const { writeStylingOverview } = require("./tools/styling-overview");
+const { writeProblemsOverview } = require("./tools/problems-overview");
 
 module.exports = function (eleventyConfig) {
   // Pass through static assets unchanged
@@ -229,8 +233,28 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode("kontakt", (about) => kontakt(about, { facts: readData("facts"), site: readData("site") }));
   // /internal/cta/ shows every box on one page. npm run build writes it as
   // its last step; the --serve site has no such step, so it is written here.
+  // /internal/pages/ shows every page as a phone and a desktop preview
+  // (tools/page-overview.js), from the pages of this build. /internal/styling/
+  // and /internal/problems/ are written the same way. The checks do not run
+  // here (a --serve folder is no whole build), so the problems are those of
+  // the last npm run build.
   if (process.argv.includes("--serve")) {
-    eleventyConfig.on("eleventy.after", ({ dir } = {}) => { writeOverview(path.resolve((dir && dir.output) || "_site")); });
+    eleventyConfig.on("eleventy.after", ({ dir, results } = {}) => {
+      const site = path.resolve((dir && dir.output) || "_site");
+      const built = (results || []).filter((r) => r.outputPath).map((r) => path.resolve(r.outputPath));
+      // The photo inventory first: it reads the photo markers and takes them
+      // out of the built pages, as npm run build does. A problem in an
+      // overview is reported and never stops the local site.
+      for (const write of [
+        () => writePhotoInventory(built),
+        () => writeOverview(site),
+        () => writePageOverview(site, built.map((f) => "/" + path.relative(site, f).split(path.sep).join("/"))),
+        () => writeStylingOverview(site),
+        () => writeProblemsOverview(site),
+      ]) {
+        try { write(); } catch (e) { console.warn("[internal] " + e.message); }
+      }
+    });
   }
 
   // Ignores are defined in .eleventyignore. Markdown files are ignored by

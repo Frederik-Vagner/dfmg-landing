@@ -37,6 +37,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
+const shell = require("./internal-shell");
 const SITE = path.join(ROOT, "_site");
 const OUT = path.join(SITE, "internal", "photos");
 const VIEW_URL = "/internal/photos/view";
@@ -224,7 +225,7 @@ function card(s) {
         ? `<p class="card__brief"><strong>Brief:</strong> ${esc(s.brief)}</p>`
         : st === "missing" ? `<p class="card__brief card__brief--none">No brief written yet</p>` : "";
     const link = s.pageUrl + (s.section ? "#:~:text=" + encodeURIComponent(s.section) : "");
-    return `<article class="card" data-status="${st}" data-side="${s.side.toLowerCase()}" data-search="${esc((s.id + " " + title + " " + s.snippet + " " + s.brief).toLowerCase())}">
+    return `<article class="card" data-flag-id="${esc(s.id)}" data-status="${st}" data-side="${s.side.toLowerCase()}" data-search="${esc((s.id + " " + title + " " + s.snippet + " " + s.brief).toLowerCase())}">
 <div class="preview" data-view="${esc(s.view)}" data-slot="${esc(s.id)}" data-status="${st}" data-title="${esc(title)}" data-live="${esc(s.pageUrl)}">
 <div class="preview__fallback"><div class="thumb">${thumb}</div><span class="preview__note">Loading the page…</span></div>
 <button type="button" class="preview__open" aria-label="Open a large preview of ${esc(title)}"><span class="preview__chip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>View on page</span></button>
@@ -232,7 +233,8 @@ function card(s) {
 <div class="card__body">
 <div class="card__head"><h3>${esc(title)}</h3><span class="pill pill--${st}">${STATUS[st].label}</span></div>
 ${sub ? `<p class="card__sub">${esc(sub)}</p>` : ""}${s.snippet ? `<p class="card__snippet">${esc(s.snippet)}</p>` : ""}${brief}${candidates(s)}
-<div class="card__foot"><code>${esc(s.id)}</code>${s.langs.length > 1 ? `<span class="tag tag--lang">${s.langs.join(" + ")}</span>` : ""}<a href="${esc(link)}" target="_blank" rel="noopener">Open on page</a></div>
+<div class="card__foot"><code>${esc(s.id)}</code>${s.langs.length > 1 ? `<span class="tag tag--lang">${s.langs.join(" + ")}</span>` : ""}<a href="${esc(link)}" target="_blank" rel="noopener">Open on page</a><button type="button" class="ix-flag">Flag</button></div>
+<p class="ix-note" hidden></p>
 </div>
 </article>`;
 }
@@ -259,7 +261,10 @@ function page(slots, built) {
     }).join("\n");
 
     const chip = (st, label, n) =>
-        `<button type="button" class="chip chip--${st}" data-filter-status="${st}" aria-pressed="false"><span class="chip__dot"></span>${label} <strong>${n}</strong></button>`;
+        `<button type="button" data-filter-status="${st}" aria-pressed="false">${label} (${n})</button>`;
+    // The second bar: what only this overview has (the status filter and the search).
+    const sub = `<div class="ix-set" role="group" aria-label="Status">${chip("missing", "Missing", count("missing"))}${chip("stand-in", "Stand-in", count("stand-in"))}${chip("real", "Real", count("real"))}${chip("all", "All", slots.length)}</div>` +
+        `<input class="search" type="search" placeholder="Search slots" aria-label="Search slots">`;
 
     return `<!doctype html>
 <html lang="en">
@@ -279,32 +284,15 @@ function page(slots, built) {
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--faint);overflow-wrap:anywhere;min-width:0}
 a{color:var(--blue)}
-.top{background:var(--ink);color:#fff}
-.top__in,.main{max-width:1360px;margin:0 auto;padding:18px 24px}
-.top__in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.top__brand{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.top__brand b{font-size:18px}.top__brand span{color:#c4cdda;font-size:15px}
-.badge{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#344767;color:#e6edf7}
-.top code{color:#c4cdda}
+.main{max-width:1360px;margin:0 auto;padding:18px 24px}
 .main{padding-top:32px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
 .intro{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
 h1{margin:0 0 8px;font-size:34px;letter-spacing:-.01em}
 .intro p{margin:0;color:var(--muted);line-height:1.5;max-width:680px}
 .btn{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px Montserrat,system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
-.chip__dot{width:8px;height:8px;border-radius:4px;margin-right:6px;background:var(--ink)}
-.chip--missing .chip__dot{background:var(--miss)}.chip--stand-in .chip__dot{background:var(--stand)}.chip--real .chip__dot{background:var(--real)}
-.chip[aria-pressed=true]{border-width:2px}
-.chip--missing[aria-pressed=true]{border-color:var(--miss);background:var(--miss-bg);color:var(--miss)}
-.chip--stand-in[aria-pressed=true]{border-color:var(--stand);background:var(--stand-bg);color:var(--stand)}
-.chip--real[aria-pressed=true]{border-color:var(--real);background:var(--real-bg);color:var(--real)}
-.chip--all[aria-pressed=true]{border-color:var(--ink);background:#f1f5f9}
 .seg{display:flex;gap:4px;background:#f1f5f9;border-radius:10px;padding:4px}
 .seg button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
-.search{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:14px Montserrat,system-ui,sans-serif;min-width:220px;flex:1;max-width:320px}
 button:focus-visible,a:focus-visible,.search:focus-visible{outline:3px solid #4285f4;outline-offset:2px}
 .group{display:flex;flex-direction:column;gap:14px}
 .group__head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
@@ -322,7 +310,7 @@ button:focus-visible,a:focus-visible,.search:focus-visible{outline:3px solid #42
 .card[data-status=stand-in] .thumb__missing{border-color:#d9b25c;background:#fdf8ea;color:var(--stand)}
 .card__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:14px}
 .preview{position:relative;height:250px;background:#e9edf3;overflow:hidden;border-bottom:1px solid var(--line)}
-.preview iframe{position:absolute;top:0;left:0;width:1280px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .25s}
+.preview iframe{position:absolute;top:0;left:0;width:${shell.DESKTOP.width}px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .25s}
 .preview.is-ready iframe{opacity:1}
 .preview.is-ready .preview__fallback{display:none}
 .preview__fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
@@ -365,35 +353,23 @@ button:focus-visible,a:focus-visible,.search:focus-visible{outline:3px solid #42
 .empty{padding:48px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
 .foot{font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:16px;line-height:1.6}
 [hidden]{display:none!important}
+.slots{display:flex;flex-direction:column;gap:28px}
+.card[data-flagged]{border-color:#b45309;box-shadow:0 0 0 4px #fcd34d}
+${shell.BAR_CSS}
 </style>
 </head>
 <body>
-<header class="top"><div class="top__in">
-<div class="top__brand"><b>DFMG</b><span>Photo inventory</span><span class="badge">Internal</span></div>
-<code>generated ${esc(built)}</code>
-</div></header>
+${shell.bar({ key: "photos", summary: `${slots.length} slots · ${built}`, board: false, sub })}
 <main class="main">
 <div class="intro">
 <div><h1>Every photo slot on dfmg.dk</h1>
 <p>One card per slot, with the section it sits in. Rebuilt on every deploy from the live pages. Platform: ${count("missing", "Platform")} missing, ${count("real", "Platform")} real. Facility: ${count("missing", "Facility")} missing, ${count("stand-in", "Facility")} stand-in, ${count("real", "Facility")} real.</p></div>
 <a class="btn" href="shotlist.csv" download><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>Download shot list (CSV)</a>
 </div>
-<div class="bar">
-<div class="chips" role="group" aria-label="Status">
-${chip("missing", "Missing", count("missing"))}
-${chip("stand-in", "Stand-in", count("stand-in"))}
-${chip("real", "Real", count("real"))}
-${chip("all", "All", slots.length)}
-</div>
-<input class="search" type="search" placeholder="Search slots" aria-label="Search slots">
-<div class="seg" role="group" aria-label="Side">
-<button type="button" data-filter-side="all" aria-pressed="true">All</button>
-<button type="button" data-filter-side="facility" aria-pressed="false">Facility</button>
-<button type="button" data-filter-side="platform" aria-pressed="false">Platform</button>
-</div>
-</div>
 <p class="empty" hidden>Nothing matches these filters.</p>
+<div class="slots">
 ${sections}
+</div>
 <dialog class="viewer" aria-label="Page preview">
 <div class="viewer__bar">
 <h2 class="viewer__title"></h2>
@@ -411,13 +387,15 @@ ${sections}
 </main>
 <script>
 (function () {
-    var state = { status: "missing", side: "all", q: "" };
+    // side and kind come from the shared top bar (internal-shell.js).
+    var state = { status: ${count("missing") ? '"missing"' : '"all"'}, side: "facility", kind: "desktop", q: "" };
+    var WIDTH = { phone: ${shell.PHONE.width}, desktop: ${shell.DESKTOP.width} };
     var cards = [].slice.call(document.querySelectorAll(".card"));
     var groups = [].slice.call(document.querySelectorAll(".group"));
     function apply() {
         cards.forEach(function (c) {
             c.hidden = !((state.status === "all" || c.dataset.status === state.status) &&
-                (state.side === "all" || c.dataset.side === state.side) &&
+                c.dataset.side === state.side &&
                 (!state.q || c.dataset.search.indexOf(state.q) !== -1));
         });
         var any = false;
@@ -429,13 +407,11 @@ ${sections}
         });
         document.querySelector(".empty").hidden = any;
         document.querySelectorAll("[data-filter-status]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filterStatus === state.status)); });
-        document.querySelectorAll("[data-filter-side]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filterSide === state.side)); });
     }
     document.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-filter-status],[data-filter-side]");
+        var b = e.target.closest("[data-filter-status]");
         if (!b) return;
-        if (b.dataset.filterStatus) state.status = b.dataset.filterStatus;
-        if (b.dataset.filterSide) state.side = b.dataset.filterSide;
+        state.status = b.dataset.filterStatus;
         apply();
     });
     document.querySelector(".search").addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); apply(); });
@@ -568,7 +544,11 @@ ${sections}
     function size(preview) {
         var frame = preview.querySelector("iframe");
         if (!frame) return;
-        var scale = preview.clientWidth / 1280;
+        var width = WIDTH[state.kind];
+        var scale = Math.min(1, preview.clientWidth / width);
+        frame.style.width = width + "px";
+        // A phone preview is narrower than its card: centred.
+        frame.style.left = Math.max(0, (preview.clientWidth - width * scale) / 2) + "px";
         frame.style.transform = "scale(" + scale + ")";
         frame.style.height = Math.ceil(preview.clientHeight / scale) + "px";
     }
@@ -600,6 +580,19 @@ ${sections}
         previews.forEach(mount);
     }
     window.addEventListener("resize", function () { previews.forEach(size); });
+
+    // The shared top bar: which side to list, phone or desktop previews, zoom.
+    document.addEventListener("ix:change", function (e) {
+        var kind = e.detail.kind !== state.kind;
+        state.side = e.detail.side; state.kind = e.detail.kind;
+        apply();
+        previews.forEach(function (p) {
+            size(p);
+            var frame = p.querySelector("iframe");
+            // The page lays itself out again at the new width; find the slot again.
+            if (kind && frame) [300, 1200].forEach(function (ms) { setTimeout(function () { highlight(frame, p.dataset.slot, p.dataset.status); }, ms); });
+        });
+    });
 
     // Large preview.
     var viewer = document.querySelector(".viewer");
@@ -650,30 +643,32 @@ ${sections}
     }
 })();
 </script>
+<script>${shell.script({ key: "photos", board: false, zoomTarget: ".slots" })}</script>
 </body>
 </html>
 `;
 }
 
-function main() {
-    if (!fs.existsSync(SITE)) {
-        console.error("photo-inventory: no _site; run the Eleventy build first");
-        process.exit(1);
-    }
+// files: the built pages of this run. Given by the --serve site after each
+// build (.eleventy.js), whose _site keeps old files and is built again and
+// again; without it (npm run build) every page of a fresh _site is read once.
+function run(files) {
+    const serve = Array.isArray(files);
+    if (!fs.existsSync(SITE)) throw new Error("photo-inventory: no _site; run the Eleventy build first");
     // The markers are stripped after a run, so a second run on the same build
     // would report every slot as real. A stamp file marks a processed build;
     // npm run build starts from an empty _site, so it never sees an old one.
     const stamp = path.join(SITE, ".photo-inventory-done");
-    if (fs.existsSync(stamp)) {
-        console.error("photo-inventory: _site was already processed. Rebuild with npm run build.");
-        process.exit(1);
-    }
-    fs.rmSync(path.join(SITE, "internal"), { recursive: true, force: true });
+    if (fs.existsSync(stamp) && !serve) throw new Error("photo-inventory: _site was already processed. Rebuild with npm run build.");
+    // Only this overview's own folder: the other overviews under /internal/
+    // are written by their own tools.
+    fs.rmSync(OUT, { recursive: true, force: true });
 
     const bgMap = backgroundPhotos();
     const slots = new Map();
     // English first, so a shared platform slot takes its headings from the EN page.
-    const pages = walk(SITE, ".html").sort((a, b) => a.includes("/software/da/") - b.includes("/software/da/"));
+    const internal = path.join(SITE, "internal") + path.sep;
+    const pages = (serve ? files : walk(SITE, ".html")).filter((f) => f.endsWith(".html") && !f.startsWith(internal)).sort((a, b) => a.includes("/software/da/") - b.includes("/software/da/"));
     for (const file of pages) collect(file, bgMap, slots);
     for (const file of pages) strip(file);
     fs.writeFileSync(stamp, "");
@@ -708,7 +703,11 @@ function main() {
     }
     fs.writeFileSync(path.join(OUT, "shotlist.csv"), rows.map((r) => r.map(csvCell).join(",")).join("\n") + "\n");
 
-    console.log(`photos: ${n("real")} real · ${n("stand-in")} stand-in · ${n("missing")} missing  → /internal/photos/`);
+    if (!serve) console.log(`photos: ${n("real")} real · ${n("stand-in")} stand-in · ${n("missing")} missing  → /internal/photos/`);
 }
 
-main();
+module.exports = { run };
+
+if (require.main === module) {
+    try { run(); } catch (e) { console.error(e.message); process.exit(1); }
+}
